@@ -3302,20 +3302,71 @@
     window.addEventListener("scroll", updateScrollUI, { passive: true });
     updateScrollUI();
 
-    const sections = document.querySelectorAll("main section[id]");
-    const navItems = document.querySelectorAll(".nav-links a[href^='#']");
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        navItems.forEach(item => {
-          const active = item.getAttribute("href") === `#${entry.target.id}`;
-          item.classList.toggle("active", active);
-          if (active) item.setAttribute("aria-current", "location");
-          else item.removeAttribute("aria-current");
-        });
+    // One deterministic section tracker drives both the navigation and NEX.
+    // IntersectionObserver can report several intersecting sections at once;
+    // choosing the largest ratio can therefore jump between tall/short sections.
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    const navItems = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+    let activeSectionId = "";
+    let sectionUpdateQueued = false;
+
+    function detectActiveSection() {
+      if (!sections.length) return;
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      // A stable reading line below the sticky header, rather than intersection ratios.
+      const readingLine = Math.min(Math.max(150, viewportHeight * 0.32), viewportHeight - 80);
+      let current = sections[0];
+      let nearestDistance = Infinity;
+
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= readingLine && rect.bottom > readingLine) {
+          current = section;
+          nearestDistance = 0;
+        } else if (nearestDistance !== 0) {
+          const distance = rect.top > readingLine
+            ? rect.top - readingLine
+            : readingLine - rect.bottom;
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            current = section;
+          }
+        }
+      }
+
+      // At the very bottom, always settle on the final section.
+      if (window.scrollY + viewportHeight >= document.documentElement.scrollHeight - 3) {
+        current = sections[sections.length - 1];
+      }
+
+      const nextId = current.id;
+      if (!nextId || nextId === activeSectionId) return;
+      activeSectionId = nextId;
+
+      navItems.forEach(item => {
+        const active = item.getAttribute("href") === `#${nextId}`;
+        item.classList.toggle("active", active);
+        if (active) item.setAttribute("aria-current", "location");
+        else item.removeAttribute("aria-current");
       });
-    }, { rootMargin: "-25% 0px -60% 0px", threshold: 0 });
-    sections.forEach(section => sectionObserver.observe(section));
+      document.dispatchEvent(new CustomEvent("portfolio:sectionchange", {
+        detail: { id: nextId }
+      }));
+    }
+
+    function queueSectionDetection() {
+      if (sectionUpdateQueued) return;
+      sectionUpdateQueued = true;
+      requestAnimationFrame(() => {
+        sectionUpdateQueued = false;
+        detectActiveSection();
+      });
+    }
+
+    window.addEventListener("scroll", queueSectionDetection, { passive: true });
+    window.addEventListener("resize", queueSectionDetection, { passive: true });
+    window.addEventListener("load", queueSectionDetection, { once: true });
+    queueSectionDetection();
 
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -3344,24 +3395,28 @@
     const labSuggestions = document.getElementById("labSuggestions");
     const labMap = document.getElementById("labMap");
     const labKnowledge = [
-      {name:"ZEQUI AI", keys:["zequi","multi model","fallback","gemini","groq","hugging face"], section:"projects", domain:"ai", answer:"ZEQUI AI is a multi-model AI application built with React, TypeScript and Vite. Its serverless flow uses sequential provider fallback across Gemini, Groq and Hugging Face, with an 8-second race timeout. The project explores resilient model access and practical AI application architecture.", url:"https://github.com/nachiketnarkhede/ZEQUI-AI-"},
-      {name:"ORCHESTRA-X", keys:["orchestra","orchestration","llm routing","retrieval"], section:"publications", domain:"ai", answer:"ORCHESTRA-X documents a resilient multi-LLM orchestration and structural information-retrieval approach, including provider fallback, timeout handling, cooldown, request identification and usage accounting. Its publication record is hosted on Zenodo.", url:"https://zenodo.org/records/24627866"},
-      {name:"SystemPulse", keys:["systempulse","local first","system intelligence","behavioral analysis"], section:"projects", domain:"systems", answer:"SystemPulse explores local-first system intelligence and behavioural analysis. Its research material focuses on analysing system behaviour while keeping the approach oriented around local processing.", url:"https://github.com/nachiketnarkhede/SystemPulse"},
-      {name:"LTM-based 5G research", keys:["ltm","5g","telecom","telecommunications","network operations"], section:"publications", domain:"telecom", answer:"The LTM-based multi-agent 5G research proposes specialised agents for telemetry, fault analysis, planning and policy, coordinated through deterministic safeguards and human supervision. It is a conceptual research framework, not a deployed telecom system.", url:"https://zenodo.org/records/24685807"},
-      {name:"ESP32 SignalGuard", keys:["esp32","signalguard","hc-sr04","ultrasonic","sensor"], section:"projects", domain:"embedded", answer:"ESP32 SignalGuard is an embedded sensing project using an ESP32 DevKit V1 and an HC-SR04 ultrasonic sensor. It explores distance measurement and sensor-driven behaviour.", url:"https://github.com/nachiketnarkhede/ESP32-SignalGuard"},
-      {name:"EdgeMind", keys:["edgemind","risc-v","edge ai","edge intelligence","classification"], section:"projects", domain:"embedded", answer:"EdgeMind explores edge-oriented classification using temperature and vibration sensor data, with a decision-tree approach and a RISC-V-oriented deployment direction.", url:"https://github.com/nachiketnarkhede"}
+      {name:"ZEQUI AI", keys:["zequi","multi model","fallback","gemini","groq","hugging face"], section:"projects", domain:"ai", answer:"ZEQUI AI is a browser-based AI application built with React, TypeScript and Vite. Its serverless request flow attempts supported model providers in sequence—Gemini, Groq and Hugging Face—and includes an 8-second timeout strategy. The project brings together conversational interaction, summarisation and supporting study or research utilities. Its architecture explores how an application can remain usable when an individual model provider is unavailable.", url:"https://github.com/nachiketnarkhede/ZEQUI-AI-"},
+      {name:"ORCHESTRA-X", keys:["orchestra","orchestration","llm routing","retrieval"], section:"publications", domain:"ai", answer:"ORCHESTRA-X documents a resilient multi-LLM orchestration and structural information-retrieval approach developed around the ZEQUI AI architecture. The work discusses sequential provider fallback, timeout handling, cooldown behaviour, request identification and usage accounting. Its focus is on organising model access and retrieval-related behaviour in a more structured way, rather than treating a language model call as an isolated operation. The research record is available through Zenodo.", url:"https://zenodo.org/records/24627866"},
+      {name:"SystemPulse", keys:["systempulse","local first","system intelligence","behavioral analysis"], section:"projects", domain:"systems", answer:"SystemPulse explores local-first system intelligence and behavioural analysis. The project direction is concerned with understanding patterns in system activity while keeping processing oriented around the local environment. It sits at the intersection of software architecture, system observation and practical computing behaviour. The accompanying research material develops the motivation and conceptual framing behind this approach; the project repository contains the implementation work.", url:"https://github.com/nachiketnarkhede/SystemPulse"},
+      {name:"LTM-based 5G research", keys:["ltm","5g","telecom","telecommunications","network operations"], section:"publications", domain:"telecom", answer:"This research proposes a human-supervised framework for intelligent 5G network operations using Large Telecom Models and specialised agents. The proposed roles include telemetry interpretation, fault analysis, planning and policy-related tasks. A deterministic control layer and human approval are included as safeguards around agent recommendations. The work is conceptual: it presents an architecture and research direction, not a deployed or experimentally validated telecom network system.", url:"https://zenodo.org/records/24685807"},
+      {name:"ESP32 SignalGuard", keys:["esp32","signalguard","hc-sr04","ultrasonic","sensor"], section:"projects", domain:"embedded", answer:"ESP32 SignalGuard is an embedded sensing project built around an ESP32 DevKit V1 and an HC-SR04 ultrasonic sensor. It explores distance measurement and the handling of sensor readings within a microcontroller-based setup. The project represents a practical hardware-oriented exercise: connecting a sensing component to an embedded platform, reading measurements and using those readings as the basis for system behaviour. Its repository provides the project implementation.", url:"https://github.com/nachiketnarkhede/ESP32-SignalGuard"},
+      {name:"EdgeMind", keys:["edgemind","risc-v","edge ai","edge intelligence","classification"], section:"projects", domain:"embedded", answer:"EdgeMind explores an edge-oriented classification workflow using temperature and vibration data. The documented dataset contains sensor features and labels, with a decision-tree model used for classification. The project is framed around a RISC-V-oriented edge-computing direction, connecting a small machine-learning task with resource-conscious computing interests. It is an exploratory project rather than a claim of a finished production deployment on RISC-V hardware.", url:"https://github.com/nachiketnarkhede"},
+      {name:"Ardhanarishwara Systems", keys:["ardhanarishwara","independent r&d","r&d initiative","research initiative"], section:"experience", domain:"systems", answer:"Ardhanarishwara Systems is presented here as an independent multidisciplinary R&D initiative, not as a registered manufacturing company. Its scope connects electronics and embedded systems, AI architectures, hardware–software integration, computing systems and experimental engineering. The work is organised around investigation, system design, prototyping and technical documentation. The experience section describes the initiative and the research and development activities associated with it.", url:"https://nachiketnarkhede.github.io"},
+      {name:"Academic background", keys:["education","sitrc","sppu","sandip institute","electronics and telecommunication","entc"], section:"education", domain:"education", answer:"The academic section presents undergraduate study in Electronics and Telecommunication Engineering at Sandip Institute of Technology & Research Centre in Nashik. The institute is shown in its university-affiliation context with Savitribai Phule Pune University as the degree-awarding university. The programme timeline displayed on the portfolio is 2026–2030. This section provides the formal academic foundation alongside the independent projects and research documented elsewhere on the site.", url:"https://www.sitrc.org/"},
+      {name:"South Korean university learning", keys:["kaist","postech","skku","south korean universities","korean institutions"], section:"korea", domain:"education", answer:"This section brings together technical coursework completed through three South Korean universities: KAIST, POSTECH and Sungkyunkwan University (SKKU). The listed learning includes sensor engineering and smart innovation manufacturing through KAIST, computational thinking coursework through POSTECH, and machine learning for recommender systems through SKKU. These are presented as individual learning experiences and credentials, not as degree enrolments at those institutions.", url:"https://nachiketnarkhede.github.io"},
+      {name:"Research directions", keys:["research areas","research directions","what do you research","areas of investigation"], section:"research", domain:"systems", answer:"The research map is organised around four connected areas: electronics and embedded systems, artificial intelligence, computing architectures, and telecommunications. The emphasis is on examining engineering problems at more than one layer—from sensing and microcontroller behaviour to software architecture, model orchestration and network-level coordination. These are current areas of exploration, not claims that every topic has reached a completed research outcome.", url:"https://nachiketnarkhede.github.io"}
     ];
     const labGuides = {
-      home:["This is the portfolio overview: an introduction to Nachiket's Electronics and Telecommunication Engineering background and independent technical work.","01 / OVERVIEW"],
-      research:["Research directions connect electronics, embedded intelligence, AI architectures, computing systems and telecommunications.","02 / RESEARCH DIRECTIONS"],
-      projects:["The projects area contains implementation-led explorations. Ask me about ZEQUI AI, SystemPulse, ESP32 SignalGuard or EdgeMind.","03 / PROJECTS"],
-      publications:["The publications area links to research records and technical repositories. I can retrieve the summary of ORCHESTRA-X or the LTM-based 5G framework.","04 / PUBLICATIONS"],
-      experience:["This section introduces the independent R&D initiative and the technical work developed through it, including ongoing research, system design and project development.","05 / EXPERIENCE"],
-      education:["This section presents the academic foundation in Electronics and Telecommunication Engineering.","06 / ACADEMIC BACKGROUND"],
-      korea:["This section groups learning associated with South Korean universities and preserves the institutional context.","07 / SOUTH KOREAN INSTITUTIONS"],
-      credentials:["Explore the credentials catalogue and follow the available direct certificate links.","08 / CERTIFICATIONS"],
-      about:["The profile brings together a research-oriented approach to electronics, computing, embedded systems and intelligent software.","09 / ABOUT"],
-      contact:["You are at the contact area. LinkedIn and GitHub are available for professional and technical connections.","10 / CONTACT"]
+      home:["Welcome to the portfolio overview. It introduces an Electronics and Telecommunication Engineering student whose work extends across embedded systems, AI application architecture, computing and telecommunications. The site brings together selected implementations, independent research activity, academic background and technical learning. Use the navigation to explore each area, or ask NEX about a named project or publication.","01 / PORTFOLIO OVERVIEW"],
+      research:["This section outlines the technical areas that shape the work presented across the portfolio. Electronics and embedded systems cover sensing, measurement and microcontroller-based experimentation; AI focuses on application architecture and multi-model orchestration; computing explores system structure and RISC-V-oriented ideas; telecommunications considers intelligent network operations and human-supervised coordination. These areas are connected interests, approached through study, implementation and research documentation.","02 / RESEARCH DIRECTIONS"],
+      projects:["The projects section focuses on implementation-led explorations across software, embedded electronics and computing. ZEQUI AI examines a multi-provider AI application architecture, while SystemPulse explores local-first system intelligence. ESP32 SignalGuard represents microcontroller-based ultrasonic sensing, and EdgeMind investigates sensor-data classification with an edge-computing direction. Each project has a different scope, so open its repository for implementation details rather than assuming they are all at the same stage.","03 / PROJECTS & IMPLEMENTATIONS"],
+      publications:["This section collects research records and supporting technical work. ORCHESTRA-X discusses resilient multi-LLM orchestration and structural information retrieval, including provider fallback and request-handling mechanisms. The LTM-based 5G paper proposes specialised agents for network operations within a deterministic, human-supervised framework. These publications document research ideas and architectural proposals; the 5G framework is conceptual and should not be mistaken for a deployed network system.","04 / RESEARCH & PUBLICATIONS"],
+      experience:["This section describes independent research and development activity, project-based engineering work and technical leadership. Ardhanarishwara Systems is identified as an independent multidisciplinary R&D initiative, with interests spanning electronics, embedded systems, AI, computing and integrated engineering architectures. The emphasis is on defining research direction, investigating technical problems, developing experiments and documenting outcomes. The description does not present the initiative as a registered manufacturing company.","05 / EXPERIENCE & R&D"],
+      education:["The academic background shown here is undergraduate B.Tech study in Electronics and Telecommunication Engineering at Sandip Institute of Technology & Research Centre (SITRC), Nashik. SITRC is presented as the institute where the programme is pursued, while Savitribai Phule Pune University (SPPU) is shown in the university-affiliation and degree-awarding context. The displayed academic period is 2026–2030. This formal foundation complements the independent technical work elsewhere in the portfolio.","06 / ACADEMIC BACKGROUND"],
+      korea:["This section highlights technical learning completed through South Korean universities: KAIST, POSTECH and Sungkyunkwan University (SKKU). The listed coursework spans sensor engineering, smart innovation manufacturing, computational thinking and machine learning for recommender systems. The section is intended to show focused academic learning and international technical exposure. These credentials are separate from the user's undergraduate degree and do not imply enrolment in a degree programme at these universities.","07 / SOUTH KOREAN INSTITUTIONS"],
+      credentials:["The credentials section gathers eighteen certificates across engineering, computing, AI, semiconductors and telecommunications, including coursework from South Korean universities. The goal is to make the learning record easy to inspect through direct certificate links, while keeping it distinct from formal university education and project experience. A credential indicates completion of the listed course or programme; it should not be read as professional accreditation or a substitute for practical project work.","08 / CERTIFICATIONS & CREDENTIALS"],
+      about:["The profile is grounded in Electronics and Telecommunication Engineering, with independent exploration across software engineering, artificial intelligence, embedded systems and computing architectures. A recurring interest is how different technical layers interact—from electronic components and sensor data to instruction-level computation, intelligent software and larger system designs. The working approach is research-oriented and implementation-driven: define the problem, understand the architecture, experiment with possible approaches and document what was learned.","09 / ABOUT THE ENGINEER"],
+      contact:["The contact section is intended for meaningful technical exchange with researchers, engineering students and professionals working across electronics, computing, artificial intelligence and emerging technologies. LinkedIn provides a professional connection point, while GitHub offers a route to inspect public project repositories and implementation work. For a useful conversation, refer to a specific project, research topic or technical question rather than sending a generic message.","10 / CONTACT & TECHNICAL EXCHANGE"]
     };
     function labOpen(){ labCompanion.classList.add("is-open"); labRobotToggle.setAttribute("aria-expanded","true"); }
     function labClosePanel(){ labCompanion.classList.remove("is-open"); labRobotToggle.setAttribute("aria-expanded","false"); }
@@ -3395,9 +3450,20 @@
     document.getElementById('labExploreMap').addEventListener('click',()=>{labMap.hidden=!labMap.hidden;});
     document.getElementById('labMapClose').addEventListener('click',()=>{labMap.hidden=true;});
     labMap.addEventListener('click',e=>{const b=e.target.closest('button[data-domain]');if(!b)return;const d=b.dataset.domain;const labels={embedded:'Embedded systems',ai:'AI architectures',telecom:'Telecommunications',systems:'Systems research'};labRespond(labels[d],`Showing portfolio work connected to ${labels[d]}. Ask for a specific project or open the projects and publications sections.`,"RESEARCH MAP · DOMAIN SELECTED");if(d==='telecom')labNavigate('publications');else labNavigate('projects');});
-    let labLastSection="";
-    const labSectionObserver=new IntersectionObserver(entries=>{const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;const id=visible.target.id;if(id===labLastSection)return;labLastSection=id;const guide=labGuides[id];if(guide){labGreeting.textContent="Section detected";labMessageText.textContent=guide[0];labMessageContext.textContent=guide[1];if(!labCompanion.classList.contains('is-open')){labCompanion.classList.add('has-update');}}},{rootMargin:"-25% 0px -58% 0px",threshold:[0,.15,.35,.55]});
-    document.querySelectorAll("main section[id]").forEach(section=>labSectionObserver.observe(section));
+    let labLastSection = "";
+    document.addEventListener("portfolio:sectionchange", event => {
+      const id = event.detail?.id;
+      if (!id || id === labLastSection) return;
+      labLastSection = id;
+      const guide = labGuides[id];
+      if (!guide) return;
+      labGreeting.textContent = "Section detected";
+      labMessageText.textContent = guide[0];
+      labMessageContext.textContent = guide[1];
+      if (!labCompanion.classList.contains("is-open")) {
+        labCompanion.classList.add("has-update");
+      }
+    });
     labRobotToggle.addEventListener('click',()=>labCompanion.classList.remove('has-update'));
 
 
