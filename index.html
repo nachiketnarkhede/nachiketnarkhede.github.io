@@ -1292,22 +1292,45 @@
       color: rgba(222, 234, 255, .025);
       pointer-events: none;
     }
-    #research .section-heading h2,
-    #research .section-heading p { color: #f1f5fc; }
-    #research .section-heading p { opacity: .7; }
-    #research .eyebrow { color: #9dbbff; }
+    /* Research section: solid surfaces and high-contrast typography */
+    #research .container { position: relative; z-index: 1; }
+    #research .section-heading h2 { color: #ffffff; }
+    #research .section-heading p {
+      color: #dce6f5;
+      opacity: 1;
+      line-height: 1.85;
+    }
+    #research .eyebrow { color: #b5cbff; }
+    #research .research-grid {
+      background: #527098;
+      border-color: #527098;
+      gap: 1px;
+    }
     #research .research-card {
-      background: rgba(255,255,255,.055);
-      border-color: rgba(220,232,255,.16);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+      background: #1b3558;
+      border-color: #527098;
+      box-shadow: none;
     }
     #research .research-card:hover {
-      background: rgba(255,255,255,.09);
-      border-color: rgba(151,184,255,.55);
+      background: #23436d;
+      border-color: #91b5f4;
     }
-    #research .research-card h3 { color: #f5f7fc; }
-    #research .research-card p,
-    #research .research-card span { color: rgba(233,240,252,.7); }
+    #research .research-number {
+      color: #b8ceff;
+      opacity: 1;
+      font-weight: 600;
+    }
+    #research .research-card h3 {
+      color: #ffffff;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    #research .research-card p {
+      color: #e1eaf7;
+      opacity: 1;
+      font-size: 14px;
+      line-height: 1.85;
+    }
 
     #projects { background: #eef1f6; }
     #projects .project { border-color: #d5dce8; }
