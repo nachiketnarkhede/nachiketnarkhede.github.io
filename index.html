@@ -3,1718 +3,1365 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2ec">
-  <meta name="description" content="Nachiket Narkhede — Electronics, AI, embedded systems, semiconductor technology, RISC-V, and independent research.">
-  <title>Nachiket Narkhede — Engineering, AI & Research</title>
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="Nachiket Narkhede — Electronics and Telecommunication Engineering student exploring intelligent systems, embedded computing, AI architecture and independent research.">
+  <title>Nachiket Narkhede — Engineering & Research</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --paper: #f4f2ec;
-      --ink: #171916;
-      --muted: #686b63;
-      --line: #d9d8d0;
-      --blue: #254de8;
-      --blue-dark: #1737b4;
-      --lime: #d6f36a;
-      --white: #fffefa;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system,
-        BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "SFMono-Regular", Consolas, monospace;
+      --bg:#f7f7f4;
+      --paper:#fff;
+      --ink:#171a1d;
+      --muted:#6b7178;
+      --line:#e1e3e2;
+      --blue:#3155d9;
+      --blue2:#203da8;
+      --soft:#edf1ff;
+      --serif:"Playfair Display",Georgia,serif;
+      --sans:"DM Sans",Arial,sans-serif;
+      --mono:"DM Mono",monospace;
+      --max:1120px;
     }
 
-    * { box-sizing: border-box; }
+    *{box-sizing:border-box}
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 25px;
+    html{
+      scroll-behavior:smooth;
+      scroll-padding-top:90px;
     }
 
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:var(--sans);
+      -webkit-font-smoothing:antialiased;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 
-    a:focus-visible {
-      outline: 3px solid var(--blue);
-      outline-offset: 4px;
+    .wrap{
+      width:min(var(--max),calc(100% - 56px));
+      margin:auto;
     }
 
-    .wrap {
-      width: min(1240px, calc(100% - 64px));
-      margin: 0 auto;
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(247,247,244,.93);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
     }
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      min-height: 76px;
-      border-bottom: 1px solid var(--line);
-      gap: 24px;
+    .topbar-inner{
+      min-height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
     }
 
-    .wordmark {
-      font-size: 14px;
-      font-weight: 750;
-      letter-spacing: -.04em;
+    .brand{
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:-.04em;
+      white-space:nowrap;
     }
 
-    .wordmark span { color: var(--blue); }
+    .brand span{color:var(--blue)}
 
-    .nav {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 11px;
-      color: var(--muted);
+    nav{
+      display:flex;
+      gap:21px;
+      align-items:center;
+      flex-wrap:wrap;
+      font-size:11px;
+      color:var(--muted);
     }
 
-    .nav a:hover,
-    .text-link:hover { color: var(--blue); }
+    nav a:hover,.inline-link:hover{color:var(--blue)}
 
-    .availability {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font: 10px var(--mono);
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      color: var(--muted);
+    .hero{
+      display:grid;
+      grid-template-columns:minmax(0,1.45fr) minmax(230px,.55fr);
+      gap:65px;
+      align-items:center;
+      padding:88px 0 76px;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      background: #79a53a;
-      border-radius: 50%;
+    .eyebrow,.kicker,.meta,.section-index{
+      font:10px var(--mono);
+      text-transform:uppercase;
+      letter-spacing:.1em;
+      color:var(--blue);
     }
 
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
-      gap: 64px;
-      padding: 78px 0 70px;
-      align-items: center;
+    h1{
+      font-size:clamp(52px,8vw,100px);
+      line-height:.94;
+      letter-spacing:-.085em;
+      font-weight:600;
+      margin:24px 0 26px;
     }
 
-    .eyebrow {
-      font: 11px var(--mono);
-      color: var(--blue);
-      text-transform: uppercase;
-      letter-spacing: .1em;
+    h1 em{
+      font-family:var(--serif);
+      font-weight:500;
+      letter-spacing:-.06em;
     }
 
-    h1 {
-      font-size: clamp(55px, 8.4vw, 116px);
-      line-height: .88;
-      letter-spacing: -.095em;
-      font-weight: 650;
-      margin: 27px 0;
-      max-width: 790px;
+    .lead{
+      font-size:17px;
+      line-height:1.85;
+      color:#454c52;
+      max-width:660px;
+      margin:0;
     }
 
-    h1 .serif {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-style: italic;
-      letter-spacing: -.085em;
-    }
-
-    .intro {
-      font-size: clamp(16px, 1.7vw, 20px);
-      line-height: 1.7;
-      max-width: 560px;
-      color: #444840;
-      letter-spacing: -.025em;
-    }
-
-    .intro strong {
-      color: var(--ink);
-      font-weight: 650;
-    }
-
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 25px;
-    }
-
-    .pill {
-      display: inline-flex;
-      gap: 10px;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 11px 15px;
-      font-size: 12px;
-      transition: background .2s, color .2s, border-color .2s;
-    }
-
-    .pill.primary {
-      background: var(--blue);
-      color: white;
-      border-color: var(--blue);
-    }
-
-    .pill:hover {
-      border-color: var(--blue);
-      color: var(--blue);
-    }
+    .lead strong{color:var(--ink);font-weight:600}
 
-    .pill.primary:hover {
-      background: var(--blue-dark);
-      color: white;
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:28px;
     }
-
-    .portrait-panel {
-      position: relative;
-      max-width: 370px;
-      justify-self: end;
-      width: 100%;
-    }
 
-    .portrait-frame {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      padding: 11px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      transform: rotate(2deg);
-      box-shadow: 14px 18px 0 #1b21100b;
+    .button{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      padding:11px 15px;
+      border:1px solid var(--line);
+      font-size:11px;
+      font-weight:600;
+      transition:.2s;
     }
 
-    .portrait-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 28%;
-      display: block;
-      filter: saturate(.86);
+    .button.primary{
+      background:var(--blue);
+      border-color:var(--blue);
+      color:#fff;
     }
 
-    .portrait-caption {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 20px;
-      font: 10px var(--mono);
-      text-transform: uppercase;
-      letter-spacing: .07em;
-      color: var(--muted);
+    .button:hover{
+      border-color:var(--blue);
+      color:var(--blue);
     }
 
-    .orbit {
-      position: absolute;
-      width: 94px;
-      height: 94px;
-      border: 1px solid var(--blue);
-      border-radius: 50%;
-      right: -27px;
-      top: -26px;
-      display: grid;
-      place-items: center;
-      color: var(--blue);
-      font: 10px var(--mono);
-      text-align: center;
-      line-height: 1.5;
-      background: var(--paper);
-      transform: rotate(-10deg);
-      z-index: 2;
+    .button.primary:hover{
+      background:var(--blue2);
+      color:#fff;
     }
-
-    .ticker {
-      overflow: hidden;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 15px 0;
-    }
 
-    .ticker-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 22px;
-      flex-wrap: wrap;
-      font: 10px var(--mono);
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .08em;
+    .profile-box{
+      border:1px solid var(--line);
+      background:var(--paper);
+      padding:10px;
+      transform:rotate(1.5deg);
+      max-width:290px;
+      justify-self:end;
+      width:100%;
     }
 
-    .ticker b {
-      color: var(--blue);
-      font-weight: 500;
+    .profile-box img{
+      display:block;
+      width:100%;
+      aspect-ratio:4/5;
+      object-fit:cover;
+      object-position:center 28%;
+      background:#e9e9e4;
     }
 
-    section {
-      padding: 84px 0;
-      border-bottom: 1px solid var(--line);
+    .profile-caption{
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      padding:12px 3px 2px;
+      font:9px var(--mono);
+      color:var(--muted);
+      text-transform:uppercase;
     }
-
-    .section-head {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 35px;
-      margin-bottom: 38px;
-    }
 
-    .section-number {
-      font: 11px var(--mono);
-      color: var(--blue);
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      padding-top: 10px;
+    .focus-strip{
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      padding:16px 0;
     }
 
-    h2 {
-      margin: 0;
-      font-size: clamp(36px, 5vw, 62px);
-      letter-spacing: -.075em;
-      line-height: .98;
-      font-weight: 600;
+    .focus-inner{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+      font:10px var(--mono);
+      text-transform:uppercase;
+      letter-spacing:.06em;
+      color:var(--muted);
     }
 
-    .section-sub {
-      max-width: 620px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-      margin: 16px 0 0;
+    .focus-inner b{
+      color:var(--blue);
+      font-weight:400;
+      margin-right:7px;
     }
 
-    /* PROJECTS */
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
-    }
-
-    .project {
-      position: relative;
-      border: 1px solid var(--line);
-      background: var(--white);
-      min-height: 310px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: transform .25s, border-color .25s;
-    }
-
-    .project:hover {
-      transform: translateY(-4px);
-      border-color: #a5a8a0;
-    }
-
-    .project.wide { grid-column: span 7; }
-    .project.narrow { grid-column: span 5; }
-    .project.full {
-      grid-column: span 12;
-      min-height: 230px;
+    section{
+      padding:78px 0;
+      border-bottom:1px solid var(--line);
     }
 
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font: 10px var(--mono);
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .06em;
+    .section-head{
+      display:grid;
+      grid-template-columns:175px 1fr;
+      gap:32px;
+      margin-bottom:34px;
     }
 
-    .project-type { color: var(--blue); }
+    .section-index{padding-top:9px}
 
-    .project h3 {
-      font-size: clamp(27px, 3vw, 42px);
-      letter-spacing: -.07em;
-      line-height: 1;
-      margin: 45px 0 13px;
-      font-weight: 620;
+    h2{
+      font-size:clamp(35px,5vw,58px);
+      line-height:1;
+      letter-spacing:-.075em;
+      font-weight:600;
+      margin:0;
     }
 
-    .project p {
-      color: var(--muted);
-      max-width: 520px;
-      font-size: 13px;
-      line-height: 1.8;
-      margin: 0;
+    .section-desc{
+      max-width:690px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.9;
+      margin:15px 0 0;
     }
 
-    .project-bottom {
-      margin-top: auto;
-      padding-top: 26px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      font-size: 11px;
-      flex-wrap: wrap;
-    }
+    .news-list{border-top:1px solid var(--ink)}
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .news-item{
+      display:grid;
+      grid-template-columns:135px 1fr auto;
+      gap:22px;
+      align-items:start;
+      padding:20px 0;
+      border-bottom:1px solid var(--line);
     }
 
-    .tag {
-      border: 1px solid var(--line);
-      padding: 5px 8px;
-      border-radius: 99px;
-      font-size: 10px;
-      color: #55594f;
+    .news-date{
+      font:10px var(--mono);
+      color:var(--muted);
+      padding-top:4px;
     }
 
-    .arrow {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: var(--blue);
-      color: white;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    .graphic {
-      position: absolute;
-      right: 18px;
-      top: 70px;
-      width: 120px;
-      height: 120px;
-      opacity: .95;
-      pointer-events: none;
+    .news-item h3{
+      font-size:16px;
+      letter-spacing:-.035em;
+      margin:0 0 5px;
     }
 
-    .project.wide .graphic {
-      right: 35px;
-      width: 155px;
-      height: 155px;
-    }
-
-    .project h3,
-    .project p,
-    .project-bottom {
-      position: relative;
-      z-index: 1;
+    .news-item p{
+      font-size:12px;
+      line-height:1.7;
+      color:var(--muted);
+      margin:0;
     }
-
-    .project:nth-child(1) { background: #eeedff; }
-    .project:nth-child(2) { background: #e9f0e4; }
-    .project:nth-child(3) { background: #f0eee7; }
-
-    /* RESEARCH */
 
-    .research-list {
-      border-top: 1px solid var(--ink);
+    .news-type{
+      font:9px var(--mono);
+      color:var(--blue);
+      text-transform:uppercase;
+      white-space:nowrap;
+      padding-top:4px;
     }
 
-    .publication {
-      display: grid;
-      grid-template-columns: 160px minmax(0, 1fr) 170px;
-      gap: 24px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--line);
-      align-items: start;
+    .research-feature{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:26px;
+      background:#191d24;
+      color:#f7f7f4;
+      padding:28px;
+      margin-bottom:28px;
     }
 
-    .pub-meta {
-      color: var(--muted);
-      font: 10px var(--mono);
-      line-height: 1.8;
-      text-transform: uppercase;
-      letter-spacing: .04em;
+    .research-feature .kicker{
+      color:#aebcff;
+      margin-bottom:14px;
     }
 
-    .status {
-      display: inline-block;
-      border: 1px solid #b8b8ae;
-      padding: 5px 7px;
-      margin-bottom: 10px;
-      font-size: 9px;
-      letter-spacing: .04em;
+    .research-feature h3{
+      font-size:clamp(25px,3.4vw,39px);
+      letter-spacing:-.06em;
+      line-height:1.05;
+      margin:0;
     }
 
-    .publication h3 {
-      margin: 0 0 12px;
-      font-size: clamp(23px, 2.7vw, 34px);
-      letter-spacing: -.06em;
-      line-height: 1.15;
+    .research-feature p{
+      font-size:12px;
+      line-height:1.9;
+      color:#c8cbd1;
+      margin:0;
     }
 
-    .publication p {
-      margin: 0;
-      max-width: 740px;
-      font-size: 13px;
-      line-height: 1.9;
-      color: var(--muted);
-    }
+    .list{border-top:1px solid var(--ink)}
 
-    .pub-links {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      align-items: flex-start;
-      font-size: 11px;
-      color: var(--blue);
-      font-weight: 700;
-      line-height: 1.6;
+    .entry{
+      display:grid;
+      grid-template-columns:150px minmax(0,1fr) 150px;
+      gap:24px;
+      padding:25px 0;
+      border-bottom:1px solid var(--line);
+      align-items:start;
     }
 
-    .research-banner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-      background: #171916;
-      color: #f4f2ec;
-      padding: 30px;
-      margin-bottom: 28px;
+    .entry-meta{
+      font:9px var(--mono);
+      line-height:1.8;
+      text-transform:uppercase;
+      color:var(--muted);
     }
 
-    .research-banner h3 {
-      margin: 0;
-      font-size: clamp(24px, 3.5vw, 40px);
-      line-height: 1;
-      letter-spacing: -.07em;
+    .badge{
+      display:inline-block;
+      border:1px solid #c9ccd1;
+      padding:5px 7px;
+      margin-bottom:9px;
+      color:#424951;
     }
 
-    .research-banner p {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.9;
-      color: #d3d4cc;
+    .entry h3{
+      font-size:clamp(20px,2.5vw,29px);
+      line-height:1.18;
+      letter-spacing:-.055em;
+      margin:0 0 9px;
     }
 
-    .research-note {
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.9;
-      margin-top: 20px;
-      max-width: 850px;
+    .entry p{
+      font-size:12px;
+      line-height:1.85;
+      color:var(--muted);
+      margin:0;
+      max-width:690px;
     }
 
-    /* CERTIFICATES */
-
-    .credential-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+    .entry-links{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      font-size:10px;
+      font-weight:700;
+      color:var(--blue);
     }
 
-    .credential-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 25px;
-      min-height: 235px;
-      display: flex;
-      flex-direction: column;
-      transition: transform .25s, border-color .25s;
-    }
+    .entry-links a:hover{text-decoration:underline}
 
-    .credential-card:hover {
-      transform: translateY(-3px);
-      border-color: #a5a8a0;
+    .note{
+      font-size:10px;
+      line-height:1.8;
+      color:var(--muted);
+      margin-top:17px;
+      max-width:850px;
     }
 
-    .credential-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: center;
-      font: 10px var(--mono);
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .06em;
+    .project-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
     }
 
-    .credential-card h3 {
-      font-size: clamp(23px, 2.8vw, 34px);
-      line-height: 1.08;
-      letter-spacing: -.06em;
-      margin: 35px 0 12px;
+    .project{
+      background:var(--paper);
+      border:1px solid var(--line);
+      padding:23px;
+      min-height:250px;
+      display:flex;
+      flex-direction:column;
+      transition:transform .2s,border-color .2s;
     }
 
-    .credential-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-      margin: 0 0 20px;
+    .project:hover{
+      transform:translateY(-3px);
+      border-color:#aab1c2;
     }
 
-    .card-link {
-      color: var(--blue);
-      font-size: 11px;
-      font-weight: 700;
-      margin-top: auto;
-    }
+    .project:nth-child(1){background:#f0f1ff}
+    .project:nth-child(2){background:#edf2eb}
+    .project:nth-child(3){background:#f2f0e9}
+    .project:nth-child(4){background:#fff}
 
-    .card-link:hover { color: var(--blue-dark); }
+    .project-top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      font:9px var(--mono);
+      text-transform:uppercase;
+      color:var(--muted);
+    }
 
-    /* ARTICLES */
+    .project-top span:first-child{color:var(--blue)}
 
-    .article-panel {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: 28px;
-      background: #e9f0e4;
-      border: 1px solid #d5dfcf;
-      padding: clamp(25px, 5vw, 50px);
+    .project h3{
+      font-size:29px;
+      letter-spacing:-.065em;
+      margin:42px 0 10px;
     }
 
-    .article-panel h3 {
-      margin: 14px 0;
-      font-size: clamp(30px, 5vw, 58px);
-      line-height: .98;
-      letter-spacing: -.075em;
-      max-width: 700px;
+    .project p{
+      font-size:12px;
+      line-height:1.8;
+      color:#5f6670;
+      margin:0;
+      max-width:520px;
     }
 
-    .article-panel p {
-      margin: 0;
-      color: #50584b;
-      font-size: 14px;
-      line-height: 1.9;
-      max-width: 720px;
+    .tags{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+      margin-top:18px;
     }
 
-    .article-panel .pill {
-      white-space: nowrap;
-      background: var(--blue);
-      color: #fff;
-      border-color: var(--blue);
+    .tag{
+      border:1px solid #d7d9dc;
+      border-radius:99px;
+      padding:5px 8px;
+      font:9px var(--mono);
+      color:#5b626b;
     }
 
-    .article-panel .pill:hover {
-      background: var(--blue-dark);
+    .project-foot{
+      margin-top:auto;
+      padding-top:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
     }
 
-    .section-kicker {
-      color: var(--blue);
-      font: 10px var(--mono);
-      text-transform: uppercase;
-      letter-spacing: .08em;
+    .project-link{
+      font-size:10px;
+      color:var(--blue);
+      font-weight:700;
     }
 
-    /* APPROACH */
+    .experience{border-top:1px solid var(--ink)}
 
-    .notes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--line);
+    .exp-row{
+      display:grid;
+      grid-template-columns:150px 1fr;
+      gap:25px;
+      padding:23px 0;
+      border-bottom:1px solid var(--line);
     }
 
-    .note {
-      padding: 24px;
-      min-height: 180px;
+    .exp-date{
+      font:10px var(--mono);
+      color:var(--muted);
+      line-height:1.8;
     }
 
-    .note + .note {
-      border-left: 1px solid var(--line);
+    .exp-row h3{
+      font-size:20px;
+      letter-spacing:-.045em;
+      margin:0 0 5px;
     }
 
-    .note .mini {
-      font: 10px var(--mono);
-      color: var(--blue);
-      text-transform: uppercase;
-      letter-spacing: .08em;
+    .exp-role{
+      font-size:11px;
+      color:var(--blue);
+      margin-bottom:10px;
     }
 
-    .note h3 {
-      margin: 25px 0 9px;
-      font-size: 18px;
-      letter-spacing: -.04em;
+    .exp-row p{
+      font-size:12px;
+      line-height:1.85;
+      color:var(--muted);
+      margin:0;
+      max-width:740px;
     }
 
-    .note p {
-      font-size: 12px;
-      line-height: 1.8;
-      color: var(--muted);
-      margin: 0;
+    .edu-box{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:20px;
+      padding:25px;
+      background:var(--soft);
+      border:1px solid #dce3ff;
     }
-
-    /* ABOUT */
 
-    .about-layout {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 35px;
+    .edu-box h3{
+      font-size:21px;
+      letter-spacing:-.04em;
+      margin:0 0 7px;
     }
 
-    .about-copy {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 42px;
+    .edu-box p{
+      font-size:12px;
+      color:#59627a;
+      line-height:1.8;
+      margin:0;
     }
 
-    .about-copy p {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.9;
-      color: #484c44;
+    .edu-year{
+      font:10px var(--mono);
+      color:var(--blue);
+      white-space:nowrap;
     }
 
-    .about-copy p strong { color: var(--ink); }
-
-    .principles { border-top: 1px solid var(--line); }
-
-    .principle {
-      display: flex;
-      gap: 20px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 12px;
+    .credential-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
     }
 
-    .principle span {
-      font: 10px var(--mono);
-      color: var(--blue);
+    .credential{
+      background:var(--paper);
+      border:1px solid var(--line);
+      padding:20px;
+      min-height:175px;
+      display:flex;
+      flex-direction:column;
     }
-
-    /* CONTACT */
 
-    .contact {
-      background: var(--blue);
-      color: white;
-      padding: 70px 0;
-      border: 0;
+    .credential-top{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font:9px var(--mono);
+      color:var(--muted);
+      text-transform:uppercase;
     }
 
-    .contact .section-number,
-    .contact .eyebrow {
-      color: var(--lime);
+    .credential h3{
+      font-size:20px;
+      line-height:1.15;
+      letter-spacing:-.045em;
+      margin:27px 0 7px;
     }
 
-    .contact-inner {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 35px;
+    .credential p{
+      font-size:11px;
+      line-height:1.7;
+      color:var(--muted);
+      margin:0 0 14px;
     }
 
-    .contact h2 { max-width: 780px; }
-
-    .contact-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 30px;
-      margin-top: 32px;
+    .credential a{
+      font-size:10px;
+      color:var(--blue);
+      font-weight:700;
+      margin-top:auto;
     }
 
-    .contact-bottom p {
-      color: #e0e6ff;
-      max-width: 450px;
-      font-size: 13px;
-      line-height: 1.9;
-      margin: 0;
-    }
+    .credential a:hover{text-decoration:underline}
 
-    .contact .pill {
-      border-color: #ffffff75;
-      color: white;
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr .8fr;
+      gap:45px;
     }
 
-    .contact .pill:hover {
-      background: white;
-      color: var(--blue);
+    .about-grid p{
+      font-size:14px;
+      line-height:1.95;
+      color:#50575e;
+      margin:0;
     }
 
-    /* MORE PROJECTS LOADING */
+    .interest-list{border-top:1px solid var(--line)}
 
-    .projects-loading {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 28px 16px;
-      color: #777;
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      border-top: 1px solid rgba(0, 0, 0, 0.10);
+    .interest{
+      display:flex;
+      gap:17px;
+      padding:12px 0;
+      border-bottom:1px solid var(--line);
+      font-size:11px;
     }
 
-    .loading-indicator {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #254de8;
-      animation: projectPulse 1.5s ease-in-out infinite;
+    .interest span{
+      font:9px var(--mono);
+      color:var(--blue);
     }
 
-    .loading-dots {
-      color: #254de8;
-      animation: dotsFade 1.5s ease-in-out infinite;
+    .contact{
+      background:var(--blue);
+      color:#fff;
+      border:0;
     }
 
-    @keyframes projectPulse {
-      0%, 100% { opacity: 0.35; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
+    .contact .section-index,.contact .eyebrow{color:#dbe2ff}
+    .contact h2{max-width:760px}
 
-    @keyframes dotsFade {
-      0%, 100% { opacity: 0.25; }
-      50% { opacity: 1; }
+    .contact-bottom{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:25px;
+      margin-top:24px;
     }
 
-    /* FOOTER */
+    .contact-bottom p{
+      font-size:12px;
+      line-height:1.85;
+      color:#e1e6ff;
+      max-width:500px;
+      margin:0;
+    }
 
-    footer {
-      padding: 22px 0;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      color: var(--muted);
-      font: 10px var(--mono);
-      text-transform: uppercase;
-      letter-spacing: .05em;
+    .contact .button{
+      border-color:#ffffff70;
+      color:#fff;
     }
 
-    .backtop { color: var(--blue); }
+    .contact .button:hover{
+      background:#fff;
+      color:var(--blue);
+    }
 
-    /* TABLET */
+    footer{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+      padding:20px 0;
+      font:9px var(--mono);
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.05em;
+    }
 
-    @media (max-width: 900px) {
-      .availability { display: none; }
+    footer a{color:var(--blue)}
 
-      .publication {
-        grid-template-columns: 130px minmax(0, 1fr);
+    @media(max-width:850px){
+      nav{gap:12px}
+      .hero{gap:35px}
+      .entry{grid-template-columns:120px 1fr}
+      .entry-links{
+        grid-column:2;
+        flex-direction:row;
+        flex-wrap:wrap;
       }
-
-      .pub-links {
-        grid-column: 2;
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-
-      .nav { gap: 12px; }
+      .news-item{grid-template-columns:100px 1fr}
+      .news-type{grid-column:2}
     }
 
-    /* MOBILE */
-
-    @media (max-width: 760px) {
-      .wrap {
-        width: min(100% - 36px, 1240px);
+    @media(max-width:650px){
+      .wrap{width:calc(100% - 34px)}
+      .topbar-inner{
+        align-items:flex-start;
+        padding:16px 0;
+        flex-direction:column;
+        gap:13px;
       }
-
-      .topbar {
-        min-height: 70px;
-        align-items: flex-start;
-        padding: 18px 0;
+      nav{gap:11px 15px;font-size:10px}
+      .hero{
+        grid-template-columns:1fr;
+        padding:57px 0 50px;
+        gap:35px;
       }
-
-      .wordmark { padding-top: 5px; }
-
-      .nav {
-        gap: 10px 13px;
-        justify-content: flex-end;
-        max-width: 70%;
-        font-size: 10px;
+      .profile-box{
+        justify-self:start;
+        width:min(68%,260px);
+        margin-left:8px;
       }
-
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 42px;
-        padding: 55px 0 52px;
+      section{padding:58px 0}
+      .section-head,.about-grid{
+        grid-template-columns:1fr;
+        gap:15px;
       }
-
-      .portrait-panel {
-        justify-self: start;
-        width: min(72%, 320px);
-        margin-left: 12px;
+      .research-feature{
+        grid-template-columns:1fr;
+        gap:18px;
+        padding:23px;
       }
-
-      .orbit {
-        width: 78px;
-        height: 78px;
-        right: -20px;
+      .entry,.exp-row{
+        grid-template-columns:1fr;
+        gap:10px;
       }
-
-      .section-head,
-      .about-layout,
-      .contact-inner {
-        grid-template-columns: 1fr;
-        gap: 16px;
+      .entry-links{grid-column:auto}
+      .project-grid,.credential-grid{grid-template-columns:1fr}
+      .project{min-height:225px}
+      .news-item{
+        grid-template-columns:1fr;
+        gap:7px;
       }
-
-      section { padding: 60px 0; }
-
-      .project.wide,
-      .project.narrow,
-      .project.full {
-        grid-column: span 12;
+      .news-type{grid-column:auto}
+      .edu-box{grid-template-columns:1fr}
+      .contact-bottom{
+        align-items:flex-start;
+        flex-direction:column;
       }
-
-      .project {
-        min-height: 300px;
-        padding: 20px;
-      }
-
-      .project h3 {
-        max-width: 75%;
-        margin-top: 48px;
-      }
-
-      .project p { max-width: 85%; }
-
-      .graphic {
-        width: 95px;
-        height: 95px;
-        top: 84px;
-        right: 10px;
-      }
-
-      .project.wide .graphic {
-        width: 110px;
-        height: 110px;
-        right: 10px;
-      }
-
-      .notes-grid,
-      .credential-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .note + .note {
-        border-left: 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .about-copy {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
-
-      .publication {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .pub-links {
-        grid-column: auto;
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-
-      .research-banner,
-      .article-panel {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      footer { flex-wrap: wrap; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-        animation: none !important;
-      }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important}
     }
   </style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header class="wrap topbar">
-    <a class="wordmark" href="#top">NN<span>®</span> / FIELD NOTES</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">NACHIKET NARKHEDE<span> /</span> FIELD NOTES</a>
 
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#work">Work</a>
+    <nav aria-label="Main navigation">
+      <a href="#news">News</a>
       <a href="#research">Research</a>
-      <a href="#certificates">Certificates</a>
-      <a href="#articles">Articles</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#credentials">Credentials</a>
       <a href="#about">About</a>
       <a href="#contact">Contact ↗</a>
     </nav>
+  </div>
+</header>
 
-    <div class="availability">
-      <span class="dot"></span>
-      Learning in public
-    </div>
-  </header>
+<main id="top">
 
-  <main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Electronics · Computing · Independent research</div>
 
-    <!-- HERO -->
-    <div class="wrap hero">
-      <div>
-        <div class="eyebrow">Independent builder · Electronics & computing</div>
+      <h1>Engineering<br>across <em>systems.</em></h1>
 
-        <h1>
-          Making sense<br>
-          of <span class="serif">systems.</span>
-        </h1>
+      <p class="lead">
+        I'm <strong>Nachiket Narkhede</strong>, an Electronics and Telecommunication Engineering
+        student at Sandip Institute of Technology &amp; Research Centre, Nashik.
+        I explore the connections between electronics, embedded computing, software architecture
+        and intelligent systems through independent projects and research-oriented work.
+      </p>
 
-        <p class="intro">
-          I'm <strong>Nachiket Narkhede</strong> — an Electronics and
-          Telecommunication Engineering student exploring the space between
-          hardware, software, and intelligent systems.
-        </p>
-
-        <p class="intro">
-          This is a living archive of projects, technical investigations,
-          and questions worth exploring.
-        </p>
-
-        <div class="hero-links">
-          <a class="pill primary" href="#work">Explore selected work ↘</a>
-          <a class="pill" href="https://github.com/nachiketnarkhede" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="pill" href="https://in.linkedin.com/in/nachiket-narkhede" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        </div>
-      </div>
-
-      <aside class="portrait-panel" aria-label="Portrait">
-        <div class="orbit">HARDWARE<br>× SOFTWARE<br>× IDEAS</div>
-
-        <div class="portrait-frame">
-          <img
-            src="assets/profile.png"
-            alt="Portrait of Nachiket Narkhede"
-            fetchpriority="high"
-          >
-        </div>
-
-        <div class="portrait-caption">
-          <span>Personal archive / 2026—</span>
-          <span>India · IST</span>
-        </div>
-      </aside>
-    </div>
-
-    <!-- INTERESTS TICKER -->
-    <div class="ticker">
-      <div class="wrap ticker-inner">
-        <span><b>01</b> Embedded systems</span>
-        <span><b>02</b> AI orchestration</span>
-        <span><b>03</b> Signal integrity</span>
-        <span><b>04</b> Semiconductor technology</span>
-        <span><b>05</b> Systems design</span>
+      <div class="hero-actions">
+        <a class="button primary" href="#research">Explore research ↘</a>
+        <a class="button" href="https://github.com/nachiketnarkhede" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="button" href="https://www.linkedin.com/in/nachiket-narkhede/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
 
-    <!-- SELECTED WORK -->
-    <section id="work">
-      <div class="wrap">
-
-        <div class="section-head">
-          <div class="section-number">01 / Selected work</div>
-
-          <div>
-            <h2>Built, tested,<br>still evolving.</h2>
-
-            <p class="section-sub">
-              Projects exploring AI software, embedded sensing, and system
-              behaviour. Each project is documented with attention to
-              decisions, trade-offs, and lessons learned.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-grid">
-
-          <!-- ZEQUI AI -->
-          <article class="project wide">
-            <div class="project-top">
-              <span class="project-type">AI systems · Product</span>
-              <span>PROJECT / 001</span>
-            </div>
-
-            <svg class="graphic" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-              <circle cx="80" cy="80" r="58" stroke="#254de8"/>
-              <circle cx="80" cy="80" r="40" stroke="#254de8" stroke-dasharray="3 5"/>
-              <circle cx="80" cy="80" r="19" fill="#254de8"/>
-              <path d="M80 4V49M80 111V156M4 80H49M111 80H156M26 26L54 54M106 106L134 134M134 26L106 54M54 106L26 134" stroke="#254de8" stroke-width="1.5"/>
-              <circle cx="80" cy="4" r="3" fill="#d6f36a"/>
-              <circle cx="156" cy="80" r="3" fill="#d6f36a"/>
-              <circle cx="26" cy="134" r="3" fill="#d6f36a"/>
-            </svg>
-
-            <h3>ZEQUI AI</h3>
-
-            <p>
-              A multi-tool AI experience exploring model orchestration,
-              provider fallback, and product design for more resilient
-              AI-powered features.
-            </p>
-
-            <div class="project-bottom">
-              <div class="tags">
-                <span class="tag">TypeScript</span>
-                <span class="tag">LLM orchestration</span>
-                <span class="tag">Fault tolerance</span>
-              </div>
-
-              <div class="hero-links">
-                <a class="pill" href="https://zequiai.netlify.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
-                <a class="pill" href="https://github.com/nachiketnarkhede/ZEQUI-AI-" target="_blank" rel="noopener noreferrer">Source code ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ESP32 SIGNALGUARD -->
-          <article class="project narrow">
-            <div class="project-top">
-              <span class="project-type">Embedded · Sensing</span>
-              <span>PROJECT / 002</span>
-            </div>
-
-            <svg class="graphic" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-              <rect x="22" y="22" width="76" height="76" rx="4" stroke="#315a32" stroke-width="1.5"/>
-              <rect x="38" y="38" width="44" height="44" stroke="#315a32" stroke-width="1.5"/>
-              <path d="M4 36H22M4 48H22M4 60H22M4 72H22M98 36H116M98 48H116M98 60H116M98 72H116M36 4V22M48 4V22M60 4V22M72 4V22M36 98V116M48 98V116M60 98V116M72 98V116" stroke="#315a32" stroke-width="1.5"/>
-              <path d="M45 60L55 70L76 47" stroke="#315a32" stroke-width="2"/>
-            </svg>
-
-            <h3>ESP32<br>SignalGuard</h3>
-
-            <p>
-              A C++ library focused on ultrasonic sensor input validation,
-              timeout handling, pulse-duration checks, and clearer
-              measurement status reporting.
-            </p>
-
-            <div class="project-bottom">
-              <div class="tags">
-                <span class="tag">ESP32</span>
-                <span class="tag">Arduino C++</span>
-              </div>
-
-              <a
-                class="arrow"
-                href="https://github.com/nachiketnarkhede/ESP32-SignalGuard"
-                aria-label="ESP32 SignalGuard repository"
-                target="_blank"
-                rel="noopener noreferrer"
-              >↗</a>
-            </div>
-          </article>
-
-          <!-- EDGEMIND -->
-          <article class="project full">
-            <div class="project-top">
-              <span class="project-type">Edge AI · RISC-V · Machine learning</span>
-              <span>PROJECT / 003</span>
-            </div>
-
-            <svg class="graphic" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-              <rect x="20" y="20" width="80" height="80" rx="5" stroke="#254de8" stroke-width="1.5"/>
-              <rect x="36" y="36" width="48" height="48" rx="3" stroke="#254de8" stroke-width="1.5"/>
-              <path d="M45 60H75M60 45V75M4 36H20M4 60H20M4 84H20M100 36H116M100 60H116M100 84H116M36 4V20M60 4V20M84 4V20M36 100V116M60 100V116M84 100V116" stroke="#254de8" stroke-width="1.5"/>
-              <circle cx="60" cy="60" r="8" fill="#254de8"/>
-            </svg>
-
-            <h3>EdgeMind — RISC-V-Based Edge Classification System</h3>
-
-            <p>
-              An edge-classification experiment combining a Python
-              machine-learning workflow with a translated RISC-V RV32I
-              implementation. A Decision Tree model was trained on generated
-              sensor data, and its decision logic was translated into
-              assembly and checked using the Venus simulator. A separate
-              comparison evaluated agreement between the Python and
-              RISC-V implementations across 10,000 generated inputs.
-            </p>
-
-            <div class="project-bottom">
-              <div class="tags">
-                <span class="tag">Python</span>
-                <span class="tag">scikit-learn</span>
-                <span class="tag">RISC-V RV32I</span>
-                <span class="tag">Assembly</span>
-                <span class="tag">Venus simulator</span>
-              </div>
-
-              <a
-                class="arrow"
-                href="https://github.com/nachiketnarkhede/EdgeMind"
-                aria-label="EdgeMind repository"
-                target="_blank"
-                rel="noopener noreferrer"
-              >↗</a>
-            </div>
-          </article>
-
-          <!-- MORE PROJECTS -->
-          <div
-            class="projects-loading"
-            role="status"
-            aria-label="More projects and experiments are in development"
-          >
-            <span class="loading-indicator" aria-hidden="true"></span>
-            <span>More projects and experiments in development</span>
-            <span class="loading-dots" aria-hidden="true">...</span>
-          </div>
-
-        </div>
+    <aside class="profile-box">
+      <img src="assets/profile.png" alt="Portrait of Nachiket Narkhede" fetchpriority="high">
+      <div class="profile-caption">
+        <span>Personal archive / 2026—</span>
+        <span>India · IST</span>
       </div>
-    </section>
+    </aside>
+  </div>
 
-    <!-- RESEARCH PAPERS -->
-    <section id="research">
-      <div class="wrap">
+  <!-- AREAS OF INTEREST -->
+  <div class="focus-strip">
+    <div class="wrap focus-inner">
+      <span><b>01</b> Embedded systems</span>
+      <span><b>02</b> AI architectures</span>
+      <span><b>03</b> RISC-V &amp; edge computing</span>
+      <span><b>04</b> Telecommunications</span>
+      <span><b>05</b> Semiconductor technology</span>
+    </div>
+  </div>
 
-        <div class="section-head">
-          <div class="section-number">02 / Research papers</div>
-
-          <div>
-            <h2>Questions worth<br>investigating carefully.</h2>
-
-            <p class="section-sub">
-              A dedicated archive for independent research-oriented writing
-              and technical investigations. Each entry should distinguish
-              implementation from experimental evidence and clearly state
-              its publication status.
-            </p>
-          </div>
-        </div>
-
-        <div class="research-banner">
-          <div>
-            <div class="eyebrow" style="color:var(--lime);margin-bottom:16px">
-              A working principle
-            </div>
-
-            <h3>Show the question.<br>Show the evidence.</h3>
-          </div>
-
-          <p>
-            My aim is to document not only what I build, but also the
-            assumptions, methods, limitations, and unanswered questions
-            behind it. Independent research, preprints, and peer-reviewed
-            publications are different things; labels should reflect the
-            actual status of each document.
+  <!-- NEWS -->
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-index">01 / News &amp; updates</div>
+        <div>
+          <h2>Recent work<br>and milestones.</h2>
+          <p class="section-desc">
+            A concise record of research releases, engineering work and learning milestones.
           </p>
         </div>
+      </div>
 
-        <div class="research-list">
+      <div class="news-list">
 
-          <article class="publication">
-            <div class="pub-meta">
-              <span class="status">Independent research paper</span><br>
-              AI systems<br>
-              Software reliability
-            </div>
+        <article class="news-item">
+          <div class="news-date">30 NOV 2026</div>
+          <div>
+            <h3>LTM-Based Multi-Agent Orchestration for Intelligent 5G Network Operations</h3>
+            <p>Released an independent research paper proposing a human-supervised framework for telecom operations.</p>
+          </div>
+          <div class="news-type">Research paper</div>
+        </article>
 
-            <div>
-              <h3>ZEQUI AI — Research Paper</h3>
+        <article class="news-item">
+          <div class="news-date">28 NOV 2026</div>
+          <div>
+            <h3>ORCHESTRA-X — Resilient Multi-LLM Orchestration</h3>
+            <p>Published a research work on resilient model orchestration and structural information retrieval.</p>
+          </div>
+          <div class="news-type">Zenodo record</div>
+        </article>
 
-              <p>
-                An independent research-oriented document connected to
-                ZEQUI AI and the design of AI-enabled software systems.
-                Visit the repository to read the paper and review its
-                current status.
-              </p>
-            </div>
+        <article class="news-item">
+          <div class="news-date">OCT 2026</div>
+          <div>
+            <h3>EdgeMind — RISC-V-Based Edge Classification System</h3>
+            <p>Developed an experiment connecting a Python classification workflow with RISC-V RV32I decision logic.</p>
+          </div>
+          <div class="news-type">Engineering</div>
+        </article>
 
-            <div class="pub-links">
-              <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-RESEARCH-PAPER" target="_blank" rel="noopener noreferrer">Open research repository ↗</a>
-              <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-" target="_blank" rel="noopener noreferrer">Project source ↗</a>
-            </div>
-          </article>
+        <article class="news-item">
+          <div class="news-date">2026</div>
+          <div>
+            <h3>Continued technical learning</h3>
+            <p>Completed learning programmes spanning computational thinking, machine learning, semiconductors and intelligent manufacturing.</p>
+          </div>
+          <div class="news-type">Education</div>
+        </article>
 
-          <article class="publication">
-            <div class="pub-meta">
-              <span class="status">Independent research paper</span><br>
-              Systems<br>
-              Behavioral analysis
-            </div>
+      </div>
+    </div>
+  </section>
 
-            <div>
-              <h3>SystemPulse — Local-First System Intelligence</h3>
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="wrap">
 
-              <p>
-                An independent research paper focused on local-first system
-                intelligence and behavioral analysis. The linked repository
-                contains the paper and its current development status.
-              </p>
-            </div>
-
-            <div class="pub-links">
-              <a href="https://github.com/nachiketnarkhede/SystemPulse-Independent-Research-Paper-Local-First-System-Intelligence-Behavioral-Analysis" target="_blank" rel="noopener noreferrer">Open research paper ↗</a>
-              <a href="https://github.com/nachiketnarkhede/SystemPulse" target="_blank" rel="noopener noreferrer">SystemPulse project ↗</a>
-            </div>
-          </article>
-
-          <article class="publication">
-            <div class="pub-meta">
-              <span class="status">Technical investigation</span><br>
-              Embedded systems<br>
-              Sensing · Timing
-            </div>
-
-            <div>
-              <h3>Signal Integrity and Timing Uncertainty in ESP32-Based Ultrasonic Sensing</h3>
-
-              <p>
-                A technical investigation into signal disturbances,
-                measurement reliability, and software-based error handling.
-                The work considers pulse capture, timeout behaviour,
-                pulse-duration validation, and filtering. Software
-                safeguards alone do not establish measurement accuracy;
-                quantitative conclusions require documented testing and
-                measured results.
-              </p>
-            </div>
-
-            <div class="pub-links">
-              <a href="https://github.com/nachiketnarkhede/ESP32-SignalGuard" target="_blank" rel="noopener noreferrer">Supporting code ↗</a>
-            </div>
-          </article>
-
+      <div class="section-head">
+        <div class="section-index">02 / Research &amp; publications</div>
+        <div>
+          <h2>Questions, methods<br>and evidence.</h2>
+          <p class="section-desc">
+            Independent research papers and technical investigations. Publication labels describe the actual status of each work; independent papers are not presented as peer-reviewed publications.
+          </p>
         </div>
+      </div>
 
-        <p class="research-note">
-          <strong>Publication integrity:</strong> These links lead to
-          independent research repositories and a technical investigation.
-          They do not imply peer review or formal publication. The linked
-          documents should identify their methods, limitations, and evidence.
+      <div class="research-feature">
+        <div>
+          <div class="kicker">Research principle</div>
+          <h3>Make the system clear.<br>Make the evidence visible.</h3>
+        </div>
+        <p>
+          My research interests span intelligent software systems, telecommunications,
+          embedded computing and system behaviour. I aim to document the problem,
+          architectural choices, assumptions and limitations alongside each technical contribution.
         </p>
-
       </div>
-    </section>
 
-    <!-- CERTIFICATES -->
-    <section id="certificates">
-      <div class="wrap">
+      <div class="list">
 
-        <div class="section-head">
-          <div class="section-number">03 / Certificates</div>
-
-          <div>
-            <h2>Learning, made<br>visible.</h2>
-
-            <p class="section-sub">
-              Selected credentials spanning semiconductor technology,
-              digital hardware, Edge AI, machine learning, intelligent
-              telecommunications, and software automation.
-            </p>
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="badge">Zenodo · Version 1.3</span><br>
+            28 Nov 2026<br>
+            AI systems · Orchestration
           </div>
-        </div>
-
-        <div class="credential-grid">
-
-          <!-- FUTURESKILLS PRIME — AI AT THE EDGE -->
-          <article class="credential-card">
-            <div class="credential-top">
-              <span>Edge AI · Embedded systems</span>
-              <span>Oct 2026</span>
-            </div>
-
-            <h3>AI at the Edge</h3>
-
-            <p>
-              Issued by FutureSkills Prime. Explores the intersection of
-              artificial intelligence and edge computing.
-            </p>
-
-            <a
-              class="card-link"
-              href="https://www.linkedin.com/in/nachiket-narkhede/overlay/Certifications/1911688067/treasury/?profileId=ACoAAG5g4XcBeyAC8nGRDXmWPLt2Jh-YoGPdGAU"
-              target="_blank"
-              rel="noopener noreferrer"
-            >View certificate ↗</a>
-          </article>
-
-          <!-- FUTURESKILLS PRIME — LARGE TELECOM MODELS -->
-          <article class="credential-card">
-            <div class="credential-top">
-              <span>Telecom AI · Language models</span>
-              <span>Oct 2026</span>
-            </div>
-
-            <h3>What Are Large Telecom Models?</h3>
-
-            <p>
-              Issued by FutureSkills Prime. An introduction to Large Telecom
-              Models and their role in AI-driven telecommunications.
-            </p>
-
-            <a
-              class="card-link"
-              href="https://www.linkedin.com/in/nachiket-narkhede/overlay/Certifications/1920584857/treasury/?profileId=ACoAAG5g4XcBeyAC8nGRDXmWPLt2Jh-YoGPdGAU"
-              target="_blank"
-              rel="noopener noreferrer"
-            >View certificate ↗</a>
-          </article>
-
-          <!-- INDIA SEMICONDUCTOR MISSION -->
-          <article class="credential-card">
-            <div class="credential-top">
-              <span>Semiconductor technology</span>
-              <span>Oct 2026</span>
-            </div>
-
-            <h3>Introduction to Semiconductors</h3>
-
-            <p>
-              Issued through the India Semiconductor Mission initiative.
-              Covers foundational semiconductor concepts and their
-              significance in the electronics industry.
-            </p>
-
-            <a
-              class="card-link"
-              href="https://www.linkedin.com/in/nachiket-narkhede/overlay/Certifications/1595742901/treasury/?profileId=ACoAAG5g4XcBeyAC8nGRDXmWPLt2Jh-YoGPdGAU"
-              target="_blank"
-              rel="noopener noreferrer"
-            >View certificate ↗</a>
-          </article>
-
-          <!-- MAVEN SILICON — RISC-V -->
-          <article class="credential-card">
-            <div class="credential-top">
-              <span>Computer architecture · RISC-V</span>
-              <span>Oct 2026</span>
-            </div>
-
-            <h3>RISC-V Processor – RV32I Base ISA</h3>
-
-            <p>
-              Completed through Maven Silicon. Focuses on the RV32I base
-              instruction set and RISC-V processor architecture.
-            </p>
-
-            <a
-              class="card-link"
-              href="https://elearn.maven-silicon.com/verify/MS48587"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Verify certificate ↗</a>
-          </article>
-
-          <!-- MATHWORKS -->
-          <article class="credential-card">
-            <div class="credential-top">
-              <span>Machine learning · MATLAB</span>
-              <span>Oct 2026</span>
-            </div>
-
-            <h3>Machine Learning Onramp</h3>
-
-            <p>
-              Completed through MathWorks. Covers machine-learning
-              workflows, data preparation, classification, model training,
-              and evaluation.
-            </p>
-
-            <a
-              class="card-link"
-              href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=ecb6eb76-ad0d-4030-b3e0-1f06b898dcb8&"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Verify certificate ↗</a>
-          </article>
-
-          <!-- IBM -->
-          <article class="credential-card">
-            <div class="credential-top">
-              <span>Automation · IBM RPA</span>
-              <span>2026</span>
-            </div>
-
-            <h3>Surface Automation with IBM RPA</h3>
-
-            <p>
-              Issued through IBM learning resources. Explores surface-based
-              automation and visual recognition for software interactions.
-            </p>
-
-            <a
-              class="card-link"
-              href="https://www.linkedin.com/in/nachiket-narkhede/overlay/Certifications/212219198/treasury/?profileId=ACoAAG5g4XcBeyAC8nGRDXmWPLt2Jh-YoGPdGAU"
-              target="_blank"
-              rel="noopener noreferrer"
-            >View certificate ↗</a>
-          </article>
-
-          <!-- CISCO -->
-          <article class="credential-card">
-            <div class="credential-top">
-              <span>Artificial intelligence</span>
-              <span>2026</span>
-            </div>
-
-            <h3>Introduction to Modern AI</h3>
-
-            <p>
-              Issued by Cisco. Covers concepts and applications associated
-              with modern artificial intelligence.
-            </p>
-
-            <a
-              class="card-link"
-              href="https://www.linkedin.com/in/nachiket-narkhede/overlay/Certifications/198477211/treasury/?profileId=ACoAAG5g4XcBeyAC8nGRDXmWPLt2Jh-YoGPdGAU"
-              target="_blank"
-              rel="noopener noreferrer"
-            >View certificate ↗</a>
-          </article>
-
-          <!-- VIKSIT BHARAT -->
-          <article class="credential-card">
-            <div class="credential-top">
-              <span>National awareness · Participation</span>
-              <span>Sep 2026</span>
-            </div>
-
-            <h3>Viksit Bharat Young Leaders Dialogue 2027</h3>
-
-            <p>
-              Online quiz participation certificate issued by the Ministry
-              of Youth Affairs &amp; Sports, Government of India. Reflects
-              participation in a learning activity focused on India's
-              development journey and national priorities.
-            </p>
-
-            <a
-              class="card-link"
-              href="https://www.linkedin.com/in/nachiket-narkhede/overlay/Certifications/1595284385/treasury/?profileId=ACoAAG5g4XcBeyAC8nGRDXmWPLt2Jh-YoGPdGAU"
-              target="_blank"
-              rel="noopener noreferrer"
-            >View certificate ↗</a>
-          </article>
-
-          <!-- NIELIT FPGA -->
-          <article class="credential-card">
-            <div class="credential-top">
-              <span>Digital design · FPGA</span>
-              <span>2026</span>
-            </div>
-
-            <h3>Introduction to FPGA Prototyping using Verilog HDL</h3>
-
-            <p>
-              Completed through NIELIT Virtual Academy. Covers FPGA
-              prototyping and digital hardware description using
-              Verilog HDL.
-            </p>
-
-            <a
-              class="card-link"
-              href="https://nva.nielit.gov.in/courses.php"
-              target="_blank"
-              rel="noopener noreferrer"
-            >NIELIT course information ↗</a>
-          </article>
-
-        </div>
-
-        <p class="research-note">
-          Certificate links lead to the individual records supplied where
-          available. The NIELIT link currently leads to its course catalogue,
-          rather than an individual certificate verification page.
-        </p>
-
-      </div>
-    </section>
-
-    <!-- ARTICLES -->
-    <section id="articles">
-      <div class="wrap">
-
-        <div class="section-head">
-          <div class="section-number">04 / Articles</div>
 
           <div>
-            <h2>Ideas beyond<br>the build.</h2>
-
-            <p class="section-sub">
-              Writing is another way to investigate a system: clarify a
-              question, explain a decision, and share what the process reveals.
-            </p>
-          </div>
-        </div>
-
-        <div class="article-panel">
-          <div>
-            <div class="section-kicker">Articles & perspectives · LinkedIn</div>
-
-            <h3>Notes on AI, engineering, and building technology.</h3>
-
+            <h3>ORCHESTRA-X: Resilient Multi-LLM Orchestration and Structural Information Retrieval</h3>
             <p>
-              I share articles and technical perspectives on LinkedIn,
-              covering AI, engineering, software systems, electronics, and
-              the process of building and investigating technology. Visit
-              my LinkedIn articles to explore the writing published there.
+              A research work examining resilient multi-model orchestration and retrieval-oriented
+              system design, connected to the ZEQUI AI implementation and its fallback architecture.
             </p>
           </div>
 
-          <a
-            class="pill"
-            href="https://in.linkedin.com/in/nachiket-narkhede/recent-activity/articles/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Read articles ↗</a>
-        </div>
+          <div class="entry-links">
+            <a href="https://zenodo.org/records/24627866" target="_blank" rel="noopener noreferrer">Zenodo record ↗</a>
+            <a href="https://doi.org/10.5281/zenodo.24627866" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+            <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-" target="_blank" rel="noopener noreferrer">ZEQUI AI source ↗</a>
+          </div>
+        </article>
 
-      </div>
-    </section>
-
-    <!-- APPROACH -->
-    <section id="approach">
-      <div class="wrap">
-
-        <div class="section-head">
-          <div class="section-number">05 / Approach</div>
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="badge">Zenodo · Version 1.0</span><br>
+            30 Nov 2026<br>
+            Telecommunications · AI
+          </div>
 
           <div>
-            <h2>Curiosity is a start.<br>Evidence is the work.</h2>
-
-            <p class="section-sub">
-              The aim isn't to make projects look more advanced than they
-              are. It's to understand a problem, build something real, test
-              its limits, and explain what I learn.
+            <h3>LTM-Based Multi-Agent Orchestration for Intelligent 5G Network Operations: A Human-Supervised Framework</h3>
+            <p>
+              A conceptual framework exploring specialised Large Telecom Model agents for
+              telemetry, fault analysis, planning and policy, with deterministic safeguards
+              and human approval.
             </p>
           </div>
-        </div>
 
-        <div class="notes-grid">
+          <div class="entry-links">
+            <a href="https://zenodo.org/records/24685807" target="_blank" rel="noopener noreferrer">Zenodo record ↗</a>
+            <a href="https://doi.org/10.5281/zenodo.24685807" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+          </div>
+        </article>
 
-          <article class="note">
-            <div class="mini">01 / Understand</div>
-            <h3>Start with the system</h3>
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="badge">Independent research</span><br>
+            2026<br>
+            Systems · Behavioural analysis
+          </div>
+
+          <div>
+            <h3>SystemPulse — Local-First System Intelligence</h3>
             <p>
-              Define the problem and its constraints before choosing
-              tools or writing code.
+              Research into local-first system intelligence and behavioural analysis,
+              accompanied by a separate project repository.
             </p>
-          </article>
+          </div>
 
-          <article class="note">
-            <div class="mini">02 / Build</div>
-            <h3>Make it observable</h3>
+          <div class="entry-links">
+            <a href="https://github.com/nachiketnarkhede/SystemPulse-Independent-Research-Paper-Local-First-System-Intelligence-Behavioral-Analysis" target="_blank" rel="noopener noreferrer">Research paper ↗</a>
+            <a href="https://github.com/nachiketnarkhede/SystemPulse" target="_blank" rel="noopener noreferrer">Project repository ↗</a>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="badge">Research document</span><br>
+            2026<br>
+            AI systems · Software
+          </div>
+
+          <div>
+            <h3>ZEQUI AI — Research Documentation</h3>
             <p>
-              Prefer clear behaviour, useful status information, and
-              failure paths that can be understood.
+              Research-oriented documentation associated with ZEQUI AI and the design
+              of AI-enabled software systems.
             </p>
-          </article>
+          </div>
 
-          <article class="note">
-            <div class="mini">03 / Refine</div>
-            <h3>Document the limits</h3>
+          <div class="entry-links">
+            <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-RESEARCH-PAPER" target="_blank" rel="noopener noreferrer">Research repository ↗</a>
+            <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-" target="_blank" rel="noopener noreferrer">Project source ↗</a>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="badge">Technical investigation</span><br>
+            2026<br>
+            Embedded sensing
+          </div>
+
+          <div>
+            <h3>Signal Integrity and Timing Uncertainty in ESP32-Based Ultrasonic Sensing</h3>
             <p>
-              Separate what has been implemented, what has been tested,
-              and what still needs evidence.
+              A technical investigation into measurement reliability, pulse capture,
+              timeout behaviour and software-based input validation. Quantitative claims
+              require documented measurements and testing.
             </p>
-          </article>
+          </div>
 
+          <div class="entry-links">
+            <a href="https://github.com/nachiketnarkhede/ESP32-SignalGuard" target="_blank" rel="noopener noreferrer">Supporting code ↗</a>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="note">
+        Research integrity: the Zenodo records are linked as deposited research outputs.
+        Other entries link to independent repositories or technical investigations and
+        should not be interpreted as peer-reviewed publications.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+
+      <div class="section-head">
+        <div class="section-index">03 / Selected engineering</div>
+        <div>
+          <h2>Built, tested<br>and still evolving.</h2>
+          <p class="section-desc">
+            Engineering projects across AI software, local-first system intelligence,
+            edge classification and embedded sensing.
+          </p>
         </div>
       </div>
-    </section>
 
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="wrap about-layout">
+      <div class="project-grid">
 
-        <div class="section-number">06 / About</div>
+        <article class="project">
+          <div class="project-top">
+            <span>AI systems · Software</span>
+            <span>PROJECT 001</span>
+          </div>
+          <h3>ZEQUI AI</h3>
+          <p>
+            An AI-powered study and growth companion exploring model orchestration,
+            provider fallback and multi-tool learning experiences.
+          </p>
+          <div class="tags">
+            <span class="tag">TypeScript</span>
+            <span class="tag">React</span>
+            <span class="tag">LLM orchestration</span>
+          </div>
+          <div class="project-foot">
+            <a class="project-link" href="https://zequiai.netlify.app" target="_blank" rel="noopener noreferrer">Live experience ↗</a>
+            <a class="project-link" href="https://github.com/nachiketnarkhede/ZEQUI-AI-" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+          </div>
+        </article>
 
+        <article class="project">
+          <div class="project-top">
+            <span>Systems · Local-first</span>
+            <span>PROJECT 002</span>
+          </div>
+          <h3>SystemPulse</h3>
+          <p>
+            A local-first system intelligence project focused on observing hardware,
+            processes, network behaviour and system telemetry.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">System telemetry</span>
+            <span class="tag">Behavioural analysis</span>
+          </div>
+          <div class="project-foot">
+            <span></span>
+            <a class="project-link" href="https://github.com/nachiketnarkhede/SystemPulse" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-top">
+            <span>Edge AI · Computer architecture</span>
+            <span>PROJECT 003</span>
+          </div>
+          <h3>EdgeMind</h3>
+          <p>
+            An edge-classification experiment combining a Python machine-learning
+            workflow with translated RISC-V RV32I decision logic and implementation comparison.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">RISC-V RV32I</span>
+          </div>
+          <div class="project-foot">
+            <span></span>
+            <a class="project-link" href="https://github.com/nachiketnarkhede/EdgeMind" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-top">
+            <span>Embedded · Sensing</span>
+            <span>PROJECT 004</span>
+          </div>
+          <h3>ESP32 SignalGuard</h3>
+          <p>
+            An Arduino C++ library focused on ultrasonic sensor input validation,
+            timeout handling, pulse-duration checks and measurement status reporting.
+          </p>
+          <div class="tags">
+            <span class="tag">ESP32</span>
+            <span class="tag">Arduino C++</span>
+            <span class="tag">HC-SR04</span>
+          </div>
+          <div class="project-foot">
+            <span></span>
+            <a class="project-link" href="https://github.com/nachiketnarkhede/ESP32-SignalGuard" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+
+      <div class="section-head">
+        <div class="section-index">04 / Experience</div>
+        <div>
+          <h2>Independent work<br>and direction.</h2>
+          <p class="section-desc">
+            Selected independent engineering and research activity, presented
+            with an emphasis on scope and actual work.
+          </p>
+        </div>
+      </div>
+
+      <div class="experience">
+        <article class="exp-row">
+          <div class="exp-date">
+            NOV 2026 — PRESENT<br>
+            INDEPENDENT INITIATIVE
+          </div>
+          <div>
+            <h3>Ardhanarishwara Systems</h3>
+            <div class="exp-role">Founder · Systems Architecture &amp; Independent R&amp;D</div>
+            <p>
+              An independent multidisciplinary R&amp;D initiative exploring electronics,
+              embedded systems, AI architectures and hardware–software integration.
+              Work is organised around technical investigation, system design and
+              experimental projects; it is not presented as a registered manufacturing company.
+            </p>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+
+      <div class="section-head">
+        <div class="section-index">05 / Education</div>
+        <div>
+          <h2>Academic foundation.</h2>
+          <p class="section-desc">
+            Formal study alongside independent technical exploration.
+          </p>
+        </div>
+      </div>
+
+      <div class="edu-box">
+        <div>
+          <h3>B.Tech — Electronics &amp; Telecommunication Engineering</h3>
+          <p>
+            Sandip Institute of Technology &amp; Research Centre (SITRC), Nashik<br>
+            Autonomous institute affiliated with Savitribai Phule Pune University (SPPU).
+          </p>
+        </div>
+        <div class="edu-year">2026 — 2030</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section id="credentials">
+    <div class="wrap">
+
+      <div class="section-head">
+        <div class="section-index">06 / Credentials</div>
+        <div>
+          <h2>Learning across<br>disciplines.</h2>
+          <p class="section-desc">
+            Selected academic and technical learning credentials.
+            Individual verification links should be added where a public credential URL is available.
+          </p>
+        </div>
+      </div>
+
+      <div class="credential-grid">
+
+        <article class="credential">
+          <div class="credential-top">
+            <span>Computational thinking</span>
+            <span>POSTECH</span>
+          </div>
+          <h3>Computational Thinking I</h3>
+          <p>Pohang University of Science and Technology (POSTECH).</p>
+          <a href="https://www.postech.ac.kr/eng/" target="_blank" rel="noopener noreferrer">Institution ↗</a>
+        </article>
+
+        <article class="credential">
+          <div class="credential-top">
+            <span>Computational thinking</span>
+            <span>POSTECH</span>
+          </div>
+          <h3>Computational Thinking II</h3>
+          <p>Pohang University of Science and Technology (POSTECH).</p>
+          <a href="https://www.postech.ac.kr/eng/" target="_blank" rel="noopener noreferrer">Institution ↗</a>
+        </article>
+
+        <article class="credential">
+          <div class="credential-top">
+            <span>Machine learning</span>
+            <span>SKKU</span>
+          </div>
+          <h3>Machine Learning for Recommender Systems</h3>
+          <p>Sungkyunkwan University (SKKU).</p>
+          <a href="https://www.skku.edu/eng/" target="_blank" rel="noopener noreferrer">Institution ↗</a>
+        </article>
+
+        <article class="credential">
+          <div class="credential-top">
+            <span>Smart manufacturing · AI</span>
+            <span>KAIST</span>
+          </div>
+          <h3>AI for Smart Innovation Manufacturing</h3>
+          <p>AI 비전공자를 위한 스마트 혁신 제조 — KAIST learning programme.</p>
+          <a href="https://www.kaist.ac.kr/en/" target="_blank" rel="noopener noreferrer">Institution ↗</a>
+        </article>
+
+        <article class="credential">
+          <div class="credential-top">
+            <span>Edge AI · Embedded systems</span>
+            <span>OCT 2026</span>
+          </div>
+          <h3>AI at the Edge</h3>
+          <p>FutureSkills Prime — learning at the intersection of AI and edge computing.</p>
+          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">Credentials on LinkedIn ↗</a>
+        </article>
+
+        <article class="credential">
+          <div class="credential-top">
+            <span>Telecom AI</span>
+            <span>OCT 2026</span>
+          </div>
+          <h3>What Are Large Telecom Models?</h3>
+          <p>FutureSkills Prime — introduction to Large Telecom Models and AI-driven telecommunications.</p>
+          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">Credentials on LinkedIn ↗</a>
+        </article>
+
+        <article class="credential">
+          <div class="credential-top">
+            <span>Semiconductor technology</span>
+            <span>OCT 2026</span>
+          </div>
+          <h3>Introduction to Semiconductors</h3>
+          <p>India Semiconductor Mission learning initiative.</p>
+          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">Credentials on LinkedIn ↗</a>
+        </article>
+
+        <article class="credential">
+          <div class="credential-top">
+            <span>Computer architecture</span>
+            <span>OCT 2026</span>
+          </div>
+          <h3>RISC-V Processor — RV32I Base ISA</h3>
+          <p>Maven Silicon — RV32I base instruction set and processor architecture.</p>
+          <a href="https://elearn.maven-silicon.com/verify/MS48587" target="_blank" rel="noopener noreferrer">Verify certificate ↗</a>
+        </article>
+
+        <article class="credential">
+          <div class="credential-top">
+            <span>Machine learning</span>
+            <span>OCT 2026</span>
+          </div>
+          <h3>Machine Learning Onramp</h3>
+          <p>MathWorks — machine-learning workflows, classification, training and evaluation.</p>
+          <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=ecb6eb76-ad0d-4030-b3e0-1f06b898dcb8" target="_blank" rel="noopener noreferrer">Verify certificate ↗</a>
+        </article>
+
+        <article class="credential">
+          <div class="credential-top">
+            <span>Digital design · FPGA</span>
+            <span>2026</span>
+          </div>
+          <h3>Introduction to FPGA Prototyping using Verilog HDL</h3>
+          <p>NIELIT Virtual Academy — FPGA prototyping and digital hardware description.</p>
+          <a href="https://nva.nielit.gov.in/courses.php" target="_blank" rel="noopener noreferrer">Course information ↗</a>
+        </article>
+
+        <article class="credential">
+          <div class="credential-top">
+            <span>Artificial intelligence</span>
+            <span>2026</span>
+          </div>
+          <h3>Introduction to Modern AI</h3>
+          <p>Cisco — concepts and applications associated with modern artificial intelligence.</p>
+          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">Credentials on LinkedIn ↗</a>
+        </article>
+
+        <article class="credential">
+          <div class="credential-top">
+            <span>Automation</span>
+            <span>2026</span>
+          </div>
+          <h3>Surface Automation with IBM RPA</h3>
+          <p>IBM learning resources — surface-based automation and visual recognition.</p>
+          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">Credentials on LinkedIn ↗</a>
+        </article>
+
+      </div>
+
+      <p class="note">
+        For POSTECH, SKKU and KAIST entries, the links currently lead to the institutions,
+        not individual certificate verification pages. Replace them with direct credential
+        URLs if you have them. This avoids presenting an institution homepage as proof
+        of a specific certificate.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+
+      <div class="section-head">
+        <div class="section-index">07 / About</div>
         <div>
           <h2>Learning across<br>boundaries.</h2>
-
-          <div class="about-copy" style="margin-top:28px">
-
-            <p>
-              I'm studying <strong>Electronics &amp; Telecommunication
-              Engineering</strong> at Sandip Institute of Technology &amp;
-              Research Centre, Nashik. My interests span embedded systems,
-              semiconductor technology, AI-enabled software, and the
-              mathematics that connects them.
-            </p>
-
-            <div class="principles">
-              <div class="principle">
-                <span>01</span>
-                <div>Electronics and embedded systems</div>
-              </div>
-
-              <div class="principle">
-                <span>02</span>
-                <div>AI systems and orchestration</div>
-              </div>
-
-              <div class="principle">
-                <span>03</span>
-                <div>Semiconductor technology</div>
-              </div>
-
-              <div class="principle">
-                <span>04</span>
-                <div>Reliable software architecture</div>
-              </div>
-
-              <div class="principle">
-                <span>05</span>
-                <div>Technical communication</div>
-              </div>
-            </div>
-
-          </div>
         </div>
       </div>
-    </section>
 
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-      <div class="wrap contact-inner">
+      <div class="about-grid">
 
-        <div class="section-number">07 / Say hello</div>
+        <p>
+          My academic foundation is in Electronics and Telecommunication Engineering.
+          Alongside coursework, I work on independent projects and research-oriented
+          documents that connect embedded systems, computing architecture, AI-enabled
+          software and telecommunications. I am particularly interested in how hardware
+          and software decisions shape the reliability, efficiency and behaviour of
+          complete systems.
+        </p>
 
+        <div class="interest-list">
+          <div class="interest"><span>01</span> Electronics and embedded systems</div>
+          <div class="interest"><span>02</span> AI systems and model orchestration</div>
+          <div class="interest"><span>03</span> Computer architecture and RISC-V</div>
+          <div class="interest"><span>04</span> Telecommunications and network intelligence</div>
+          <div class="interest"><span>05</span> Semiconductor technology</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+
+      <div class="section-head">
+        <div class="section-index">08 / Contact</div>
         <div>
-          <div class="eyebrow">Ideas, feedback, collaboration</div>
+          <div class="eyebrow">Technical exchange · Research · Engineering</div>
 
-          <h2>Good work gets<br>better in conversation.</h2>
+          <h2>Good ideas grow<br>through conversation.</h2>
 
           <div class="contact-bottom">
-
             <p>
-              If you're working on embedded systems, AI infrastructure,
-              semiconductor technology, or adjacent research, I'd be glad
-              to connect and learn from your perspective.
+              For thoughtful discussions around embedded systems, AI infrastructure,
+              electronics, telecommunications and independent engineering work,
+              connect through the links below.
             </p>
 
-            <div class="hero-links">
-              <a class="pill" href="https://github.com/nachiketnarkhede" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a class="pill" href="https://in.linkedin.com/in/nachiket-narkhede" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <div class="hero-actions">
+              <a class="button" href="https://github.com/nachiketnarkhede" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="button" href="https://www.linkedin.com/in/nachiket-narkhede/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             </div>
-
           </div>
+
         </div>
       </div>
-    </section>
 
-  </main>
+    </div>
+  </section>
 
-  <!-- FOOTER -->
-  <footer class="wrap">
-    <span>© <span id="year">2026</span> Nachiket Narkhede</span>
-    <span>Independent work · Continuously learning.</span>
-    <a class="backtop" href="#top">Back to top ↑</a>
-  </footer>
+</main>
 
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+<footer class="wrap">
+  <span>© <span id="year"></span> Nachiket Narkhede</span>
+  <span>Independent work · Continuously learning</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
