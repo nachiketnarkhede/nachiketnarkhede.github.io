@@ -1,1685 +1,2335 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f8f5">
-
-<title>Nachiket Narkhede | Engineering & Research</title>
-
-<meta name="description" content="Nachiket Narkhede — Electronics and Telecommunication Engineering student exploring embedded systems, AI architectures, computer architecture and independent research.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --bg:#f8f8f5;
-  --white:#fff;
-  --ink:#17202b;
-  --navy:#14283e;
-  --blue:#3158bd;
-  --muted:#727b85;
-  --line:#e2e5e5;
-  --soft:#eef2f8;
-  --serif:"Playfair Display",Georgia,serif;
-  --sans:"DM Sans",Arial,sans-serif;
-  --mono:"DM Mono",monospace;
-  --max:1120px;
-}
-
-*{box-sizing:border-box}
-
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
-}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:var(--sans);
-  -webkit-font-smoothing:antialiased;
-}
-
-a{
-  color:inherit;
-  text-decoration:none;
-}
-
-a:focus-visible{
-  outline:3px solid var(--blue);
-  outline-offset:4px;
-}
-
-.wrap{
-  width:min(var(--max),calc(100% - 54px));
-  margin:auto;
-}
-
-/* NAVIGATION */
-
-header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:rgba(248,248,245,.94);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
-
-.nav{
-  min-height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
-}
-
-.logo{
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:-.035em;
-  white-space:nowrap;
-}
-
-.logo span{color:var(--blue)}
-
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
-.nav-links a{
-  font-size:10px;
-  color:var(--muted);
-  transition:.2s;
-}
-
-.nav-links a:hover{color:var(--blue)}
-
-/* COMMON */
-
-.eyebrow,
-.index,
-.meta,
-.mono{
-  font-family:var(--mono);
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:.09em;
-}
-
-.eyebrow,.index{color:var(--blue)}
-
-section{
-  padding:82px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.section-heading{
-  display:grid;
-  grid-template-columns:180px 1fr;
-  gap:30px;
-  margin-bottom:38px;
-}
-
-.index{padding-top:9px}
-
-h2{
-  margin:0;
-  font-family:var(--serif);
-  font-weight:500;
-  font-size:clamp(36px,5vw,56px);
-  line-height:1.08;
-  letter-spacing:-.045em;
-}
-
-.section-intro{
-  color:var(--muted);
-  max-width:680px;
-  font-size:13px;
-  line-height:1.9;
-  margin:15px 0 0;
-}
-
-.link{
-  color:var(--blue);
-  font-size:11px;
-  font-weight:600;
-}
-
-.link:hover{text-decoration:underline}
-
-/* HERO */
-
-.hero{
-  display:grid;
-  grid-template-columns:1fr 280px;
-  gap:65px;
-  align-items:center;
-  padding:94px 0 82px;
-}
-
-.hero h1{
-  font-size:clamp(54px,8vw,92px);
-  letter-spacing:-.085em;
-  line-height:.97;
-  margin:25px 0;
-  font-weight:600;
-}
-
-.hero h1 em{
-  font-family:var(--serif);
-  font-weight:500;
-  letter-spacing:-.06em;
-}
-
-.hero-text{
-  max-width:670px;
-  color:#505b66;
-  font-size:15px;
-  line-height:1.95;
-}
-
-.hero-text strong{
-  color:var(--ink);
-  font-weight:600;
-}
-
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:27px;
-}
-
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:42px;
-  padding:11px 16px;
-  border:1px solid var(--line);
-  font-size:11px;
-  font-weight:600;
-  transition:.2s;
-}
-
-.btn-primary{
-  background:var(--navy);
-  color:white;
-  border-color:var(--navy);
-}
-
-.btn:hover{
-  color:var(--blue);
-  border-color:var(--blue);
-}
-
-.btn-primary:hover{
-  background:var(--blue);
-  color:white;
-}
-
-.profile{
-  padding:9px;
-  background:white;
-  border:1px solid var(--line);
-}
-
-.profile img{
-  display:block;
-  width:100%;
-  aspect-ratio:4/5;
-  object-fit:cover;
-  object-position:center 25%;
-  background:#e9ecef;
-}
-
-.profile-caption{
-  padding:12px 3px 3px;
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  font-family:var(--mono);
-  font-size:9px;
-  text-transform:uppercase;
-  color:var(--muted);
-}
-
-/* INTEREST BAR */
-
-.interests{
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  padding:17px 0;
-}
-
-.interest-inner{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  font-family:var(--mono);
-  font-size:9px;
-  color:var(--muted);
-  text-transform:uppercase;
-}
-
-.interest-inner span:before{
-  content:"— ";
-  color:var(--blue);
-}
-
-/* NEWS */
-
-.news-list{border-top:1px solid var(--ink)}
-
-.news{
-  display:grid;
-  grid-template-columns:130px 1fr 120px;
-  gap:20px;
-  padding:21px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.news-date{
-  font-family:var(--mono);
-  font-size:10px;
-  color:var(--muted);
-}
-
-.news h3{
-  margin:0 0 7px;
-  font-size:15px;
-  letter-spacing:-.03em;
-}
-
-.news p{
-  margin:0;
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.8;
-}
-
-.news-type{
-  color:var(--blue);
-  font-family:var(--mono);
-  font-size:9px;
-  text-transform:uppercase;
-}
-
-/* RESEARCH */
-
-.feature{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:28px;
-  padding:30px;
-  background:var(--navy);
-  color:white;
-  margin-bottom:30px;
-}
-
-.feature .eyebrow{color:#b9c9ff}
-
-.feature h3{
-  font-family:var(--serif);
-  font-weight:500;
-  font-size:35px;
-  line-height:1.12;
-  margin:18px 0 0;
-}
-
-.feature p{
-  color:#d1d8e1;
-  font-size:12px;
-  line-height:1.95;
-  margin:0;
-}
-
-.entries{border-top:1px solid var(--ink)}
-
-.entry{
-  display:grid;
-  grid-template-columns:145px 1fr 135px;
-  gap:24px;
-  padding:25px 0;
-  border-bottom:1px solid var(--line);
-  align-items:start;
-}
-
-.entry-meta{
-  font-family:var(--mono);
-  font-size:9px;
-  line-height:1.9;
-  color:var(--muted);
-  text-transform:uppercase;
-}
-
-.entry h3{
-  font-size:21px;
-  line-height:1.25;
-  letter-spacing:-.045em;
-  margin:0 0 10px;
-}
-
-.entry p{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.9;
-  margin:0;
-}
-
-.entry-links{
-  display:flex;
-  flex-direction:column;
-  gap:11px;
-}
-
-.entry-links a{
-  color:var(--blue);
-  font-size:10px;
-  font-weight:600;
-}
-
-/* PROJECTS */
-
-.project-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:14px;
-}
-
-.project{
-  padding:25px;
-  border:1px solid var(--line);
-  background:white;
-  min-height:240px;
-  display:flex;
-  flex-direction:column;
-  transition:.2s;
-}
-
-.project:hover{
-  border-color:#aebbd0;
-  transform:translateY(-3px);
-}
-
-.project-label{
-  display:flex;
-  justify-content:space-between;
-  font-family:var(--mono);
-  font-size:9px;
-  text-transform:uppercase;
-  color:var(--muted);
-}
-
-.project-label span:first-child{color:var(--blue)}
-
-.project h3{
-  font-family:var(--serif);
-  font-size:31px;
-  font-weight:500;
-  margin:36px 0 10px;
-}
-
-.project p{
-  font-size:12px;
-  line-height:1.85;
-  color:var(--muted);
-  margin:0;
-}
-
-.tags{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-  margin-top:16px;
-}
-
-.tag{
-  font-family:var(--mono);
-  font-size:9px;
-  padding:5px 8px;
-  border:1px solid var(--line);
-  color:var(--muted);
-}
-
-.project-bottom{
-  display:flex;
-  justify-content:flex-end;
-  margin-top:auto;
-  padding-top:20px;
-}
-
-/* EXPERIENCE AND EDUCATION */
-
-.timeline{border-top:1px solid var(--ink)}
-
-.timeline-row{
-  display:grid;
-  grid-template-columns:150px 1fr;
-  gap:25px;
-  padding:25px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.timeline-date{
-  font-family:var(--mono);
-  font-size:10px;
-  color:var(--muted);
-  line-height:1.9;
-}
-
-.timeline-row h3{
-  font-size:20px;
-  letter-spacing:-.04em;
-  margin:0 0 6px;
-}
-
-.timeline-role{
-  color:var(--blue);
-  font-size:11px;
-  margin-bottom:12px;
-}
-
-.timeline-row p{
-  font-size:12px;
-  line-height:1.9;
-  color:var(--muted);
-  margin:0;
-  max-width:740px;
-}
-
-.education-box{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:20px;
-  padding:25px;
-  background:var(--soft);
-  border:1px solid #dce3ee;
-}
-
-.education-box h3{
-  font-size:20px;
-  margin:0 0 8px;
-  letter-spacing:-.04em;
-}
-
-.education-box p{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-  margin:0;
-}
-
-.education-year{
-  color:var(--blue);
-  font-family:var(--mono);
-  font-size:10px;
-  white-space:nowrap;
-}
-
-/* KOREAN INSTITUTIONS */
-
-.korea-section{
-  background:#f1f3f5;
-}
-
-.korea-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:20px;
-  margin-bottom:35px;
-}
-
-.korea-heading .side-note{
-  font-family:var(--mono);
-  font-size:9px;
-  color:var(--muted);
-  text-transform:uppercase;
-  text-align:right;
-}
-
-.institution-list{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:15px;
-}
-
-.institution{
-  background:white;
-  border:1px solid #e1e5e8;
-  padding:28px;
-}
-
-.institution-top{
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  align-items:start;
-  padding-bottom:21px;
-  border-bottom:1px solid var(--line);
-}
-
-.institution-country{
-  color:var(--blue);
-  font-family:var(--mono);
-  font-size:9px;
-  text-transform:uppercase;
-  letter-spacing:.1em;
-}
-
-.institution h3{
-  font-family:var(--serif);
-  font-weight:500;
-  font-size:29px;
-  margin:8px 0 5px;
-}
-
-.institution-subtitle{
-  color:var(--muted);
-  font-size:11px;
-}
-
-.institution-mark{
-  font-family:var(--serif);
-  font-size:30px;
-  color:#d4dbe4;
-  white-space:nowrap;
-}
-
-.course-list{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:0 25px;
-}
-
-.course{
-  padding:19px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.course h4{
-  font-size:14px;
-  line-height:1.5;
-  margin:0 0 7px;
-}
-
-.course p{
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.7;
-  margin:0 0 9px;
-}
-
-.course-meta{
-  font-family:var(--mono);
-  font-size:9px;
-  color:var(--blue);
-}
-
-.course a{
-  display:inline-block;
-  margin-top:10px;
-  font-size:10px;
-  color:var(--blue);
-  font-weight:600;
-}
-
-.institution-footer{
-  margin-top:16px;
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-.institution-footer a{
-  font-size:10px;
-  color:var(--blue);
-  font-weight:600;
-}
-
-/* PROFESSIONAL CREDENTIALS */
-
-.credential-groups{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:35px;
-}
-
-.credential-group-heading{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  margin-bottom:17px;
-}
-
-.credential-group-heading h3{
-  font-family:var(--serif);
-  font-weight:500;
-  font-size:25px;
-  margin:0;
-}
-
-.credential-group-heading span{
-  font-family:var(--mono);
-  font-size:9px;
-  color:var(--muted);
-}
-
-.credential-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-.credential{
-  border:1px solid var(--line);
-  background:white;
-  padding:20px;
-  display:flex;
-  flex-direction:column;
-  min-height:185px;
-  transition:.2s;
-}
-
-.credential:hover{border-color:#aebbd0}
-
-.credential-top{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  font-family:var(--mono);
-  font-size:9px;
-  color:var(--muted);
-  text-transform:uppercase;
-}
-
-.credential h4{
-  font-size:17px;
-  line-height:1.35;
-  letter-spacing:-.035em;
-  margin:23px 0 8px;
-}
-
-.credential p{
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.8;
-  margin:0 0 10px;
-}
-
-.credential-id{
-  font-family:var(--mono);
-  font-size:9px;
-  color:#89919a;
-  overflow-wrap:anywhere;
-  margin-bottom:12px;
-}
-
-.credential a{
-  color:var(--blue);
-  font-size:10px;
-  font-weight:600;
-  margin-top:auto;
-  padding-top:10px;
-}
-
-.credential a:hover{text-decoration:underline}
-
-.small-note{
-  font-size:10px;
-  line-height:1.8;
-  color:var(--muted);
-  margin-top:20px;
-  max-width:850px;
-}
-
-/* ABOUT */
-
-.about-grid{
-  display:grid;
-  grid-template-columns:1fr .8fr;
-  gap:45px;
-}
-
-.about-grid>p{
-  font-size:14px;
-  line-height:2;
-  color:#505b66;
-  margin:0;
-}
-
-.interest-list{border-top:1px solid var(--line)}
-
-.about-interest{
-  display:flex;
-  gap:17px;
-  padding:13px 0;
-  border-bottom:1px solid var(--line);
-  font-size:11px;
-}
-
-.about-interest span{
-  font-family:var(--mono);
-  color:var(--blue);
-}
-
-/* CONTACT */
-
-.contact{
-  background:var(--navy);
-  color:white;
-  border:0;
-}
-
-.contact .index,.contact .eyebrow{color:#b9c9ff}
-
-.contact h2{max-width:700px}
-
-.contact-content{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:30px;
-  margin-top:22px;
-}
-
-.contact-content p{
-  color:#d3dbe4;
-  font-size:12px;
-  line-height:1.9;
-  max-width:500px;
-}
-
-.contact .btn{
-  border-color:#ffffff66;
-  color:white;
-}
-
-.contact .btn:hover{
-  background:white;
-  color:var(--navy);
-}
-
-/* FOOTER */
-
-footer{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-  padding:22px 0;
-  color:var(--muted);
-  font-family:var(--mono);
-  font-size:9px;
-  text-transform:uppercase;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:850px){
-  .nav{align-items:flex-start;flex-direction:column;padding:15px 0}
-  .nav-links{gap:13px}
-  .hero{gap:30px}
-  .entry{grid-template-columns:115px 1fr}
-  .entry-links{
-    grid-column:2;
-    flex-direction:row;
-    flex-wrap:wrap;
-  }
-  .news{grid-template-columns:100px 1fr}
-  .news-type{grid-column:2}
-}
-
-@media(max-width:620px){
-  .wrap{width:calc(100% - 34px)}
-  section{padding:60px 0}
-  .hero{
-    grid-template-columns:1fr;
-    padding:58px 0;
-    gap:30px;
-  }
-  .profile{width:min(70%,270px)}
-  .section-heading{
-    grid-template-columns:1fr;
-    gap:13px;
-  }
-  .feature{grid-template-columns:1fr;padding:23px}
-  .project-grid,.credential-grid,.course-list{grid-template-columns:1fr}
-  .entry,.timeline-row{grid-template-columns:1fr;gap:10px}
-  .entry-links{grid-column:auto}
-  .news{grid-template-columns:1fr;gap:8px}
-  .news-type{grid-column:auto}
-  .education-box{grid-template-columns:1fr}
-  .korea-heading{align-items:flex-start;flex-direction:column}
-  .korea-heading .side-note{text-align:left}
-  .institution{padding:20px}
-  .institution-top{gap:10px}
-  .institution-mark{font-size:22px}
-  .about-grid{grid-template-columns:1fr;gap:25px}
-  .contact-content{align-items:flex-start;flex-direction:column}
-}
-
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6f2">
+
+  <title>Nachiket Narkhede | Electronics, Computing & Independent R&D</title>
+
+  <meta name="description"
+    content="Nachiket Narkhede — Electronics and Telecommunication Engineering student exploring embedded systems, artificial intelligence, computing architectures and independent engineering research.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #f7f6f2;
+      --surface: #ffffff;
+      --surface-soft: #f0efe9;
+      --ink: #17212b;
+      --muted: #68727d;
+      --line: #deded7;
+      --blue: #2454c5;
+      --blue-soft: #e9eefb;
+      --navy: #14253d;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+      --mono: "DM Mono", monospace;
+      --width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--width), calc(100% - 48px));
+      margin: auto;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .blue {
+      color: var(--blue);
+    }
+
+    .section {
+      padding: 105px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      margin-bottom: 48px;
+    }
+
+    .section-heading h2 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 47px);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.2;
+      margin-top: 12px;
+    }
+
+    .section-heading p {
+      max-width: 390px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      color: var(--blue);
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 246, 242, .93);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -.03em;
+    }
+
+    .brand span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      color: var(--muted);
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-links .nav-contact {
+      border: 1px solid var(--ink);
+      padding: 9px 14px;
+      color: var(--ink);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 105px 0 100px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr .7fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(47px, 7vw, 79px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      margin: 23px 0;
+    }
+
+    .hero h1 span {
+      color: var(--blue);
+    }
+
+    .hero-description {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue);
+    }
+
+    .profile-frame {
+      position: relative;
+      max-width: 300px;
+      margin-left: auto;
+    }
+
+    .profile-frame::before {
+      content: "";
+      position: absolute;
+      inset: 15px -15px -15px 15px;
+      border: 1px solid var(--blue);
+      opacity: .5;
+    }
+
+    .profile-image {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background: var(--surface-soft);
+      filter: saturate(.8);
+    }
+
+    .profile-caption {
+      margin-top: 27px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      padding-top: 35px;
+      margin-top: 45px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-meta div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-meta strong {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-meta span {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* NEWS */
+
+    .news-strip {
+      padding: 24px 0;
+      background: var(--navy);
+      color: white;
+    }
+
+    .news-inner {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .news-inner .mono {
+      color: #9db5ef;
+      white-space: nowrap;
+    }
+
+    .news-inner p {
+      font-size: 13px;
+      color: #e2e7f0;
+    }
+
+    /* RESEARCH */
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .research-card {
+      background: var(--background);
+      padding: 30px;
+      min-height: 190px;
+      transition: .2s;
+    }
+
+    .research-card:hover {
+      background: white;
+    }
+
+    .research-number {
+      font-family: var(--mono);
+      color: var(--blue);
+      font-size: 11px;
+    }
+
+    .research-card h3 {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+      margin: 20px 0 10px;
+    }
+
+    .research-card p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 440px;
+    }
+
+    /* PROJECTS */
+
+    .project-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 75px 1fr auto;
+      gap: 25px;
+      align-items: start;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-number {
+      font-family: var(--mono);
+      color: var(--blue);
+      font-size: 12px;
+      padding-top: 6px;
+    }
+
+    .project h3 {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .project p {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      padding: 5px 9px;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .project-link {
+      font-size: 12px;
+      color: var(--blue);
+      white-space: nowrap;
+      padding-top: 7px;
+    }
+
+    /* EXPERIENCE */
+
+    .experience-intro {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: -25px;
+      margin-bottom: 48px;
+    }
+
+    .experience-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .experience-card {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 45px;
+      padding: 43px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .experience-meta {
+      padding-top: 5px;
+    }
+
+    .experience-meta .period {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .08em;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+
+    .experience-meta .location {
+      display: block;
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .experience-content h3 {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .experience-content .organization {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+      margin: 5px 0 18px;
+    }
+
+    .experience-content > p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 760px;
+      margin-bottom: 18px;
+    }
+
+    .experience-content h4 {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 23px 0 12px;
+    }
+
+    .experience-content ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .experience-content li {
+      position: relative;
+      padding-left: 19px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .experience-content li::before {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: var(--blue);
+      left: 0;
+      top: 10px;
+    }
+
+    .experience-content strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .experience-note {
+      background: var(--surface-soft);
+      padding: 16px 19px;
+      border-left: 2px solid var(--blue);
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .experience-projects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    .experience-projects a {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--blue);
+      border-bottom: 1px solid #b9c8ef;
+      padding-bottom: 3px;
+    }
+
+    /* EDUCATION */
+
+    .education-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      padding: 30px;
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .education-card h3 {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 500;
+      margin: 10px 0;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .education-details {
+      border-left: 1px solid var(--line);
+      padding-left: 30px;
+    }
+
+    .education-details div {
+      margin-bottom: 17px;
+    }
+
+    .education-details span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .education-details strong {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* KOREAN INSTITUTIONS */
+
+    .institution-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .institution-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 275px;
+      padding: 26px;
+      background: white;
+      border: 1px solid var(--line);
+      transition: .2s;
+    }
+
+    .institution-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-3px);
+    }
+
+    .institution-country {
+      font-family: var(--mono);
+      color: var(--blue);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .institution-card h3 {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 500;
+      margin: 20px 0 5px;
+    }
+
+    .institution-card .institution-full {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .institution-courses {
+      display: grid;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .institution-course {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .institution-course strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .institution-course span {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .institution-link {
+      font-size: 11px;
+      color: var(--blue);
+      margin-top: 18px;
+    }
+
+    /* CREDENTIALS */
+
+    .credential-group {
+      margin-bottom: 48px;
+    }
+
+    .credential-group h3 {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 5px;
+    }
+
+    .credential {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .credential h4 {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .credential p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .credential a {
+      color: var(--blue);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .about-grid h2 {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .about-text p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.9;
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 30px;
+    }
+
+    .about-value {
+      background: var(--background);
+      padding: 18px;
+    }
+
+    .about-value strong {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    .about-value span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      background: var(--navy);
+      color: white;
+      border: none;
+    }
+
+    .contact-section .eyebrow {
+      color: #9db5ef;
+    }
+
+    .contact-section h2 {
+      font-family: var(--serif);
+      font-size: clamp(37px, 5vw, 58px);
+      font-weight: 500;
+      line-height: 1.2;
+      max-width: 700px;
+      margin: 18px 0;
+    }
+
+    .contact-section p {
+      color: #c2cbd8;
+      font-size: 14px;
+      max-width: 540px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 32px;
+    }
+
+    .contact-links a {
+      padding: 11px 16px;
+      border: 1px solid #52647d;
+      font-size: 12px;
+      transition: .2s;
+    }
+
+    .contact-links a:hover {
+      background: white;
+      color: var(--navy);
+      border-color: white;
+    }
+
+    footer {
+      background: var(--navy);
+      border-top: 1px solid #33445c;
+      padding: 22px 0;
+      color: #aab6c8;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .experience-card {
+        grid-template-columns: 165px 1fr;
+        gap: 25px;
+      }
+
+      .institution-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 34px, var(--width));
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 15px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 22px;
+        background: var(--background);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-frame {
+        max-width: 220px;
+        margin: 30px 15px 0 0;
+      }
+
+      .hero-meta {
+        gap: 20px;
+      }
+
+      .news-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .research-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project {
+        grid-template-columns: 35px 1fr;
+        gap: 12px;
+      }
+
+      .project-link {
+        grid-column: 2;
+      }
+
+      .experience-card {
+        grid-template-columns: 1fr;
+        gap: 17px;
+        padding: 32px 0;
+      }
+
+      .experience-content h3 {
+        font-size: 24px;
+      }
+
+      .education-card {
+        grid-template-columns: 1fr;
+      }
+
+      .education-details {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 22px 0 0;
+      }
+
+      .institution-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .credential {
+        align-items: flex-start;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#top">NACHIKET NARKHEDE <span>/</span> PERSONAL RESEARCH</a>
+  <!-- NAVIGATION -->
 
-    <nav class="nav-links">
-      <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Background</a>
-      <a href="#korea">Korea</a>
-      <a href="#credentials">Credentials</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact ↗</a>
-    </nav>
-  </div>
-</header>
+  <header>
+    <div class="container nav">
 
-<main id="top">
+      <a href="#home" class="brand">
+        Nachiket<span>.</span>
+      </a>
 
-<!-- HERO -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+      </button>
 
-<div class="wrap hero">
+      <nav class="nav-links" id="navLinks">
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-contact">Contact ↗</a>
+      </nav>
 
-  <div>
-    <div class="eyebrow">Electronics · Computing · Independent research</div>
-
-    <h1>Engineering<br>across <em>systems.</em></h1>
-
-    <p class="hero-text">
-      I'm <strong>Nachiket Narkhede</strong>, an Electronics and Telecommunication
-      Engineering student at Sandip Institute of Technology &amp; Research Centre,
-      Nashik. My interests lie in the intersection of electronics, embedded computing,
-      intelligent software architectures and hardware–software integration.
-      I explore these areas through independent engineering projects and research-oriented work.
-    </p>
-
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#research">Explore research ↘</a>
-      <a class="btn" href="https://github.com/nachiketnarkhede" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a class="btn" href="https://www.linkedin.com/in/nachiket-narkhede/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
-  </div>
+  </header>
 
-  <div class="profile">
-    <img src="assets/profile.png" alt="Nachiket Narkhede">
-    <div class="profile-caption">
-      <span>Personal profile</span>
-      <span>2026—</span>
-    </div>
-  </div>
 
-</div>
+  <!-- HERO -->
 
-<div class="interests">
-  <div class="wrap interest-inner">
-    <span>Embedded systems</span>
-    <span>AI architectures</span>
-    <span>RISC-V</span>
-    <span>Edge computing</span>
-    <span>Telecommunications</span>
-    <span>Semiconductors</span>
-  </div>
-</div>
+  <main>
 
-<!-- NEWS -->
+    <section class="hero" id="home">
+      <div class="container">
 
-<section id="news">
-<div class="wrap">
+        <div class="hero-grid">
 
-  <div class="section-heading">
-    <div class="index">01 / Updates</div>
-    <div>
-      <h2>Recent work<br>and milestones.</h2>
-      <p class="section-intro">
-        Selected research releases, engineering work and academic developments.
-      </p>
-    </div>
-  </div>
+          <div>
 
-  <div class="news-list">
+            <div class="eyebrow">
+              Electronics · Computing · Independent R&D
+            </div>
 
-    <article class="news">
-      <div class="news-date">30 NOV 2026</div>
-      <div>
-        <h3>LTM-Based Multi-Agent Orchestration for Intelligent 5G Network Operations</h3>
-        <p>Released an independent research paper proposing a human-supervised framework for telecom operations.</p>
-      </div>
-      <div class="news-type">Research</div>
-    </article>
+            <h1>
+              Engineering<br>
+              across <span>systems.</span>
+            </h1>
 
-    <article class="news">
-      <div class="news-date">28 NOV 2026</div>
-      <div>
-        <h3>ORCHESTRA-X — Resilient Multi-LLM Orchestration</h3>
-        <p>Published research on resilient model orchestration and structural information retrieval.</p>
-      </div>
-      <div class="news-type">Publication</div>
-    </article>
+            <p class="hero-description">
+              I am an Electronics and Telecommunication Engineering student
+              exploring the intersection of embedded systems, artificial
+              intelligence, computing architectures and hardware–software
+              integration through independent research and engineering
+              development.
+            </p>
 
-    <article class="news">
-      <div class="news-date">OCT 2026</div>
-      <div>
-        <h3>EdgeMind — RISC-V-Based Edge Classification System</h3>
-        <p>Explored the implementation of machine-learning decision logic across Python and RISC-V RV32I.</p>
-      </div>
-      <div class="news-type">Engineering</div>
-    </article>
+            <div class="hero-actions">
+              <a href="#projects" class="button button-primary">
+                Explore my work ↗
+              </a>
 
-  </div>
-</div>
-</section>
+              <a href="https://github.com/nachiketnarkhede"
+                 target="_blank" rel="noopener"
+                 class="button">
+                GitHub ↗
+              </a>
+            </div>
 
-<!-- RESEARCH -->
+            <div class="hero-meta">
+              <div>
+                <strong>Electronics & Telecommunication</strong>
+                <span>Academic Discipline</span>
+              </div>
 
-<section id="research">
-<div class="wrap">
+              <div>
+                <strong>Independent Research</strong>
+                <span>Technical Direction</span>
+              </div>
 
-  <div class="section-heading">
-    <div class="index">02 / Research</div>
-    <div>
-      <h2>Research and<br>technical investigations.</h2>
-      <p class="section-intro">
-        Independent research outputs and technical documentation across AI systems,
-        telecommunications, computing and embedded engineering.
-      </p>
-    </div>
-  </div>
+              <div>
+                <strong>India</strong>
+                <span>Location</span>
+              </div>
+            </div>
 
-  <div class="feature">
-    <div>
-      <div class="eyebrow">Research approach</div>
-      <h3>Understand the architecture.<br>Examine the behaviour.</h3>
-    </div>
-    <p>
-      I am interested in how systems are designed, how their components interact
-      and how architectural decisions influence reliability, efficiency and
-      behaviour. My work combines conceptual investigation with implementation
-      and technical documentation.
-    </p>
-  </div>
+          </div>
 
-  <div class="entries">
+          <div>
+            <div class="profile-frame">
+              <img
+                src="assets/profile.png"
+                alt="Nachiket Narkhede"
+                class="profile-image">
+            </div>
 
-    <article class="entry">
-      <div class="entry-meta">
-        ZENODO<br>VERSION 1.3<br>28 NOV 2026
-      </div>
-      <div>
-        <h3>ORCHESTRA-X: Resilient Multi-LLM Orchestration and Structural Information Retrieval</h3>
-        <p>
-          Research on resilient multi-model orchestration and retrieval-oriented
-          system design, associated with the ZEQUI AI implementation.
-        </p>
-      </div>
-      <div class="entry-links">
-        <a href="https://zenodo.org/records/24627866" target="_blank" rel="noopener noreferrer">Zenodo record ↗</a>
-        <a href="https://doi.org/10.5281/zenodo.24627866" target="_blank" rel="noopener noreferrer">DOI ↗</a>
-        <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-" target="_blank" rel="noopener noreferrer">Source code ↗</a>
-      </div>
-    </article>
+            <div class="profile-caption">
+              Independent engineering & research
+            </div>
+          </div>
 
-    <article class="entry">
-      <div class="entry-meta">
-        ZENODO<br>VERSION 1.0<br>30 NOV 2026
-      </div>
-      <div>
-        <h3>LTM-Based Multi-Agent Orchestration for Intelligent 5G Network Operations: A Human-Supervised Framework</h3>
-        <p>
-          A conceptual framework for specialised Large Telecom Model agents
-          covering telemetry, fault analysis, planning and policy, with
-          deterministic safeguards and human approval.
-        </p>
-      </div>
-      <div class="entry-links">
-        <a href="https://zenodo.org/records/24685807" target="_blank" rel="noopener noreferrer">Zenodo record ↗</a>
-        <a href="https://doi.org/10.5281/zenodo.24685807" target="_blank" rel="noopener noreferrer">DOI ↗</a>
-      </div>
-    </article>
-
-    <article class="entry">
-      <div class="entry-meta">
-        INDEPENDENT<br>RESEARCH<br>2026
-      </div>
-      <div>
-        <h3>SystemPulse — Local-First System Intelligence</h3>
-        <p>
-          Research into local-first system intelligence and behavioural analysis,
-          accompanied by a separate project repository.
-        </p>
-      </div>
-      <div class="entry-links">
-        <a href="https://github.com/nachiketnarkhede/SystemPulse-Independent-Research-Paper-Local-First-System-Intelligence-Behavioral-Analysis" target="_blank" rel="noopener noreferrer">Research ↗</a>
-        <a href="https://github.com/nachiketnarkhede/SystemPulse" target="_blank" rel="noopener noreferrer">Project ↗</a>
-      </div>
-    </article>
-
-    <article class="entry">
-      <div class="entry-meta">
-        RESEARCH<br>DOCUMENT<br>2026
-      </div>
-      <div>
-        <h3>ZEQUI AI — Research Documentation</h3>
-        <p>
-          Research documentation associated with ZEQUI AI and its AI-enabled
-          software architecture.
-        </p>
-      </div>
-      <div class="entry-links">
-        <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-RESEARCH-PAPER" target="_blank" rel="noopener noreferrer">Research repository ↗</a>
-        <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-" target="_blank" rel="noopener noreferrer">Project source ↗</a>
-      </div>
-    </article>
-
-  </div>
-
-  <p class="small-note">
-    Research records are presented according to their deposited or repository status.
-    Independent research outputs should not be interpreted as peer-reviewed publications.
-  </p>
-
-</div>
-</section>
-
-<!-- PROJECTS -->
-
-<section id="projects">
-<div class="wrap">
-
-  <div class="section-heading">
-    <div class="index">03 / Engineering</div>
-    <div>
-      <h2>Selected projects.</h2>
-      <p class="section-intro">
-        Technical work connecting software, computing architecture,
-        edge intelligence and embedded sensing.
-      </p>
-    </div>
-  </div>
-
-  <div class="project-grid">
-
-    <article class="project">
-      <div class="project-label">
-        <span>AI systems</span>
-        <span>01</span>
-      </div>
-      <h3>ZEQUI AI</h3>
-      <p>
-        An AI-powered study and learning companion exploring model orchestration,
-        sequential provider fallback and multi-tool learning experiences.
-      </p>
-      <div class="tags">
-        <span class="tag">React</span>
-        <span class="tag">TypeScript</span>
-        <span class="tag">LLM systems</span>
-      </div>
-      <div class="project-bottom">
-        <a class="link" href="https://github.com/nachiketnarkhede/ZEQUI-AI-" target="_blank" rel="noopener noreferrer">Source code ↗</a>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-label">
-        <span>System intelligence</span>
-        <span>02</span>
-      </div>
-      <h3>SystemPulse</h3>
-      <p>
-        A local-first system intelligence project focused on system observation,
-        telemetry and behavioural analysis.
-      </p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">Telemetry</span>
-        <span class="tag">Local-first</span>
-      </div>
-      <div class="project-bottom">
-        <a class="link" href="https://github.com/nachiketnarkhede/SystemPulse" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-label">
-        <span>Edge computing</span>
-        <span>03</span>
-      </div>
-      <h3>EdgeMind</h3>
-      <p>
-        An edge-classification experiment combining a Python machine-learning
-        workflow with translated RISC-V RV32I decision logic.
-      </p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">Machine learning</span>
-        <span class="tag">RISC-V</span>
-      </div>
-      <div class="project-bottom">
-        <a class="link" href="https://github.com/nachiketnarkhede" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-label">
-        <span>Embedded sensing</span>
-        <span>04</span>
-      </div>
-      <h3>ESP32 SignalGuard</h3>
-      <p>
-        An embedded sensing project exploring ultrasonic sensor input validation,
-        pulse-duration checks and timeout handling.
-      </p>
-      <div class="tags">
-        <span class="tag">ESP32</span>
-        <span class="tag">Arduino C++</span>
-        <span class="tag">HC-SR04</span>
-      </div>
-      <div class="project-bottom">
-        <a class="link" href="https://github.com/nachiketnarkhede/ESP32-SignalGuard" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-      </div>
-    </article>
-
-  </div>
-</div>
-</section>
-
-<!-- EXPERIENCE -->
-
-<section id="experience">
-<div class="wrap">
-
-  <div class="section-heading">
-    <div class="index">04 / Background</div>
-    <div>
-      <h2>Experience and<br>academic foundation.</h2>
-    </div>
-  </div>
-
-  <div class="timeline">
-
-    <article class="timeline-row">
-      <div class="timeline-date">
-        NOV 2026 — PRESENT<br>
-        INDEPENDENT INITIATIVE
-      </div>
-      <div>
-        <h3>Ardhanarishwara Systems</h3>
-        <div class="timeline-role">Founder · Systems Architecture &amp; Independent R&amp;D</div>
-        <p>
-          An independent multidisciplinary R&amp;D initiative exploring electronics,
-          embedded systems, AI architectures and hardware–software integration.
-          Its work is organised around technical investigation, system design
-          and experimental projects.
-        </p>
-      </div>
-    </article>
-
-  </div>
-
-  <div style="margin-top:30px">
-    <div class="eyebrow" style="margin-bottom:14px">Education</div>
-
-    <div class="education-box">
-      <div>
-        <h3>B.Tech — Electronics &amp; Telecommunication Engineering</h3>
-        <p>
-          Sandip Institute of Technology &amp; Research Centre (SITRC), Nashik.<br>
-          Autonomous institute affiliated with Savitribai Phule Pune University (SPPU).
-        </p>
-      </div>
-      <div class="education-year">2026 — 2030</div>
-    </div>
-  </div>
-
-</div>
-</section>
-
-<!-- KOREAN INSTITUTIONS -->
-
-<section id="korea" class="korea-section">
-<div class="wrap">
-
-  <div class="korea-heading">
-    <div>
-      <div class="index" style="margin-bottom:15px">05 / International academic learning</div>
-      <h2>Korean academic<br>institutions.</h2>
-      <p class="section-intro">
-        Selected academic courses completed through South Korean universities.
-        Each institution is presented separately, with its associated coursework.
-      </p>
-    </div>
-    <div class="side-note">
-      SOUTH KOREA<br>
-      UNIVERSITY PROGRAMMES
-    </div>
-  </div>
-
-  <div class="institution-list">
-
-    <!-- KAIST -->
-
-    <article class="institution">
-
-      <div class="institution-top">
-        <div>
-          <div class="institution-country">Daejeon · South Korea</div>
-          <h3>Korea Advanced Institute of Science and Technology</h3>
-          <div class="institution-subtitle">KAIST · University coursework</div>
         </div>
-        <div class="institution-mark">KAIST</div>
-      </div>
-
-      <div class="course-list">
-
-        <article class="course">
-          <h4>Sensor Engineering I — Sensor Principles and Design Fundamentals</h4>
-          <p>
-            Sensor principles, design fundamentals and electronic engineering.
-          </p>
-          <div class="course-meta">ISSUED NOV 2026</div>
-          <div class="course-meta">ID: 2026-10-KOOC000017-00008</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-        <article class="course">
-          <h4>Smart Innovation Manufacturing for Non-AI Majors</h4>
-          <p>
-            AI concepts and their application in smart manufacturing.
-          </p>
-          <div class="course-meta">ISSUED NOV 2026</div>
-          <div class="course-meta">ID: 2026-10-KOOC000043-00013</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
 
       </div>
+    </section>
 
-      <div class="institution-footer">
-        <a href="https://www.kaist.ac.kr/en/" target="_blank" rel="noopener noreferrer">Official KAIST website ↗</a>
-        <span class="course-meta">2 COURSES</span>
-      </div>
 
-    </article>
+    <!-- NEWS -->
 
-    <!-- POSTECH -->
-
-    <article class="institution">
-
-      <div class="institution-top">
-        <div>
-          <div class="institution-country">Pohang · South Korea</div>
-          <h3>Pohang University of Science and Technology</h3>
-          <div class="institution-subtitle">POSTECH · Computational Thinking</div>
-        </div>
-        <div class="institution-mark">POSTECH</div>
-      </div>
-
-      <div class="course-list">
-
-        <article class="course">
-          <h4>Computational Thinking II</h4>
-          <p>
-            Computational thinking, problem solving and computer science.
-          </p>
-          <div class="course-meta">ISSUED NOV 2026</div>
-          <div class="course-meta">ID: 934a2692bae84d52bf71610a7262ba3e</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-        <article class="course">
-          <h4>Computational Thinking I</h4>
-          <p>
-            Foundational computational thinking and problem-solving concepts.
-          </p>
-          <div class="course-meta">ISSUED NOV 2026</div>
-          <div class="course-meta">ID: 7c552efa3a364688aa13b18f27c192cc</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-      </div>
-
-      <div class="institution-footer">
-        <a href="https://www.postech.ac.kr/eng/" target="_blank" rel="noopener noreferrer">Official POSTECH website ↗</a>
-        <span class="course-meta">2 COURSES</span>
-      </div>
-
-    </article>
-
-    <!-- SKKU -->
-
-    <article class="institution">
-
-      <div class="institution-top">
-        <div>
-          <div class="institution-country">Seoul · South Korea</div>
-          <h3>Sungkyunkwan University</h3>
-          <div class="institution-subtitle">SKKU Extension School · Machine Learning</div>
-        </div>
-        <div class="institution-mark">SKKU</div>
-      </div>
-
-      <div class="course-list">
-
-        <article class="course">
-          <h4>Machine Learning for Recommender Systems</h4>
-          <p>
-            Machine learning and artificial intelligence. Official course
-            completion certificate issued through SKKU Extension School.
-          </p>
-          <div class="course-meta">ISSUED 05 NOV 2026</div>
-          <div class="course-meta">ID: 2022-01-3</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-      </div>
-
-      <div class="institution-footer">
-        <a href="https://www.skku.edu/eng/" target="_blank" rel="noopener noreferrer">Official SKKU website ↗</a>
-        <span class="course-meta">1 COURSE · ENGLISH &amp; KOREAN CERTIFICATE VERSIONS</span>
-      </div>
-
-    </article>
-
-  </div>
-
-</div>
-</section>
-
-<!-- PROFESSIONAL CREDENTIALS -->
-
-<section id="credentials">
-<div class="wrap">
-
-  <div class="section-heading">
-    <div class="index">06 / Credentials</div>
-    <div>
-      <h2>Professional and<br>technical learning.</h2>
-      <p class="section-intro">
-        Selected programmes and credentials from technology companies,
-        technical learning platforms and industry initiatives.
-      </p>
-    </div>
-  </div>
-
-  <div class="credential-groups">
-
-    <!-- AI AND TECHNOLOGY -->
-
-    <div>
-      <div class="credential-group-heading">
-        <h3>Artificial Intelligence &amp; Technology</h3>
-        <span>01 / INDUSTRY LEARNING</span>
-      </div>
-
-      <div class="credential-grid">
-
-        <article class="credential">
-          <div class="credential-top"><span>AI · Entrepreneurship</span><span>Samsung India</span></div>
-          <h4>AI for Entrepreneurship</h4>
-          <p>AI-assisted development and the application of AI in business and entrepreneurship.</p>
-          <div class="credential-id">ISSUED DEC 2026</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-        <article class="credential">
-          <div class="credential-top"><span>Applied AI</span><span>OpenAI</span></div>
-          <h4>Apply AI at Work</h4>
-          <p>Applying AI to work processes, development and process automation.</p>
-          <div class="credential-id">ISSUED NOV 2026 · EXPIRES MAY 2027 · ID: 199988006</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-        <article class="credential">
-          <div class="credential-top"><span>Critical thinking</span><span>HP LIFE</span></div>
-          <h4>Critical Thinking in the AI Era</h4>
-          <p>Critical thinking, problem solving and business strategy in the context of AI.</p>
-          <div class="credential-id">ISSUED NOV 2026 · ID: 9f2877ae-9627-4f62-b1f8-64112cee9117</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-        <article class="credential">
-          <div class="credential-top"><span>AI strategy</span><span>HP LIFE</span></div>
-          <h4>Strategic Planning in the AI Age</h4>
-          <p>Strategic planning and business strategy in an AI-driven environment.</p>
-          <div class="credential-id">ISSUED OCT 2026 · ID: 606e3458-8158-4a64-a30e-fb20b3a555ca</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-        <article class="credential">
-          <div class="credential-top"><span>Artificial intelligence</span><span>Cisco</span></div>
-          <h4>Introduction to Modern AI</h4>
-          <p>Introduction to modern artificial intelligence concepts and applications.</p>
-          <div class="credential-id">ISSUED OCT 2026 · ID: a487572e-7e85-4f2d-af74-530f0c44dc6d</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-      </div>
-    </div>
-
-    <!-- AI HARDWARE -->
-
-    <div>
-      <div class="credential-group-heading">
-        <h3>AI Hardware &amp; Semiconductor Computing</h3>
-        <span>02 / HARDWARE</span>
-      </div>
-
-      <div class="credential-grid">
-
-        <article class="credential">
-          <div class="credential-top"><span>AI accelerators</span><span>AWS</span></div>
-          <h4>Generative AI Workloads on AWS: AI Chips — Trainium and Inferentia</h4>
-          <p>Coursework covering generative AI workloads and specialised AI accelerator hardware.</p>
-          <div class="credential-id">ISSUED NOV 2026</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-        <article class="credential">
-          <div class="credential-top"><span>AI accelerators</span><span>AWS</span></div>
-          <h4>AWS AI Chips — Trainium and Inferentia Fundamentals</h4>
-          <p>Fundamentals of specialised AI accelerator chips and their role in AI computing.</p>
-          <div class="credential-id">ISSUED NOV 2026</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-        <article class="credential">
-          <div class="credential-top"><span>Semiconductor technology</span><span>ISM</span></div>
-          <h4>Introduction to Semiconductors</h4>
-          <p>Micro-learning module introducing semiconductor processes and fabrication fundamentals.</p>
-          <div class="credential-id">ISSUED OCT 2026</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-        <article class="credential">
-          <div class="credential-top"><span>Edge AI</span><span>FutureSkills Prime</span></div>
-          <h4>AI at the Edge</h4>
-          <p>Learning focused on embedded systems and edge AI through the MeitY and nasscom initiative.</p>
-          <div class="credential-id">ISSUED OCT 2026</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-      </div>
-    </div>
-
-    <!-- ENGINEERING AND COMPUTING -->
-
-    <div>
-      <div class="credential-group-heading">
-        <h3>Engineering &amp; Computing</h3>
-        <span>03 / TECHNICAL</span>
-      </div>
-
-      <div class="credential-grid">
-
-        <article class="credential">
-          <div class="credential-top"><span>Computer architecture</span><span>Maven Silicon</span></div>
-          <h4>RISC-V Processor — RV32I Base ISA</h4>
-          <p>
-            RISC-V architecture, RV32I instruction formats, assembly programming,
-            ALU architecture, register files, pipelining, RTL simulation,
-            testbench development and synthesis.
-          </p>
-          <div class="credential-id">ISSUED OCT 2026</div>
-          <a href="https://elearn.maven-silicon.com/verify/MS48587" target="_blank" rel="noopener noreferrer">Verify credential ↗</a>
-        </article>
-
-        <article class="credential">
-          <div class="credential-top"><span>Machine learning</span><span>MathWorks</span></div>
-          <h4>Machine Learning Onramp</h4>
-          <p>
-            Completed 100% of interactive activities and assignments, exploring
-            classification workflows, data preparation and feature engineering using MATLAB.
-          </p>
-          <div class="credential-id">ISSUED OCT 2026</div>
-          <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=ecb6eb76-ad0d-4030-b3e0-1f06b898dcb8" target="_blank" rel="noopener noreferrer">Verify credential ↗</a>
-        </article>
-
-        <article class="credential">
-          <div class="credential-top"><span>Automation</span><span>IBM</span></div>
-          <h4>Surface Automation with IBM Robotic Process Automation</h4>
-          <p>Surface automation, user-interface interactions and repetitive workflow automation.</p>
-          <div class="credential-id">ISSUED OCT 2026</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-      </div>
-    </div>
-
-    <!-- TELECOM -->
-
-    <div>
-      <div class="credential-group-heading">
-        <h3>Telecommunications</h3>
-        <span>04 / NETWORK SYSTEMS</span>
-      </div>
-
-      <div class="credential-grid">
-
-        <article class="credential">
-          <div class="credential-top"><span>Telecom AI</span><span>FutureSkills Prime</span></div>
-          <h4>What Are Large Telecom Models?</h4>
-          <p>Introduction to Large Telecom Models and their role in telecommunications.</p>
-          <div class="credential-id">ISSUED OCT 2026</div>
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/" target="_blank" rel="noopener noreferrer">View credential ↗</a>
-        </article>
-
-      </div>
-    </div>
-
-  </div>
-
-  <p class="small-note">
-    Credentials are listed by issuing organisation and course title.
-    English and Korean certificate versions of the same SKKU course are
-    represented as one academic credential. The Samsung credential ID,
-    which contains encoded account information, is intentionally not displayed.
-  </p>
-
-  <p class="small-note">
-    Links labelled “View credential” currently open the LinkedIn certifications
-    page rather than an individual issuer verification page. Replace these with
-    direct credential URLs wherever available.
-  </p>
-
-</div>
-</section>
-
-<!-- ABOUT -->
-
-<section id="about">
-<div class="wrap">
-
-  <div class="section-heading">
-    <div class="index">07 / About</div>
-    <div>
-      <h2>Connecting disciplines.</h2>
-    </div>
-  </div>
-
-  <div class="about-grid">
-
-    <p>
-      My academic foundation is in Electronics and Telecommunication Engineering.
-      Alongside formal study, I explore independent engineering projects and
-      research-oriented work that connect embedded systems, computing architecture,
-      AI-enabled software and telecommunications.
-      <br><br>
-      I am particularly interested in how hardware and software decisions influence
-      the reliability, efficiency and behaviour of complete systems. My approach
-      is grounded in technical curiosity, experimentation and continuous learning.
-    </p>
-
-    <div class="interest-list">
-      <div class="about-interest"><span>01</span> Electronics and embedded systems</div>
-      <div class="about-interest"><span>02</span> AI architectures and orchestration</div>
-      <div class="about-interest"><span>03</span> Computer architecture and RISC-V</div>
-      <div class="about-interest"><span>04</span> Telecommunications and network intelligence</div>
-      <div class="about-interest"><span>05</span> Semiconductor technology</div>
-    </div>
-
-  </div>
-</div>
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-<div class="wrap">
-
-  <div class="section-heading">
-    <div class="index">08 / Contact</div>
-    <div>
-      <div class="eyebrow">Technical exchange · Research · Engineering</div>
-      <h2>Let's exchange<br>ideas and perspectives.</h2>
-
-      <div class="contact-content">
+    <section class="news-strip">
+      <div class="container news-inner">
+        <span class="mono">Current focus</span>
         <p>
-          For discussions around electronics, embedded systems, AI infrastructure,
-          computing architecture and telecommunications, connect through the links below.
+          Embedded intelligence · RISC-V computing · AI orchestration ·
+          Intelligent telecommunications
+        </p>
+      </div>
+    </section>
+
+
+    <!-- RESEARCH -->
+
+    <section class="section" id="research">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">01 / Research directions</div>
+            <h2>Areas of investigation</h2>
+          </div>
+
+          <p>
+            Exploring engineering problems through system-level analysis,
+            experimentation and technical implementation.
+          </p>
+        </div>
+
+        <div class="research-grid">
+
+          <article class="research-card">
+            <span class="research-number">R / 01</span>
+            <h3>Electronics & Embedded Systems</h3>
+            <p>
+              Microcontroller-based systems, electronic sensing,
+              signal integrity, measurement reliability and
+              hardware-level experimentation.
+            </p>
+          </article>
+
+          <article class="research-card">
+            <span class="research-number">R / 02</span>
+            <h3>Artificial Intelligence</h3>
+            <p>
+              AI application architectures, multi-model orchestration,
+              intelligent agents and resource-conscious computation.
+            </p>
+          </article>
+
+          <article class="research-card">
+            <span class="research-number">R / 03</span>
+            <h3>Computing Architectures</h3>
+            <p>
+              RISC-V instruction-level computing, system architecture,
+              memory behaviour and computational efficiency.
+            </p>
+          </article>
+
+          <article class="research-card">
+            <span class="research-number">R / 04</span>
+            <h3>Telecommunications</h3>
+            <p>
+              Intelligent network operations, Large Telecom Models,
+              multi-agent coordination and human-supervised systems.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- PROJECTS -->
+
+    <section class="section" id="projects">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">02 / Selected work</div>
+            <h2>Projects & implementations</h2>
+          </div>
+
+          <p>
+            Technical implementations and experimental systems
+            developed across software, electronics and computing.
+          </p>
+        </div>
+
+        <div class="project-list">
+
+          <article class="project">
+            <span class="project-number">01</span>
+
+            <div>
+              <h3>ZEQUI AI</h3>
+              <p>
+                An AI-powered application built around multi-provider
+                model integration, sequential fallback handling,
+                conversational interaction and information processing.
+                The implementation explores application architecture,
+                API integration and resilient model access.
+              </p>
+
+              <div class="project-tags">
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">AI Orchestration</span>
+                <span class="tag">Serverless</span>
+              </div>
+            </div>
+
+            <a class="project-link"
+               href="https://github.com/nachiketnarkhede/ZEQUI-AI-"
+               target="_blank" rel="noopener">
+              Repository ↗
+            </a>
+          </article>
+
+
+          <article class="project">
+            <span class="project-number">02</span>
+
+            <div>
+              <h3>SystemPulse</h3>
+              <p>
+                An independent exploration of local-first system
+                intelligence and behavioural analysis, focusing on
+                system-level observations, computational behaviour
+                and practical software architecture.
+              </p>
+
+              <div class="project-tags">
+                <span class="tag">System Intelligence</span>
+                <span class="tag">Local-first</span>
+                <span class="tag">Software Architecture</span>
+              </div>
+            </div>
+
+            <a class="project-link"
+               href="https://github.com/nachiketnarkhede/SystemPulse"
+               target="_blank" rel="noopener">
+              Repository ↗
+            </a>
+          </article>
+
+
+          <article class="project">
+            <span class="project-number">03</span>
+
+            <div>
+              <h3>EdgeMind</h3>
+              <p>
+                A RISC-V-oriented edge classification experiment
+                investigating how machine-learning decision logic
+                can be represented and evaluated across a Python
+                workflow and the RV32I instruction set.
+              </p>
+
+              <div class="project-tags">
+                <span class="tag">RISC-V</span>
+                <span class="tag">RV32I</span>
+                <span class="tag">Edge Computing</span>
+                <span class="tag">Machine Learning</span>
+              </div>
+            </div>
+
+            <a class="project-link"
+               href="https://github.com/nachiketnarkhede"
+               target="_blank" rel="noopener">
+              GitHub ↗
+            </a>
+          </article>
+
+
+          <article class="project">
+            <span class="project-number">04</span>
+
+            <div>
+              <h3>ESP32 SignalGuard</h3>
+              <p>
+                An embedded sensing experiment using an ESP32
+                development board and an ultrasonic sensor to
+                investigate distance measurement and timing behaviour.
+              </p>
+
+              <div class="project-tags">
+                <span class="tag">ESP32</span>
+                <span class="tag">Embedded Systems</span>
+                <span class="tag">Ultrasonic Sensing</span>
+              </div>
+            </div>
+
+            <a class="project-link"
+               href="https://github.com/nachiketnarkhede/ESP32-SignalGuard"
+               target="_blank" rel="noopener">
+              Repository ↗
+            </a>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- EXPERIENCE -->
+
+    <section class="section" id="experience">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">03 / Professional background</div>
+            <h2>Experience & technical leadership</h2>
+          </div>
+
+          <p>
+            Independent research initiatives, engineering development,
+            technical architecture and earlier digital product work.
+          </p>
+        </div>
+
+        <p class="experience-intro">
+          My experience has developed through independent initiatives
+          and project-based technical work, spanning software systems,
+          artificial intelligence, electronics and experimental engineering.
         </p>
 
-        <div class="hero-actions">
-          <a class="btn" href="https://github.com/nachiketnarkhede" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="btn" href="https://www.linkedin.com/in/nachiket-narkhede/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+
+        <div class="experience-list">
+
+
+          <!-- ARDHANARISHWARA R&D LEAD -->
+
+          <article class="experience-card">
+
+            <div class="experience-meta">
+              <span class="period">DEC 2026 — PRESENT</span>
+              <span class="location">Remote · India</span>
+            </div>
+
+            <div class="experience-content">
+
+              <h3>Research & Development (R&D) Lead</h3>
+
+              <div class="organization">
+                Ardhanarishwara Systems · Independent R&D Initiative
+              </div>
+
+              <p>
+                Leading research and development activities at
+                Ardhanarishwara Systems, an independent multidisciplinary
+                engineering initiative focused on investigating emerging
+                technologies and exploring integrated engineering systems.
+                The role centres on research direction, technical
+                investigation, experimental development and the
+                documentation of engineering work.
+              </p>
+
+              <h4>Research areas</h4>
+
+              <ul>
+                <li>
+                  <strong>Electronics & Telecommunications:</strong>
+                  Electronic sensing, embedded systems, signal processing
+                  and intelligent telecommunications.
+                </li>
+
+                <li>
+                  <strong>Artificial Intelligence:</strong>
+                  Intelligent application architectures, multi-model
+                  orchestration and AI-enabled computing systems.
+                </li>
+
+                <li>
+                  <strong>Computing & Edge Systems:</strong>
+                  Computing architectures, resource-aware processing
+                  and embedded intelligence.
+                </li>
+              </ul>
+
+              <h4>Core responsibilities</h4>
+
+              <ul>
+                <li>
+                  Directing independent technical research and
+                  identifying engineering problems for investigation.
+                </li>
+
+                <li>
+                  Planning experimental development and evaluating
+                  proposed system architectures.
+                </li>
+
+                <li>
+                  Developing research-oriented projects and technical
+                  documentation.
+                </li>
+
+                <li>
+                  Connecting theoretical investigation with practical
+                  implementation and engineering validation.
+                </li>
+              </ul>
+
+              <h4>Selected research</h4>
+
+              <ul>
+                <li>
+                  <strong>LTM-Based Multi-Agent Orchestration for
+                  Intelligent 5G Network Operations:</strong>
+                  A human-supervised framework exploring coordinated
+                  intelligent agents for telecommunications operations.
+                </li>
+
+                <li>
+                  <strong>ORCHESTRA-X:</strong>
+                  Research into resilient multi-LLM orchestration
+                  and structural information retrieval.
+                </li>
+
+                <li>
+                  <strong>The Memory Wall:</strong>
+                  An investigation into the relationship between
+                  processor performance and AI computational demands.
+                </li>
+              </ul>
+
+              <div class="experience-projects">
+                <a href="https://zenodo.org/records/24685807"
+                   target="_blank" rel="noopener">
+                  LTM Research ↗
+                </a>
+
+                <a href="https://zenodo.org/records/24627866"
+                   target="_blank" rel="noopener">
+                  ORCHESTRA-X ↗
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+
+          <!-- ARDHANARISHWARA FOUNDER -->
+
+          <article class="experience-card">
+
+            <div class="experience-meta">
+              <span class="period">NOV 2026 — PRESENT</span>
+              <span class="location">Nashik, Maharashtra, India</span>
+            </div>
+
+            <div class="experience-content">
+
+              <h3>Founder & Lead Systems Architect</h3>
+
+              <div class="organization">
+                Ardhanarishwara Systems · Self-employed
+              </div>
+
+              <p>
+                Founded and lead Ardhanarishwara Systems as an
+                independent multidisciplinary engineering initiative.
+                Its direction is centred on exploring the convergence
+                of electronics, artificial intelligence, software
+                engineering and computing systems through
+                system-level thinking and technical experimentation.
+              </p>
+
+              <h4>Technical domains</h4>
+
+              <ul>
+                <li>
+                  <strong>Electronics & Embedded Systems:</strong>
+                  Microcontroller-based systems, electronic sensing,
+                  signal processing and hardware experimentation.
+                </li>
+
+                <li>
+                  <strong>Artificial Intelligence:</strong>
+                  AI-driven applications, multi-model integration,
+                  intelligent agents and orchestration architectures.
+                </li>
+
+                <li>
+                  <strong>Software & Computing:</strong>
+                  Application architecture, backend systems,
+                  information retrieval and computational systems.
+                </li>
+
+                <li>
+                  <strong>Hardware–Software Integration:</strong>
+                  Sensor interfaces, communication protocols,
+                  embedded computing and interaction between
+                  physical and digital systems.
+                </li>
+
+                <li>
+                  <strong>Research & Development:</strong>
+                  Technical investigation, experimental prototyping,
+                  performance evaluation and research documentation.
+                </li>
+              </ul>
+
+              <h4>Architectural direction</h4>
+
+              <p>
+                The initiative follows a multidisciplinary approach:
+                understanding individual components, examining their
+                interactions and developing integrated systems
+                through structured engineering processes.
+              </p>
+
+              <div class="experience-note">
+                Engineering the Unseen. Architecting the Future.
+              </div>
+
+            </div>
+          </article>
+
+
+          <!-- INDEPENDENT SANDBOX -->
+
+          <article class="experience-card">
+
+            <div class="experience-meta">
+              <span class="period">JAN 2026 — DEC 2026</span>
+              <span class="location">Nashik, Maharashtra, India · Remote</span>
+            </div>
+
+            <div class="experience-content">
+
+              <h3>Systems Architect & Software Developer</h3>
+
+              <div class="organization">
+                Independent AI & Electronics Research Sandbox · Part-time
+              </div>
+
+              <p>
+                Conducted independent research, system architecture
+                and software development at the intersection of
+                artificial intelligence, electronics and computing.
+                The work focused on translating technical concepts
+                into functional implementations while investigating
+                modularity, reliability and system behaviour.
+              </p>
+
+              <h4>Software architecture & AI development</h4>
+
+              <ul>
+                <li>
+                  Designed and developed AI-driven applications,
+                  translating system concepts into functional
+                  software implementations.
+                </li>
+
+                <li>
+                  Structured full-stack application architectures,
+                  including client-side state management, API
+                  integrations, data pathways and serverless
+                  backend infrastructure.
+                </li>
+
+                <li>
+                  Developed modular AI application components
+                  for conversational interaction, summarisation,
+                  information processing and interactive
+                  learning environments.
+                </li>
+
+                <li>
+                  Explored multi-provider model integration,
+                  sequential fallback mechanisms, request handling
+                  and application-level reliability.
+                </li>
+              </ul>
+
+              <h4>Engineering investigation</h4>
+
+              <ul>
+                <li>
+                  Investigated fault tolerance, data validation,
+                  computational efficiency and resource-conscious
+                  software design.
+                </li>
+
+                <li>
+                  Explored embedded systems, microcontroller-based
+                  applications, electronic sensing and
+                  hardware–software integration.
+                </li>
+
+                <li>
+                  Examined system behaviour, signal integrity,
+                  timing uncertainty and measurement reliability
+                  through independent technical experiments.
+                </li>
+
+                <li>
+                  Produced architecture documentation,
+                  technical whitepapers and research-oriented
+                  engineering studies.
+                </li>
+              </ul>
+
+              <h4>Selected technical work</h4>
+
+              <div class="experience-projects">
+                <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-"
+                   target="_blank" rel="noopener">
+                  ZEQUI AI ↗
+                </a>
+
+                <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-RESEARCH-PAPER"
+                   target="_blank" rel="noopener">
+                  ZEQUI Research ↗
+                </a>
+
+                <a href="https://github.com/nachiketnarkhede/SystemPulse"
+                   target="_blank" rel="noopener">
+                  SystemPulse ↗
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+
+          <!-- KAALNATH LABS -->
+
+          <article class="experience-card">
+
+            <div class="experience-meta">
+              <span class="period">JAN 2025 — DEC 2026</span>
+              <span class="location">Nashik, Maharashtra, India · Remote</span>
+            </div>
+
+            <div class="experience-content">
+
+              <h3>Founder & Chief Technology Architect</h3>
+
+              <div class="organization">
+                Kaalnath Labs · Self-employed
+              </div>
+
+              <p>
+                Founded Kaalnath Labs as an independent software
+                and deep-technology research environment, serving
+                as a foundation for technical experimentation and
+                architecture development associated with earlier
+                technology initiatives.
+              </p>
+
+              <p>
+                The work concentrated on exploring efficient software
+                systems, artificial intelligence integration,
+                information retrieval and performance-oriented
+                application architectures.
+              </p>
+
+              <h4>Research & development focus</h4>
+
+              <ul>
+                <li>
+                  <strong>AI & Model Integration:</strong>
+                  Investigating AI integration approaches,
+                  API-connected architectures and
+                  resource-conscious model usage.
+                </li>
+
+                <li>
+                  <strong>Search & Information Retrieval:</strong>
+                  Exploring search engine concepts, information
+                  retrieval and approaches to improving
+                  search relevance and response efficiency.
+                </li>
+
+                <li>
+                  <strong>Application Architecture:</strong>
+                  Software engineering, backend systems,
+                  application structure and infrastructure
+                  integration.
+                </li>
+
+                <li>
+                  <strong>Performance Engineering:</strong>
+                  Investigating latency, resource utilisation,
+                  software efficiency and system performance.
+                </li>
+
+                <li>
+                  <strong>Development & Evaluation:</strong>
+                  Technical auditing, debugging, software testing,
+                  interface development and iterative refinement.
+                </li>
+              </ul>
+
+              <h4>Technical direction</h4>
+
+              <p>
+                Established a research-oriented development
+                environment for examining software architecture,
+                system efficiency and practical approaches to
+                emerging computing technologies.
+              </p>
+
+            </div>
+          </article>
+
+
+          <!-- AVYAKTA -->
+
+          <article class="experience-card">
+
+            <div class="experience-meta">
+              <span class="period">SEP 2026 — NOV 2026</span>
+              <span class="location">Nashik, Maharashtra, India · Remote</span>
+            </div>
+
+            <div class="experience-content">
+
+              <h3>Founder & Systems Architect</h3>
+
+              <div class="organization">
+                Avyakta NX Systems · Independent Initiative
+              </div>
+
+              <p>
+                Established Avyakta NX Systems as an independent
+                technology initiative focused on system architecture,
+                artificial intelligence, software engineering,
+                electronics and computing technologies.
+              </p>
+
+              <p>
+                The initiative explored how software, intelligent
+                systems and electronic components could be brought
+                together through structured technical design
+                and experimental development.
+              </p>
+
+              <h4>Technical exploration</h4>
+
+              <ul>
+                <li>
+                  Architected AI-driven applications and modular
+                  software systems using modern development
+                  approaches.
+                </li>
+
+                <li>
+                  Investigated AI orchestration, multi-model
+                  architectures, API integration and
+                  information retrieval.
+                </li>
+
+                <li>
+                  Conducted independent electronics exploration
+                  involving microcontrollers, embedded systems,
+                  electronic sensing and signal processing.
+                </li>
+
+                <li>
+                  Examined hardware–software interfaces,
+                  communication protocols and embedded
+                  computing architectures.
+                </li>
+
+                <li>
+                  Investigated signal integrity, timing uncertainty,
+                  measurement reliability and computational
+                  efficiency.
+                </li>
+
+                <li>
+                  Worked across conceptual research, architectural
+                  design, implementation, experimentation and
+                  technical documentation.
+                </li>
+              </ul>
+
+              <h4>Associated technical work</h4>
+
+              <p>
+                The initiative contributed to the development
+                and documentation of software, AI and
+                electronics-oriented projects, including
+                research into system behaviour and
+                hardware–software interaction.
+              </p>
+
+            </div>
+          </article>
+
+
+          <!-- HODAKA MEDIA -->
+
+          <article class="experience-card">
+
+            <div class="experience-meta">
+              <span class="period">JAN 2025 — MAR 2025</span>
+              <span class="location">Nashik, Maharashtra, India · Remote</span>
+            </div>
+
+            <div class="experience-content">
+
+              <h3>Founder & Systems Architect</h3>
+
+              <div class="organization">
+                Hodaka Media · Independent Digital Initiative
+              </div>
+
+              <p>
+                Founded Hodaka Media as an independent digital
+                development initiative exploring automated
+                content workflows, digital distribution,
+                visual asset generation and data-informed
+                audience development.
+              </p>
+
+              <p>
+                The work involved designing and coordinating
+                digital publishing workflows, managing
+                platform-oriented operations and experimenting
+                with automation for content production
+                and distribution.
+              </p>
+
+              <h4>Core activities</h4>
+
+              <ul>
+                <li>
+                  Designed and managed automated visual-content
+                  workflows across multiple niche domains.
+                </li>
+
+                <li>
+                  Explored AI-assisted asset generation and
+                  content curation for digital publishing.
+                </li>
+
+                <li>
+                  Investigated audience distribution and
+                  content positioning for international
+                  audiences, including Japan and South Korea.
+                </li>
+
+                <li>
+                  Managed digital workspace organisation,
+                  system data mapping and performance tracking.
+                </li>
+
+                <li>
+                  Coordinated digital assets and platform
+                  operations through a mobile-first workflow.
+                </li>
+              </ul>
+
+              <h4>Historical project outcome</h4>
+
+              <div class="experience-note">
+                Historical project records reported approximately
+                1.6 million cumulative views across the associated
+                ventures during the final phase of operations.
+                This figure represents combined venture activity,
+                rather than the performance of a single account.
+              </div>
+
+            </div>
+          </article>
+
+
         </div>
       </div>
+    </section>
+
+
+    <!-- EDUCATION -->
+
+    <section class="section" id="education">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">04 / Academic background</div>
+            <h2>Education</h2>
+          </div>
+
+          <p>
+            Formal engineering education alongside independent
+            technical learning and research.
+          </p>
+        </div>
+
+        <div class="education-card">
+
+          <div>
+            <div class="eyebrow">Undergraduate education</div>
+
+            <h3>B.Tech — Electronics & Telecommunication Engineering</h3>
+
+            <p>
+              Sandip Institute of Technology & Research Centre
+              (SITRC), Nashik.
+            </p>
+          </div>
+
+          <div class="education-details">
+
+            <div>
+              <span>Institution</span>
+              <strong>Sandip Institute of Technology & Research Centre</strong>
+            </div>
+
+            <div>
+              <span>University affiliation</span>
+              <strong>Savitribai Phule Pune University (SPPU)</strong>
+            </div>
+
+            <div>
+              <span>Study period</span>
+              <strong>2026 — 2030</strong>
+            </div>
+
+            <div>
+              <span>Discipline</span>
+              <strong>Electronics & Telecommunication Engineering</strong>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- KOREAN ACADEMIC INSTITUTIONS -->
+
+    <section class="section" id="korea">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">05 / International academic learning</div>
+            <h2>South Korean institutions</h2>
+          </div>
+
+          <p>
+            Technical coursework and academic learning through
+            recognised South Korean universities.
+          </p>
+        </div>
+
+        <div class="institution-grid">
+
+
+          <article class="institution-card">
+
+            <span class="institution-country">South Korea · Daejeon</span>
+
+            <h3>KAIST</h3>
+
+            <p class="institution-full">
+              Korea Advanced Institute of Science and Technology
+            </p>
+
+            <div class="institution-courses">
+
+              <div class="institution-course">
+                <strong>Sensor Engineering I</strong>
+                <span>Sensor Principles and Design Fundamentals · 2026</span>
+              </div>
+
+              <div class="institution-course">
+                <strong>Smart Innovation Manufacturing</strong>
+                <span>For Non-AI Majors · 2026</span>
+              </div>
+
+            </div>
+
+            <a class="institution-link"
+               href="https://www.kaist.ac.kr/en/"
+               target="_blank" rel="noopener">
+              Institutional website ↗
+            </a>
+
+          </article>
+
+
+          <article class="institution-card">
+
+            <span class="institution-country">South Korea · Pohang</span>
+
+            <h3>POSTECH</h3>
+
+            <p class="institution-full">
+              Pohang University of Science and Technology
+            </p>
+
+            <div class="institution-courses">
+
+              <div class="institution-course">
+                <strong>Computational Thinking I</strong>
+                <span>2026 · Completed</span>
+              </div>
+
+              <div class="institution-course">
+                <strong>Computational Thinking II</strong>
+                <span>2026 · Completed</span>
+              </div>
+
+            </div>
+
+            <a class="institution-link"
+               href="https://www.postech.ac.kr/eng/"
+               target="_blank" rel="noopener">
+              Institutional website ↗
+            </a>
+
+          </article>
+
+
+          <article class="institution-card">
+
+            <span class="institution-country">South Korea · Seoul</span>
+
+            <h3>SKKU</h3>
+
+            <p class="institution-full">
+              Sungkyunkwan University
+            </p>
+
+            <div class="institution-courses">
+
+              <div class="institution-course">
+                <strong>Machine Learning for Recommender Systems</strong>
+                <span>2026 · English and Korean versions</span>
+              </div>
+
+            </div>
+
+            <a class="institution-link"
+               href="https://www.skku.edu/eng/"
+               target="_blank" rel="noopener">
+              Institutional website ↗
+            </a>
+
+          </article>
+
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PROFESSIONAL CREDENTIALS -->
+
+    <section class="section" id="credentials">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">06 / Professional development</div>
+            <h2>Selected credentials</h2>
+          </div>
+
+          <p>
+            Additional technical learning across AI, semiconductor
+            technologies, computing and telecommunications.
+          </p>
+        </div>
+
+
+        <div class="credential-group">
+
+          <h3>Artificial Intelligence & Technology</h3>
+
+          <div class="credential">
+            <div>
+              <h4>AI for Entrepreneurship</h4>
+              <p>Samsung India · December 2026</p>
+            </div>
+            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
+               target="_blank" rel="noopener">Credential ↗</a>
+          </div>
+
+          <div class="credential">
+            <div>
+              <h4>Apply AI at Work</h4>
+              <p>OpenAI · November 2026</p>
+            </div>
+            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
+               target="_blank" rel="noopener">Credential ↗</a>
+          </div>
+
+          <div class="credential">
+            <div>
+              <h4>Introduction to Modern AI</h4>
+              <p>Cisco Networking Academy · October 2026</p>
+            </div>
+            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
+               target="_blank" rel="noopener">Credential ↗</a>
+          </div>
+
+          <div class="credential">
+            <div>
+              <h4>Critical Thinking in the AI Era</h4>
+              <p>HP LIFE · November 2026</p>
+            </div>
+            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
+               target="_blank" rel="noopener">Credential ↗</a>
+          </div>
+
+          <div class="credential">
+            <div>
+              <h4>Strategic Planning in the AI Age</h4>
+              <p>HP LIFE · October 2026</p>
+            </div>
+            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
+               target="_blank" rel="noopener">Credential ↗</a>
+          </div>
+
+        </div>
+
+
+        <div class="credential-group">
+
+          <h3>Semiconductors & AI Hardware</h3>
+
+          <div class="credential">
+            <div>
+              <h4>Introduction to Semiconductors</h4>
+              <p>India Semiconductor Mission · October 2026</p>
+            </div>
+            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
+               target="_blank" rel="noopener">Credential ↗</a>
+          </div>
+
+          <div class="credential">
+            <div>
+              <h4>Generative AI Workloads on AWS: AI Chips — Trainium and Inferentia</h4>
+              <p>Amazon Web Services · November 2026</p>
+            </div>
+            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
+               target="_blank" rel="noopener">Credential ↗</a>
+          </div>
+
+          <div class="credential">
+            <div>
+              <h4>AWS AI Chips — Trainium and Inferentia Fundamentals</h4>
+              <p>Amazon Web Services · November 2026</p>
+            </div>
+            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
+               target="_blank" rel="noopener">Credential ↗</a>
+          </div>
+
+        </div>
+
+
+        <div class="credential-group">
+
+          <h3>Engineering & Computing</h3>
+
+          <div class="credential">
+            <div>
+              <h4>RISC-V Processor — RV32I Base ISA</h4>
+              <p>Maven Silicon · October 2026</p>
+            </div>
+            <a href="https://elearn.maven-silicon.com/verify/MS48587"
+               target="_blank" rel="noopener">Verify ↗</a>
+          </div>
+
+          <div class="credential">
+            <div>
+              <h4>Machine Learning Onramp</h4>
+              <p>MathWorks · October 2026</p>
+            </div>
+            <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=ecb6eb76-ad0d-4030-b3e0-1f06b898dcb8"
+               target="_blank" rel="noopener">Verify ↗</a>
+          </div>
+
+          <div class="credential">
+            <div>
+              <h4>Surface Automation with IBM Robotic Process Automation</h4>
+              <p>IBM · October 2026</p>
+            </div>
+            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
+               target="_blank" rel="noopener">Credential ↗</a>
+          </div>
+
+        </div>
+
+
+        <div class="credential-group">
+
+          <h3>Telecommunications & Emerging Systems</h3>
+
+          <div class="credential">
+            <div>
+              <h4>What Are Large Telecom Models?</h4>
+              <p>FutureSkills Prime · October 2026</p>
+            </div>
+            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
+               target="_blank" rel="noopener">Credential ↗</a>
+          </div>
+
+          <div class="credential">
+            <div>
+              <h4>AI at the Edge</h4>
+              <p>FutureSkills Prime · October 2026</p>
+            </div>
+            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
+               target="_blank" rel="noopener">Credential ↗</a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="section" id="about">
+      <div class="container">
+
+        <div class="about-grid">
+
+          <div>
+            <div class="eyebrow">07 / About</div>
+
+            <h2>
+              Understanding systems.<br>
+              Building across disciplines.
+            </h2>
+          </div>
+
+          <div class="about-text">
+
+            <p>
+              My academic foundation is in Electronics and
+              Telecommunication Engineering. Alongside formal
+              studies, I pursue independent exploration across
+              software engineering, artificial intelligence,
+              embedded systems and computing architectures.
+            </p>
+
+            <p>
+              I am particularly interested in how different
+              layers of technology interact — from electronic
+              components and instruction-level computation
+              to intelligent software and larger system
+              architectures.
+            </p>
+
+            <p>
+              My approach is research-oriented and
+              implementation-driven: understand the underlying
+              problem, examine the architecture, experiment
+              with possible approaches and document the results.
+            </p>
+
+            <div class="about-values">
+
+              <div class="about-value">
+                <strong>UNIFY</strong>
+                <span>Connecting disciplines</span>
+              </div>
+
+              <div class="about-value">
+                <strong>ENGINEER</strong>
+                <span>Building through precision</span>
+              </div>
+
+              <div class="about-value">
+                <strong>EXPLORE</strong>
+                <span>Investigating new possibilities</span>
+              </div>
+
+              <div class="about-value">
+                <strong>RESEARCH</strong>
+                <span>Learning through experimentation</span>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="section contact-section" id="contact">
+      <div class="container">
+
+        <div class="eyebrow">08 / Contact & collaboration</div>
+
+        <h2>
+          Interested in engineering,
+          research and meaningful technical exchange?
+        </h2>
+
+        <p>
+          Open to connecting with researchers, engineering students
+          and professionals working across electronics, computing,
+          artificial intelligence and emerging technologies.
+        </p>
+
+        <div class="contact-links">
+
+          <a href="https://www.linkedin.com/in/nachiket-narkhede/"
+             target="_blank" rel="noopener">
+            LinkedIn ↗
+          </a>
+
+          <a href="https://github.com/nachiketnarkhede"
+             target="_blank" rel="noopener">
+            GitHub ↗
+          </a>
+
+          <a href="https://nachiketnarkhede.github.io"
+             target="_blank" rel="noopener">
+            Portfolio ↗
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Nachiket Narkhede</span>
+      <span>Independent Research · Electronics · Computing</span>
     </div>
-  </div>
+  </footer>
 
-</div>
-</section>
 
-</main>
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
-<footer class="wrap">
-  <span>© <span id="year"></span> Nachiket Narkhede</span>
-  <span>Independent work · Continuous learning</span>
-  <a class="link" href="#top">Back to top ↑</a>
-</footer>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+  </script>
 
 </body>
 </html>
