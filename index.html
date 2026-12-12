@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f6f2">
 
-  <title>Nachiket Narkhede | Electronics, Computing & Independent R&D</title>
+  <title>Nachiket Hemant Narkhede | Electronics, Computing & Independent R&D</title>
 
   <meta name="description"
-    content="Nachiket Narkhede — Electronics and Telecommunication Engineering student exploring embedded systems, artificial intelligence, computing architectures and independent engineering research.">
+    content="Nachiket Hemant Narkhede — Electronics and Telecommunication Engineering student exploring embedded systems, artificial intelligence, computing architectures and independent engineering research.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -471,10 +471,11 @@
     }
 
     .experience-content .organization {
+      display: block;
       color: var(--blue);
       font-size: 13px;
       font-weight: 600;
-      margin: 5px 0 18px;
+      margin: 10px 0 18px;
     }
 
     .experience-content > p {
@@ -548,6 +549,85 @@
       padding-bottom: 3px;
     }
 
+    /* ORGANISATION & INSTITUTION LOGOS */
+
+    .logo-heading {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 15px;
+    }
+
+    .org-logo {
+      width: 48px;
+      height: 48px;
+      padding: 6px;
+      object-fit: contain;
+      flex: 0 0 auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+
+    .org-logo.small {
+      width: 38px;
+      height: 38px;
+      padding: 5px;
+    }
+
+    /* No monogram boxes for organisations */
+
+    .org-monogram {
+      display: none;
+    }
+
+    .institution-card .logo-heading {
+      margin: 18px 0 5px;
+    }
+
+    .institution-card .logo-heading h3 {
+      margin: 0;
+    }
+
+    .education-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    .education-logo-row .org-logo {
+      width: 45px;
+      height: 45px;
+    }
+
+    .credential-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .credential-brand > div {
+      min-width: 0;
+    }
+
+    .credential-brand .org-logo {
+      width: 36px;
+      height: 36px;
+    }
+
+    @media (max-width: 650px) {
+      .org-logo {
+        width: 42px;
+        height: 42px;
+      }
+
+      .education-logo-row {
+        align-items: flex-start;
+      }
+    }
+
     /* EDUCATION */
 
     .education-card {
@@ -591,6 +671,12 @@
     .education-details strong {
       font-size: 13px;
       font-weight: 600;
+    }
+
+    .education-details .education-university {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     /* KOREAN INSTITUTIONS */
@@ -761,7 +847,6 @@
     .contact-section {
       background: var(--navy);
       color: white;
-      border: none;
     }
 
     .contact-section .eyebrow {
@@ -769,45 +854,40 @@
     }
 
     .contact-section h2 {
+      max-width: 760px;
       font-family: var(--serif);
-      font-size: clamp(37px, 5vw, 58px);
+      font-size: clamp(34px, 5vw, 55px);
       font-weight: 500;
       line-height: 1.2;
-      max-width: 700px;
-      margin: 18px 0;
+      margin: 20px 0;
     }
 
     .contact-section p {
-      color: #c2cbd8;
+      max-width: 650px;
+      color: #c8d0dc;
       font-size: 14px;
-      max-width: 540px;
     }
 
     .contact-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 13px;
-      margin-top: 32px;
+      gap: 25px;
+      margin-top: 35px;
     }
 
     .contact-links a {
-      padding: 11px 16px;
-      border: 1px solid #52647d;
-      font-size: 12px;
-      transition: .2s;
+      font-size: 13px;
+      color: white;
+      border-bottom: 1px solid #7186aa;
+      padding-bottom: 5px;
     }
 
-    .contact-links a:hover {
-      background: white;
-      color: var(--navy);
-      border-color: white;
-    }
+    /* FOOTER */
 
     footer {
-      background: var(--navy);
-      border-top: 1px solid #33445c;
-      padding: 22px 0;
-      color: #aab6c8;
+      padding: 25px 0;
+      background: #101d30;
+      color: #b8c1ce;
     }
 
     .footer-inner {
@@ -815,37 +895,32 @@
       justify-content: space-between;
       gap: 20px;
       font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: .06em;
-      text-transform: uppercase;
+      font-size: 10px;
     }
 
     /* RESPONSIVE */
 
-    @media (max-width: 850px) {
-      .nav-links {
-        gap: 15px;
-      }
-
+    @media (max-width: 900px) {
       .hero-grid {
+        grid-template-columns: 1fr .65fr;
         gap: 35px;
       }
 
       .experience-card {
-        grid-template-columns: 165px 1fr;
-        gap: 25px;
+        grid-template-columns: 170px 1fr;
+        gap: 28px;
       }
 
       .institution-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        gap: 15px;
       }
     }
 
-    @media (max-width: 650px) {
-      .container {
-        width: min(100% - 34px, var(--width));
-      }
-
+    @media (max-width: 700px) {
       .section {
         padding: 75px 0;
       }
@@ -855,7 +930,7 @@
       }
 
       .section-heading p {
-        margin-top: 15px;
+        margin-top: 18px;
       }
 
       .menu-toggle {
@@ -868,7 +943,7 @@
         top: 72px;
         left: 0;
         right: 0;
-        padding: 22px;
+        padding: 22px 24px;
         background: var(--background);
         border-bottom: 1px solid var(--line);
         flex-direction: column;
@@ -877,6 +952,10 @@
 
       .nav-links.open {
         display: flex;
+      }
+
+      .brand {
+        font-size: 16px;
       }
 
       .hero {
@@ -888,27 +967,16 @@
       }
 
       .profile-frame {
-        max-width: 220px;
-        margin: 30px 15px 0 0;
+        max-width: 240px;
+        margin: 35px auto 0;
       }
 
       .hero-meta {
         gap: 20px;
       }
 
-      .news-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .research-grid {
-        grid-template-columns: 1fr;
-      }
-
       .project {
         grid-template-columns: 35px 1fr;
-        gap: 12px;
       }
 
       .project-link {
@@ -917,12 +985,7 @@
 
       .experience-card {
         grid-template-columns: 1fr;
-        gap: 17px;
-        padding: 32px 0;
-      }
-
-      .experience-content h3 {
-        font-size: 24px;
+        gap: 18px;
       }
 
       .education-card {
@@ -932,7 +995,7 @@
       .education-details {
         border-left: 0;
         border-top: 1px solid var(--line);
-        padding: 22px 0 0;
+        padding: 25px 0 0;
       }
 
       .institution-grid {
@@ -941,34 +1004,45 @@
 
       .about-grid {
         grid-template-columns: 1fr;
-        gap: 25px;
-      }
-
-      .credential {
-        align-items: flex-start;
+        gap: 30px;
       }
 
       .footer-inner {
         flex-direction: column;
       }
     }
+
+    @media (max-width: 430px) {
+      .container {
+        width: min(var(--width), calc(100% - 32px));
+      }
+
+      .news-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .credential {
+        align-items: flex-start;
+      }
+
+      .credential a {
+        font-size: 10px;
+      }
+    }
   </style>
 </head>
-
 <body>
 
   <!-- NAVIGATION -->
-
   <header>
     <div class="container nav">
-
       <a href="#home" class="brand">
-        Nachiket<span>.</span>
+        Nachiket Hemant Narkhede<span>.</span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-        ☰
-      </button>
+      <button class="menu-toggle" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
 
       <nav class="nav-links" id="navLinks">
         <a href="#research">Research</a>
@@ -977,182 +1051,221 @@
         <a href="#education">Education</a>
         <a href="#credentials">Credentials</a>
         <a href="#about">About</a>
-        <a href="#contact" class="nav-contact">Contact ↗</a>
+        <a href="#contact" class="nav-contact">Contact</a>
       </nav>
-
     </div>
   </header>
 
 
   <!-- HERO -->
-
-  <main>
-
-    <section class="hero" id="home">
+  <main id="home">
+    <section class="hero">
       <div class="container">
-
         <div class="hero-grid">
 
           <div>
-
-            <div class="eyebrow">
-              Electronics · Computing · Independent R&D
-            </div>
+            <span class="eyebrow">Electronics · Computing · Independent R&D</span>
 
             <h1>
               Engineering<br>
-              across <span>systems.</span>
+              across <span>disciplines.</span>
             </h1>
 
             <p class="hero-description">
-              I am an Electronics and Telecommunication Engineering student
-              exploring the intersection of embedded systems, artificial
-              intelligence, computing architectures and hardware–software
-              integration through independent research and engineering
-              development.
+              I am Nachiket Hemant Narkhede, an Electronics and
+              Telecommunication Engineering student exploring the
+              intersection of embedded systems, artificial intelligence,
+              computing architectures and hardware–software integration.
+              My work centres on understanding systems, developing
+              practical engineering solutions and exploring ideas through
+              independent research.
             </p>
 
             <div class="hero-actions">
               <a href="#projects" class="button button-primary">
-                Explore my work ↗
+                Explore Projects →
               </a>
 
-              <a href="https://github.com/nachiketnarkhede"
-                 target="_blank" rel="noopener"
-                 class="button">
-                GitHub ↗
+              <a href="#research" class="button">
+                Research & Publications
               </a>
             </div>
 
             <div class="hero-meta">
               <div>
-                <strong>Electronics & Telecommunication</strong>
-                <span>Academic Discipline</span>
+                <strong>B.Tech · ENTC</strong>
+                <span>Undergraduate</span>
               </div>
 
               <div>
-                <strong>Independent Research</strong>
-                <span>Technical Direction</span>
+                <strong>SITRC · Nashik</strong>
+                <span>SPPU Affiliated</span>
               </div>
 
               <div>
-                <strong>India</strong>
-                <span>Location</span>
+                <strong>Independent R&D</strong>
+                <span>Engineering Exploration</span>
               </div>
             </div>
-
           </div>
 
           <div>
             <div class="profile-frame">
               <img
                 src="assets/profile.png"
-                alt="Nachiket Narkhede"
-                class="profile-image">
+                alt="Nachiket Hemant Narkhede"
+                class="profile-image"
+              >
             </div>
 
-            <div class="profile-caption">
-              Independent engineering & research
-            </div>
+            <p class="profile-caption">
+              Electronics · Intelligence · Systems
+            </p>
           </div>
 
         </div>
-
       </div>
     </section>
 
 
     <!-- NEWS -->
-
     <section class="news-strip">
       <div class="container news-inner">
-        <span class="mono">Current focus</span>
+        <span class="mono">CURRENT FOCUS</span>
         <p>
-          Embedded intelligence · RISC-V computing · AI orchestration ·
-          Intelligent telecommunications
+          Exploring embedded intelligence, RISC-V architectures,
+          multi-model orchestration and local-first computing systems.
         </p>
       </div>
     </section>
 
 
     <!-- RESEARCH -->
-
     <section class="section" id="research">
       <div class="container">
 
         <div class="section-heading">
           <div>
-            <div class="eyebrow">01 / Research directions</div>
-            <h2>Areas of investigation</h2>
+            <span class="eyebrow">01 / Research</span>
+            <h2>Research & Publications</h2>
           </div>
 
           <p>
-            Exploring engineering problems through system-level analysis,
-            experimentation and technical implementation.
+            Independent technical writing and conceptual research
+            focused on system architecture, intelligent computing
+            and telecommunications.
           </p>
         </div>
 
         <div class="research-grid">
 
           <article class="research-card">
-            <span class="research-number">R / 01</span>
-            <h3>Electronics & Embedded Systems</h3>
+            <span class="research-number">RESEARCH / 001</span>
+
+            <h3>ORCHESTRA-X</h3>
+
             <p>
-              Microcontroller-based systems, electronic sensing,
-              signal integrity, measurement reliability and
-              hardware-level experimentation.
+              Resilient Multi-LLM Orchestration and Structural
+              Information Retrieval. An exploration of model
+              fallback mechanisms, request handling, reliability
+              and retrieval-oriented evaluation.
             </p>
+
+            <div class="project-tags">
+              <span class="tag">LLM ORCHESTRATION</span>
+              <span class="tag">SYSTEM RELIABILITY</span>
+              <span class="tag">INFORMATION RETRIEVAL</span>
+            </div>
+
+            <a
+              href="https://zenodo.org/records/24627866"
+              target="_blank"
+              rel="noopener"
+              class="institution-link"
+            >
+              Read publication →
+            </a>
           </article>
 
-          <article class="research-card">
-            <span class="research-number">R / 02</span>
-            <h3>Artificial Intelligence</h3>
-            <p>
-              AI application architectures, multi-model orchestration,
-              intelligent agents and resource-conscious computation.
-            </p>
-          </article>
 
           <article class="research-card">
-            <span class="research-number">R / 03</span>
-            <h3>Computing Architectures</h3>
+            <span class="research-number">RESEARCH / 002</span>
+
+            <h3>LTM-Based Multi-Agent Orchestration for 5G</h3>
+
             <p>
-              RISC-V instruction-level computing, system architecture,
-              memory behaviour and computational efficiency.
+              A human-supervised framework exploring Large Telecom
+              Models, specialised agents and structured decision
+              support for intelligent 5G network operations.
             </p>
+
+            <div class="project-tags">
+              <span class="tag">TELECOMMUNICATIONS</span>
+              <span class="tag">MULTI-AGENT SYSTEMS</span>
+              <span class="tag">5G</span>
+            </div>
+
+            <a
+              href="https://zenodo.org/records/24685807"
+              target="_blank"
+              rel="noopener"
+              class="institution-link"
+            >
+              Read publication →
+            </a>
           </article>
 
+
           <article class="research-card">
-            <span class="research-number">R / 04</span>
-            <h3>Telecommunications</h3>
+            <span class="research-number">RESEARCH / 003</span>
+
+            <h3>SystemPulse</h3>
+
             <p>
-              Intelligent network operations, Large Telecom Models,
-              multi-agent coordination and human-supervised systems.
+              Research into local-first system intelligence and
+              behavioural analysis, examining how computing
+              environments can be understood through local data
+              and system-level observations.
             </p>
+
+            <div class="project-tags">
+              <span class="tag">LOCAL-FIRST</span>
+              <span class="tag">SYSTEM INTELLIGENCE</span>
+              <span class="tag">BEHAVIOURAL ANALYSIS</span>
+            </div>
+
+            <a
+              href="https://github.com/nachiketnarkhede/SystemPulse-Independent-Research-Paper-Local-First-System-Intelligence-Behavioral-Analysis"
+              target="_blank"
+              rel="noopener"
+              class="institution-link"
+            >
+              View research →
+            </a>
           </article>
 
         </div>
-
       </div>
     </section>
 
 
     <!-- PROJECTS -->
-
     <section class="section" id="projects">
       <div class="container">
 
         <div class="section-heading">
           <div>
-            <div class="eyebrow">02 / Selected work</div>
-            <h2>Projects & implementations</h2>
+            <span class="eyebrow">02 / Engineering</span>
+            <h2>Selected Projects</h2>
           </div>
 
           <p>
-            Technical implementations and experimental systems
-            developed across software, electronics and computing.
+            Practical implementations and explorations spanning
+            intelligent software, embedded systems and computing
+            architectures.
           </p>
         </div>
+
 
         <div class="project-list">
 
@@ -1161,26 +1274,31 @@
 
             <div>
               <h3>ZEQUI AI</h3>
+
               <p>
-                An AI-powered application built around multi-provider
-                model integration, sequential fallback handling,
-                conversational interaction and information processing.
-                The implementation explores application architecture,
-                API integration and resilient model access.
+                Developed an AI-powered application integrating
+                conversational interaction, summarisation and
+                research-oriented assistance. The application
+                incorporates sequential model-provider fallback
+                and request-handling mechanisms.
               </p>
 
               <div class="project-tags">
-                <span class="tag">React</span>
-                <span class="tag">TypeScript</span>
-                <span class="tag">AI Orchestration</span>
-                <span class="tag">Serverless</span>
+                <span class="tag">REACT</span>
+                <span class="tag">TYPESCRIPT</span>
+                <span class="tag">GEMINI</span>
+                <span class="tag">GROQ</span>
+                <span class="tag">HUGGING FACE</span>
               </div>
             </div>
 
-            <a class="project-link"
-               href="https://github.com/nachiketnarkhede/ZEQUI-AI-"
-               target="_blank" rel="noopener">
-              Repository ↗
+            <a
+              href="https://github.com/nachiketnarkhede/ZEQUI-AI-"
+              target="_blank"
+              rel="noopener"
+              class="project-link"
+            >
+              GitHub ↗
             </a>
           </article>
 
@@ -1190,24 +1308,28 @@
 
             <div>
               <h3>SystemPulse</h3>
+
               <p>
                 An independent exploration of local-first system
-                intelligence and behavioural analysis, focusing on
-                system-level observations, computational behaviour
-                and practical software architecture.
+                intelligence and behavioural analysis, focusing
+                on understanding computing environments without
+                relying on unnecessary external dependencies.
               </p>
 
               <div class="project-tags">
-                <span class="tag">System Intelligence</span>
-                <span class="tag">Local-first</span>
-                <span class="tag">Software Architecture</span>
+                <span class="tag">SYSTEMS</span>
+                <span class="tag">LOCAL-FIRST</span>
+                <span class="tag">COMPUTING</span>
               </div>
             </div>
 
-            <a class="project-link"
-               href="https://github.com/nachiketnarkhede/SystemPulse"
-               target="_blank" rel="noopener">
-              Repository ↗
+            <a
+              href="https://github.com/nachiketnarkhede/SystemPulse"
+              target="_blank"
+              rel="noopener"
+              class="project-link"
+            >
+              GitHub ↗
             </a>
           </article>
 
@@ -1217,26 +1339,23 @@
 
             <div>
               <h3>EdgeMind</h3>
+
               <p>
-                A RISC-V-oriented edge classification experiment
-                investigating how machine-learning decision logic
-                can be represented and evaluated across a Python
-                workflow and the RV32I instruction set.
+                A RISC-V-oriented edge classification exploration
+                combining a Python-based machine-learning decision
+                pipeline with translated decision logic for the
+                RV32I instruction set.
               </p>
 
               <div class="project-tags">
                 <span class="tag">RISC-V</span>
                 <span class="tag">RV32I</span>
-                <span class="tag">Edge Computing</span>
-                <span class="tag">Machine Learning</span>
+                <span class="tag">MACHINE LEARNING</span>
+                <span class="tag">EDGE COMPUTING</span>
               </div>
             </div>
 
-            <a class="project-link"
-               href="https://github.com/nachiketnarkhede"
-               target="_blank" rel="noopener">
-              GitHub ↗
-            </a>
+            <span class="project-link">Engineering project</span>
           </article>
 
 
@@ -1244,67 +1363,98 @@
             <span class="project-number">04</span>
 
             <div>
-              <h3>ESP32 SignalGuard</h3>
+              <h3>ESP32SignalGuard</h3>
+
               <p>
-                An embedded sensing experiment using an ESP32
-                development board and an ultrasonic sensor to
-                investigate distance measurement and timing behaviour.
+                An embedded sensing project exploring ultrasonic
+                distance measurement using an ESP32 development
+                board and an HC-SR04 sensor.
               </p>
 
               <div class="project-tags">
                 <span class="tag">ESP32</span>
-                <span class="tag">Embedded Systems</span>
-                <span class="tag">Ultrasonic Sensing</span>
+                <span class="tag">HC-SR04</span>
+                <span class="tag">EMBEDDED SYSTEMS</span>
               </div>
             </div>
 
-            <a class="project-link"
-               href="https://github.com/nachiketnarkhede/ESP32-SignalGuard"
-               target="_blank" rel="noopener">
-              Repository ↗
+            <a
+              href="https://github.com/nachiketnarkhede/ESP32-SignalGuard"
+              target="_blank"
+              rel="noopener"
+              class="project-link"
+            >
+              GitHub ↗
+            </a>
+          </article>
+
+
+          <article class="project">
+            <span class="project-number">05</span>
+
+            <div>
+              <h3>ORCHESTRA-X Research Framework</h3>
+
+              <p>
+                A research-oriented framework documenting
+                resilient multi-model orchestration, fallback
+                behaviour and structural information retrieval.
+              </p>
+
+              <div class="project-tags">
+                <span class="tag">AI SYSTEMS</span>
+                <span class="tag">ORCHESTRATION</span>
+                <span class="tag">RESEARCH</span>
+              </div>
+            </div>
+
+            <a
+              href="https://github.com/nachiketnarkhede/ZEQUI-AI-RESEARCH-PAPER"
+              target="_blank"
+              rel="noopener"
+              class="project-link"
+            >
+              GitHub ↗
             </a>
           </article>
 
         </div>
-
       </div>
     </section>
 
 
     <!-- EXPERIENCE -->
-
     <section class="section" id="experience">
       <div class="container">
 
         <div class="section-heading">
           <div>
-            <div class="eyebrow">03 / Professional background</div>
-            <h2>Experience & technical leadership</h2>
+            <span class="eyebrow">03 / Professional Journey</span>
+            <h2>Experience</h2>
           </div>
 
           <p>
-            Independent research initiatives, engineering development,
-            technical architecture and earlier digital product work.
+            Independent engineering initiatives, research-oriented
+            work and technical development.
           </p>
         </div>
 
         <p class="experience-intro">
-          My experience has developed through independent initiatives
-          and project-based technical work, spanning software systems,
-          artificial intelligence, electronics and experimental engineering.
+          My experience reflects an evolving interest in building
+          systems, exploring engineering problems and developing
+          technical projects across software, electronics and
+          computing disciplines.
         </p>
 
 
         <div class="experience-list">
 
-
-          <!-- ARDHANARISHWARA R&D LEAD -->
-
+          <!-- ARDHANARISHWARA SYSTEMS -->
           <article class="experience-card">
 
             <div class="experience-meta">
-              <span class="period">DEC 2026 — PRESENT</span>
-              <span class="location">Remote · India</span>
+              <span class="period">December 2026 – Present</span>
+              <span class="location">Remote · Independent Initiative</span>
             </div>
 
             <div class="experience-content">
@@ -1312,282 +1462,136 @@
               <h3>Research & Development (R&D) Lead</h3>
 
               <div class="organization">
-                Ardhanarishwara Systems · Independent R&D Initiative
+                Ardhanarishwara Systems
               </div>
 
               <p>
-                Leading research and development activities at
-                Ardhanarishwara Systems, an independent multidisciplinary
-                engineering initiative focused on investigating emerging
-                technologies and exploring integrated engineering systems.
-                The role centres on research direction, technical
-                investigation, experimental development and the
-                documentation of engineering work.
+                Leading an independent multidisciplinary R&D
+                initiative focused on exploring engineering
+                challenges across electronics, embedded systems,
+                artificial intelligence and computing architectures.
+                The initiative provides a framework for independent
+                experimentation, technical development and research
+                exploration.
               </p>
 
-              <h4>Research areas</h4>
-
-              <ul>
-                <li>
-                  <strong>Electronics & Telecommunications:</strong>
-                  Electronic sensing, embedded systems, signal processing
-                  and intelligent telecommunications.
-                </li>
-
-                <li>
-                  <strong>Artificial Intelligence:</strong>
-                  Intelligent application architectures, multi-model
-                  orchestration and AI-enabled computing systems.
-                </li>
-
-                <li>
-                  <strong>Computing & Edge Systems:</strong>
-                  Computing architectures, resource-aware processing
-                  and embedded intelligence.
-                </li>
-              </ul>
-
-              <h4>Core responsibilities</h4>
-
-              <ul>
-                <li>
-                  Directing independent technical research and
-                  identifying engineering problems for investigation.
-                </li>
-
-                <li>
-                  Planning experimental development and evaluating
-                  proposed system architectures.
-                </li>
-
-                <li>
-                  Developing research-oriented projects and technical
-                  documentation.
-                </li>
-
-                <li>
-                  Connecting theoretical investigation with practical
-                  implementation and engineering validation.
-                </li>
-              </ul>
-
-              <h4>Selected research</h4>
-
-              <ul>
-                <li>
-                  <strong>LTM-Based Multi-Agent Orchestration for
-                  Intelligent 5G Network Operations:</strong>
-                  A human-supervised framework exploring coordinated
-                  intelligent agents for telecommunications operations.
-                </li>
-
-                <li>
-                  <strong>ORCHESTRA-X:</strong>
-                  Research into resilient multi-LLM orchestration
-                  and structural information retrieval.
-                </li>
-
-                <li>
-                  <strong>The Memory Wall:</strong>
-                  An investigation into the relationship between
-                  processor performance and AI computational demands.
-                </li>
-              </ul>
-
-              <div class="experience-projects">
-                <a href="https://zenodo.org/records/24685807"
-                   target="_blank" rel="noopener">
-                  LTM Research ↗
-                </a>
-
-                <a href="https://zenodo.org/records/24627866"
-                   target="_blank" rel="noopener">
-                  ORCHESTRA-X ↗
-                </a>
-              </div>
-
-            </div>
-          </article>
-
-
-          <!-- ARDHANARISHWARA FOUNDER -->
-
-          <article class="experience-card">
-
-            <div class="experience-meta">
-              <span class="period">NOV 2026 — PRESENT</span>
-              <span class="location">Nashik, Maharashtra, India</span>
-            </div>
-
-            <div class="experience-content">
-
-              <h3>Founder & Lead Systems Architect</h3>
-
-              <div class="organization">
-                Ardhanarishwara Systems · Self-employed
-              </div>
-
-              <p>
-                Founded and lead Ardhanarishwara Systems as an
-                independent multidisciplinary engineering initiative.
-                Its direction is centred on exploring the convergence
-                of electronics, artificial intelligence, software
-                engineering and computing systems through
-                system-level thinking and technical experimentation.
-              </p>
-
-              <h4>Technical domains</h4>
+              <h4>Areas of Focus</h4>
 
               <ul>
                 <li>
                   <strong>Electronics & Embedded Systems:</strong>
-                  Microcontroller-based systems, electronic sensing,
-                  signal processing and hardware experimentation.
+                  Exploring microcontroller-based systems,
+                  electronic sensing and hardware-oriented
+                  engineering applications.
                 </li>
 
                 <li>
-                  <strong>Artificial Intelligence:</strong>
-                  AI-driven applications, multi-model integration,
-                  intelligent agents and orchestration architectures.
-                </li>
-
-                <li>
-                  <strong>Software & Computing:</strong>
-                  Application architecture, backend systems,
-                  information retrieval and computational systems.
+                  <strong>AI & Intelligent Architectures:</strong>
+                  Investigating AI system design, model
+                  orchestration and intelligent computing
+                  approaches.
                 </li>
 
                 <li>
                   <strong>Hardware–Software Integration:</strong>
-                  Sensor interfaces, communication protocols,
-                  embedded computing and interaction between
-                  physical and digital systems.
+                  Exploring interactions between hardware
+                  platforms, software systems and computational
+                  architectures.
                 </li>
 
                 <li>
-                  <strong>Research & Development:</strong>
-                  Technical investigation, experimental prototyping,
-                  performance evaluation and research documentation.
+                  <strong>Computing & Systems Architecture:</strong>
+                  Studying system-level design, computing
+                  structures and architectural approaches.
+                </li>
+
+                <li>
+                  <strong>Independent Research:</strong>
+                  Developing technical concepts, documenting
+                  experiments and exploring multidisciplinary
+                  engineering problems.
                 </li>
               </ul>
 
-              <h4>Architectural direction</h4>
-
-              <p>
-                The initiative follows a multidisciplinary approach:
-                understanding individual components, examining their
-                interactions and developing integrated systems
-                through structured engineering processes.
-              </p>
-
               <div class="experience-note">
-                Engineering the Unseen. Architecting the Future.
+                Ardhanarishwara Systems is presented as an
+                independent R&D initiative, rather than a
+                registered company or manufacturing organisation.
+              </div>
+
+              <div class="experience-projects">
+                <a href="https://github.com/nachiketnarkhede"
+                   target="_blank" rel="noopener">
+                  GitHub Projects ↗
+                </a>
+
+                <a href="https://nachiketnarkhede.github.io"
+                   target="_blank" rel="noopener">
+                  Portfolio ↗
+                </a>
               </div>
 
             </div>
           </article>
 
 
-          <!-- INDEPENDENT SANDBOX -->
-
+          <!-- INDEPENDENT R&D -->
           <article class="experience-card">
 
             <div class="experience-meta">
-              <span class="period">JAN 2026 — DEC 2026</span>
-              <span class="location">Nashik, Maharashtra, India · Remote</span>
+              <span class="period">Independent Work</span>
+              <span class="location">Remote</span>
             </div>
 
             <div class="experience-content">
 
-              <h3>Systems Architect & Software Developer</h3>
+              <h3>Independent Research & Engineering</h3>
 
               <div class="organization">
-                Independent AI & Electronics Research Sandbox · Part-time
+                Independent Research
               </div>
 
               <p>
-                Conducted independent research, system architecture
-                and software development at the intersection of
-                artificial intelligence, electronics and computing.
-                The work focused on translating technical concepts
-                into functional implementations while investigating
-                modularity, reliability and system behaviour.
+                Pursuing independent technical exploration across
+                artificial intelligence, system architecture,
+                computing and telecommunications. Work includes
+                developing conceptual frameworks, documenting
+                technical ideas and translating selected concepts
+                into software and engineering projects.
               </p>
 
-              <h4>Software architecture & AI development</h4>
+              <h4>Research Areas</h4>
 
               <ul>
                 <li>
-                  Designed and developed AI-driven applications,
-                  translating system concepts into functional
-                  software implementations.
+                  Multi-model orchestration and resilient AI
+                  application architecture.
                 </li>
 
                 <li>
-                  Structured full-stack application architectures,
-                  including client-side state management, API
-                  integrations, data pathways and serverless
-                  backend infrastructure.
+                  Large Telecom Models and multi-agent approaches
+                  for intelligent network operations.
                 </li>
 
                 <li>
-                  Developed modular AI application components
-                  for conversational interaction, summarisation,
-                  information processing and interactive
-                  learning environments.
+                  Local-first computing and system intelligence.
                 </li>
 
                 <li>
-                  Explored multi-provider model integration,
-                  sequential fallback mechanisms, request handling
-                  and application-level reliability.
+                  Technical documentation and research
+                  publication development.
                 </li>
               </ul>
-
-              <h4>Engineering investigation</h4>
-
-              <ul>
-                <li>
-                  Investigated fault tolerance, data validation,
-                  computational efficiency and resource-conscious
-                  software design.
-                </li>
-
-                <li>
-                  Explored embedded systems, microcontroller-based
-                  applications, electronic sensing and
-                  hardware–software integration.
-                </li>
-
-                <li>
-                  Examined system behaviour, signal integrity,
-                  timing uncertainty and measurement reliability
-                  through independent technical experiments.
-                </li>
-
-                <li>
-                  Produced architecture documentation,
-                  technical whitepapers and research-oriented
-                  engineering studies.
-                </li>
-              </ul>
-
-              <h4>Selected technical work</h4>
 
               <div class="experience-projects">
-                <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-"
+                <a href="https://zenodo.org/records/24627866"
                    target="_blank" rel="noopener">
-                  ZEQUI AI ↗
+                  ORCHESTRA-X ↗
                 </a>
 
-                <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-RESEARCH-PAPER"
+                <a href="https://zenodo.org/records/24685807"
                    target="_blank" rel="noopener">
-                  ZEQUI Research ↗
-                </a>
-
-                <a href="https://github.com/nachiketnarkhede/SystemPulse"
-                   target="_blank" rel="noopener">
-                  SystemPulse ↗
+                  LTM Research ↗
                 </a>
               </div>
 
@@ -1596,166 +1600,56 @@
 
 
           <!-- KAALNATH LABS -->
-
           <article class="experience-card">
 
             <div class="experience-meta">
-              <span class="period">JAN 2025 — DEC 2026</span>
-              <span class="location">Nashik, Maharashtra, India · Remote</span>
+              <span class="period">January 2025 – December 2026</span>
+              <span class="location">Previous Experience</span>
             </div>
 
             <div class="experience-content">
 
-              <h3>Founder & Chief Technology Architect</h3>
+              <h3>Technical & Project Development</h3>
 
               <div class="organization">
-                Kaalnath Labs · Self-employed
+                Kaalnath Labs
               </div>
 
               <p>
-                Founded Kaalnath Labs as an independent software
-                and deep-technology research environment, serving
-                as a foundation for technical experimentation and
-                architecture development associated with earlier
-                technology initiatives.
-              </p>
-
-              <p>
-                The work concentrated on exploring efficient software
-                systems, artificial intelligence integration,
-                information retrieval and performance-oriented
-                application architectures.
-              </p>
-
-              <h4>Research & development focus</h4>
-
-              <ul>
-                <li>
-                  <strong>AI & Model Integration:</strong>
-                  Investigating AI integration approaches,
-                  API-connected architectures and
-                  resource-conscious model usage.
-                </li>
-
-                <li>
-                  <strong>Search & Information Retrieval:</strong>
-                  Exploring search engine concepts, information
-                  retrieval and approaches to improving
-                  search relevance and response efficiency.
-                </li>
-
-                <li>
-                  <strong>Application Architecture:</strong>
-                  Software engineering, backend systems,
-                  application structure and infrastructure
-                  integration.
-                </li>
-
-                <li>
-                  <strong>Performance Engineering:</strong>
-                  Investigating latency, resource utilisation,
-                  software efficiency and system performance.
-                </li>
-
-                <li>
-                  <strong>Development & Evaluation:</strong>
-                  Technical auditing, debugging, software testing,
-                  interface development and iterative refinement.
-                </li>
-              </ul>
-
-              <h4>Technical direction</h4>
-
-              <p>
-                Established a research-oriented development
-                environment for examining software architecture,
-                system efficiency and practical approaches to
-                emerging computing technologies.
+                Previous technical experience associated with
+                Kaalnath Labs. This entry should describe the
+                actual responsibilities, projects and work
+                undertaken during the period.
               </p>
 
             </div>
           </article>
 
 
-          <!-- AVYAKTA -->
-
+          <!-- AVYAKTA NX SYSTEMS -->
           <article class="experience-card">
 
             <div class="experience-meta">
-              <span class="period">SEP 2026 — NOV 2026</span>
-              <span class="location">Nashik, Maharashtra, India · Remote</span>
+              <span class="period">Previous Initiative</span>
+              <span class="location">Independent Work</span>
             </div>
 
             <div class="experience-content">
 
-              <h3>Founder & Systems Architect</h3>
+              <h3>Founder & Systems Development</h3>
 
               <div class="organization">
-                Avyakta NX Systems · Independent Initiative
+                Avyakta NX Systems
               </div>
 
               <p>
-                Established Avyakta NX Systems as an independent
-                technology initiative focused on system architecture,
-                artificial intelligence, software engineering,
-                electronics and computing technologies.
-              </p>
-
-              <p>
-                The initiative explored how software, intelligent
-                systems and electronic components could be brought
-                together through structured technical design
-                and experimental development.
-              </p>
-
-              <h4>Technical exploration</h4>
-
-              <ul>
-                <li>
-                  Architected AI-driven applications and modular
-                  software systems using modern development
-                  approaches.
-                </li>
-
-                <li>
-                  Investigated AI orchestration, multi-model
-                  architectures, API integration and
-                  information retrieval.
-                </li>
-
-                <li>
-                  Conducted independent electronics exploration
-                  involving microcontrollers, embedded systems,
-                  electronic sensing and signal processing.
-                </li>
-
-                <li>
-                  Examined hardware–software interfaces,
-                  communication protocols and embedded
-                  computing architectures.
-                </li>
-
-                <li>
-                  Investigated signal integrity, timing uncertainty,
-                  measurement reliability and computational
-                  efficiency.
-                </li>
-
-                <li>
-                  Worked across conceptual research, architectural
-                  design, implementation, experimentation and
-                  technical documentation.
-                </li>
-              </ul>
-
-              <h4>Associated technical work</h4>
-
-              <p>
-                The initiative contributed to the development
-                and documentation of software, AI and
-                electronics-oriented projects, including
-                research into system behaviour and
-                hardware–software interaction.
+                An earlier independent initiative exploring
+                technology development, artificial intelligence,
+                search systems and approaches to addressing
+                information retrieval and computing challenges.
+                This work contributed to the development of
+                later interests in system architecture and
+                independent engineering research.
               </p>
 
             </div>
@@ -1763,171 +1657,148 @@
 
 
           <!-- HODAKA MEDIA -->
-
           <article class="experience-card">
 
             <div class="experience-meta">
-              <span class="period">JAN 2025 — MAR 2025</span>
-              <span class="location">Nashik, Maharashtra, India · Remote</span>
+              <span class="period">Previous Experience</span>
+              <span class="location">Project-Based</span>
             </div>
 
             <div class="experience-content">
 
-              <h3>Founder & Systems Architect</h3>
+              <h3>Media & Digital Development</h3>
 
               <div class="organization">
-                Hodaka Media · Independent Digital Initiative
+                Hodaka Media
               </div>
 
               <p>
-                Founded Hodaka Media as an independent digital
-                development initiative exploring automated
-                content workflows, digital distribution,
-                visual asset generation and data-informed
-                audience development.
+                Previous project-based experience in media and
+                digital development. Further details can be
+                added here to accurately represent the work
+                and responsibilities undertaken.
               </p>
-
-              <p>
-                The work involved designing and coordinating
-                digital publishing workflows, managing
-                platform-oriented operations and experimenting
-                with automation for content production
-                and distribution.
-              </p>
-
-              <h4>Core activities</h4>
-
-              <ul>
-                <li>
-                  Designed and managed automated visual-content
-                  workflows across multiple niche domains.
-                </li>
-
-                <li>
-                  Explored AI-assisted asset generation and
-                  content curation for digital publishing.
-                </li>
-
-                <li>
-                  Investigated audience distribution and
-                  content positioning for international
-                  audiences, including Japan and South Korea.
-                </li>
-
-                <li>
-                  Managed digital workspace organisation,
-                  system data mapping and performance tracking.
-                </li>
-
-                <li>
-                  Coordinated digital assets and platform
-                  operations through a mobile-first workflow.
-                </li>
-              </ul>
-
-              <h4>Historical project outcome</h4>
-
-              <div class="experience-note">
-                Historical project records reported approximately
-                1.6 million cumulative views across the associated
-                ventures during the final phase of operations.
-                This figure represents combined venture activity,
-                rather than the performance of a single account.
-              </div>
 
             </div>
           </article>
 
-
         </div>
       </div>
     </section>
-
-
-    <!-- EDUCATION -->
-
+        <!-- EDUCATION -->
     <section class="section" id="education">
       <div class="container">
 
         <div class="section-heading">
           <div>
-            <div class="eyebrow">04 / Academic background</div>
+            <span class="eyebrow">04 / Academic Background</span>
             <h2>Education</h2>
           </div>
 
           <p>
-            Formal engineering education alongside independent
-            technical learning and research.
+            Academic foundation in electronics, communication
+            engineering and related computing disciplines.
           </p>
         </div>
 
         <div class="education-card">
 
           <div>
-            <div class="eyebrow">Undergraduate education</div>
+            <span class="eyebrow">Undergraduate Education</span>
 
-            <h3>B.Tech — Electronics & Telecommunication Engineering</h3>
+            <div class="education-logo-row">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=sitrc.sandipfoundation.org&sz=128"
+                alt="SITRC logo"
+              >
+
+              <h3>
+                Sandip Institute of Technology & Research Centre
+              </h3>
+            </div>
 
             <p>
-              Sandip Institute of Technology & Research Centre
-              (SITRC), Nashik.
+              Bachelor of Technology in Electronics and
+              Telecommunication Engineering.
+            </p>
+
+            <p style="margin-top: 15px;">
+              Nashik, Maharashtra, India
             </p>
           </div>
 
           <div class="education-details">
 
             <div>
-              <span>Institution</span>
-              <strong>Sandip Institute of Technology & Research Centre</strong>
+              <span>Degree</span>
+              <strong>B.Tech – Electronics & Telecommunication Engineering</strong>
             </div>
 
             <div>
-              <span>University affiliation</span>
-              <strong>Savitribai Phule Pune University (SPPU)</strong>
+              <span>Study Period</span>
+              <strong>2026 – 2030</strong>
             </div>
 
             <div>
-              <span>Study period</span>
-              <strong>2026 — 2030</strong>
+              <span>Institution Type</span>
+              <strong>Autonomous Institute</strong>
             </div>
 
             <div>
-              <span>Discipline</span>
-              <strong>Electronics & Telecommunication Engineering</strong>
+              <span>University Affiliation</span>
+
+              <div class="education-university">
+                <img
+                  class="org-logo small"
+                  src="https://www.google.com/s2/favicons?domain=unipune.ac.in&sz=128"
+                  alt="SPPU logo"
+                >
+
+                <strong>
+                  Savitribai Phule Pune University
+                </strong>
+              </div>
             </div>
 
           </div>
         </div>
-
       </div>
     </section>
 
 
-    <!-- KOREAN ACADEMIC INSTITUTIONS -->
-
-    <section class="section" id="korea">
+    <!-- SOUTH KOREAN INSTITUTIONS -->
+    <section class="section" id="institutions">
       <div class="container">
 
         <div class="section-heading">
           <div>
-            <div class="eyebrow">05 / International academic learning</div>
-            <h2>South Korean institutions</h2>
+            <span class="eyebrow">05 / International Learning</span>
+            <h2>Academic Engagement</h2>
           </div>
 
           <p>
-            Technical coursework and academic learning through
-            recognised South Korean universities.
+            Technical learning through courses and educational
+            programmes offered by institutions in South Korea.
           </p>
         </div>
 
         <div class="institution-grid">
 
-
+          <!-- KAIST -->
           <article class="institution-card">
 
-            <span class="institution-country">South Korea · Daejeon</span>
+            <span class="institution-country">South Korea</span>
 
-            <h3>KAIST</h3>
+            <div class="logo-heading">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=kaist.ac.kr&sz=128"
+                alt="KAIST logo"
+              >
+
+              <h3>KAIST</h3>
+            </div>
 
             <p class="institution-full">
               Korea Advanced Institute of Science and Technology
@@ -1937,30 +1808,42 @@
 
               <div class="institution-course">
                 <strong>Sensor Engineering I</strong>
-                <span>Sensor Principles and Design Fundamentals · 2026</span>
+                <span>Sensor Principles and Design Fundamentals</span>
               </div>
 
               <div class="institution-course">
                 <strong>Smart Innovation Manufacturing</strong>
-                <span>For Non-AI Majors · 2026</span>
+                <span>For Non-AI Majors</span>
               </div>
 
             </div>
 
-            <a class="institution-link"
-               href="https://www.kaist.ac.kr/en/"
-               target="_blank" rel="noopener">
-              Institutional website ↗
+            <a
+              href="https://www.kaist.ac.kr/en/"
+              target="_blank"
+              rel="noopener"
+              class="institution-link"
+            >
+              Institution website ↗
             </a>
 
           </article>
 
 
+          <!-- POSTECH -->
           <article class="institution-card">
 
-            <span class="institution-country">South Korea · Pohang</span>
+            <span class="institution-country">South Korea</span>
 
-            <h3>POSTECH</h3>
+            <div class="logo-heading">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=postech.ac.kr&sz=128"
+                alt="POSTECH logo"
+              >
+
+              <h3>POSTECH</h3>
+            </div>
 
             <p class="institution-full">
               Pohang University of Science and Technology
@@ -1970,30 +1853,42 @@
 
               <div class="institution-course">
                 <strong>Computational Thinking I</strong>
-                <span>2026 · Completed</span>
+                <span>POSTECH Online Learning</span>
               </div>
 
               <div class="institution-course">
                 <strong>Computational Thinking II</strong>
-                <span>2026 · Completed</span>
+                <span>POSTECH Online Learning</span>
               </div>
 
             </div>
 
-            <a class="institution-link"
-               href="https://www.postech.ac.kr/eng/"
-               target="_blank" rel="noopener">
-              Institutional website ↗
+            <a
+              href="https://www.postech.ac.kr/eng/"
+              target="_blank"
+              rel="noopener"
+              class="institution-link"
+            >
+              Institution website ↗
             </a>
 
           </article>
 
 
+          <!-- SKKU -->
           <article class="institution-card">
 
-            <span class="institution-country">South Korea · Seoul</span>
+            <span class="institution-country">South Korea</span>
 
-            <h3>SKKU</h3>
+            <div class="logo-heading">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=skku.edu&sz=128"
+                alt="SKKU logo"
+              >
+
+              <h3>SKKU</h3>
+            </div>
 
             <p class="institution-full">
               Sungkyunkwan University
@@ -2003,183 +1898,369 @@
 
               <div class="institution-course">
                 <strong>Machine Learning for Recommender Systems</strong>
-                <span>2026 · English and Korean versions</span>
+                <span>English and Korean certificate versions</span>
               </div>
 
             </div>
 
-            <a class="institution-link"
-               href="https://www.skku.edu/eng/"
-               target="_blank" rel="noopener">
-              Institutional website ↗
+            <a
+              href="https://www.skku.edu/eng/"
+              target="_blank"
+              rel="noopener"
+              class="institution-link"
+            >
+              Institution website ↗
             </a>
 
           </article>
-
 
         </div>
       </div>
     </section>
 
 
-    <!-- PROFESSIONAL CREDENTIALS -->
-
+    <!-- CREDENTIALS -->
     <section class="section" id="credentials">
       <div class="container">
 
         <div class="section-heading">
           <div>
-            <div class="eyebrow">06 / Professional development</div>
-            <h2>Selected credentials</h2>
+            <span class="eyebrow">06 / Continuous Learning</span>
+            <h2>Certifications & Credentials</h2>
           </div>
 
           <p>
-            Additional technical learning across AI, semiconductor
-            technologies, computing and telecommunications.
+            Selected learning credentials across electronics,
+            semiconductor technology, artificial intelligence,
+            computing and engineering.
           </p>
         </div>
 
 
+        <!-- ELECTRONICS AND COMPUTING -->
         <div class="credential-group">
 
-          <h3>Artificial Intelligence & Technology</h3>
+          <h3>Electronics, Computing & Semiconductors</h3>
 
           <div class="credential">
-            <div>
-              <h4>AI for Entrepreneurship</h4>
-              <p>Samsung India · December 2026</p>
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=maven-silicon.com&sz=128"
+                alt="Maven Silicon"
+              >
+
+              <div>
+                <h4>RISC-V Processor – RV32I Base ISA</h4>
+                <p>Maven Silicon · October 2026</p>
+              </div>
             </div>
-            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
-          </div>
 
-          <div class="credential">
-            <div>
-              <h4>Apply AI at Work</h4>
-              <p>OpenAI · November 2026</p>
-            </div>
-            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
-          </div>
-
-          <div class="credential">
-            <div>
-              <h4>Introduction to Modern AI</h4>
-              <p>Cisco Networking Academy · October 2026</p>
-            </div>
-            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
-          </div>
-
-          <div class="credential">
-            <div>
-              <h4>Critical Thinking in the AI Era</h4>
-              <p>HP LIFE · November 2026</p>
-            </div>
-            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
-          </div>
-
-          <div class="credential">
-            <div>
-              <h4>Strategic Planning in the AI Age</h4>
-              <p>HP LIFE · October 2026</p>
-            </div>
-            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
-          </div>
-
-        </div>
-
-
-        <div class="credential-group">
-
-          <h3>Semiconductors & AI Hardware</h3>
-
-          <div class="credential">
-            <div>
-              <h4>Introduction to Semiconductors</h4>
-              <p>India Semiconductor Mission · October 2026</p>
-            </div>
-            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
-          </div>
-
-          <div class="credential">
-            <div>
-              <h4>Generative AI Workloads on AWS: AI Chips — Trainium and Inferentia</h4>
-              <p>Amazon Web Services · November 2026</p>
-            </div>
-            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
-          </div>
-
-          <div class="credential">
-            <div>
-              <h4>AWS AI Chips — Trainium and Inferentia Fundamentals</h4>
-              <p>Amazon Web Services · November 2026</p>
-            </div>
-            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
-          </div>
-
-        </div>
-
-
-        <div class="credential-group">
-
-          <h3>Engineering & Computing</h3>
-
-          <div class="credential">
-            <div>
-              <h4>RISC-V Processor — RV32I Base ISA</h4>
-              <p>Maven Silicon · October 2026</p>
-            </div>
             <a href="https://elearn.maven-silicon.com/verify/MS48587"
-               target="_blank" rel="noopener">Verify ↗</a>
+               target="_blank" rel="noopener">
+              Verify ↗
+            </a>
           </div>
 
-          <div class="credential">
-            <div>
-              <h4>Machine Learning Onramp</h4>
-              <p>MathWorks · October 2026</p>
-            </div>
-            <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=ecb6eb76-ad0d-4030-b3e0-1f06b898dcb8"
-               target="_blank" rel="noopener">Verify ↗</a>
-          </div>
 
           <div class="credential">
-            <div>
-              <h4>Surface Automation with IBM Robotic Process Automation</h4>
-              <p>IBM · October 2026</p>
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=mathworks.com&sz=128"
+                alt="MathWorks"
+              >
+
+              <div>
+                <h4>Machine Learning Onramp</h4>
+                <p>MathWorks · October 2026</p>
+              </div>
             </div>
-            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+
+            <a
+              href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=ecb6eb76-ad0d-4030-b3e0-1f06b898dcb8"
+              target="_blank"
+              rel="noopener"
+            >
+              Verify ↗
+            </a>
+          </div>
+
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=ism.gov.in&sz=128"
+                alt="India Semiconductor Mission"
+              >
+
+              <div>
+                <h4>Introduction to Semiconductors</h4>
+                <p>India Semiconductor Mission · October 2026</p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=mathworks.com&sz=128"
+                alt="MathWorks"
+              >
+
+              <div>
+                <h4>Sensor Engineering I – Sensor Principles and Design Fundamentals</h4>
+                <p>KAIST · November 2026</p>
+              </div>
+            </div>
           </div>
 
         </div>
 
 
+        <!-- ARTIFICIAL INTELLIGENCE -->
         <div class="credential-group">
 
-          <h3>Telecommunications & Emerging Systems</h3>
+          <h3>Artificial Intelligence & Intelligent Systems</h3>
 
           <div class="credential">
-            <div>
-              <h4>What Are Large Telecom Models?</h4>
-              <p>FutureSkills Prime · October 2026</p>
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=openai.com&sz=128"
+                alt="OpenAI"
+              >
+
+              <div>
+                <h4>Apply AI at Work</h4>
+                <p>OpenAI · November 2026</p>
+              </div>
             </div>
-            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
           </div>
 
+
           <div class="credential">
-            <div>
-              <h4>AI at the Edge</h4>
-              <p>FutureSkills Prime · October 2026</p>
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=samsung.com&sz=128"
+                alt="Samsung"
+              >
+
+              <div>
+                <h4>AI for Entrepreneurship</h4>
+                <p>Samsung India · December 2026</p>
+              </div>
             </div>
-            <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+          </div>
+
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=futureskillsprime.in&sz=128"
+                alt="FutureSkills Prime"
+              >
+
+              <div>
+                <h4>AI at the Edge</h4>
+                <p>FutureSkills Prime · October 2026</p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=cisco.com&sz=128"
+                alt="Cisco"
+              >
+
+              <div>
+                <h4>Introduction to Modern AI</h4>
+                <p>Cisco Networking Academy · October 2026</p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=hp.com&sz=128"
+                alt="HP"
+              >
+
+              <div>
+                <h4>Critical Thinking in the AI Era</h4>
+                <p>HP LIFE · November 2026</p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=hp.com&sz=128"
+                alt="HP"
+              >
+
+              <div>
+                <h4>Strategic Planning in the AI Age</h4>
+                <p>HP LIFE · October 2026</p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=aws.amazon.com&sz=128"
+                alt="AWS"
+              >
+
+              <div>
+                <h4>Generative AI Workloads on AWS: AI Chips – Trainium and Inferentia</h4>
+                <p>Amazon Web Services · November 2026</p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=aws.amazon.com&sz=128"
+                alt="AWS"
+              >
+
+              <div>
+                <h4>AWS AI Chips – Trainium and Inferentia Fundamentals</h4>
+                <p>Amazon Web Services · November 2026</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- INTERNATIONAL LEARNING -->
+        <div class="credential-group">
+
+          <h3>International Academic Learning</h3>
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=postech.ac.kr&sz=128"
+                alt="POSTECH"
+              >
+
+              <div>
+                <h4>Computational Thinking I</h4>
+                <p>POSTECH · November 2026</p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=postech.ac.kr&sz=128"
+                alt="POSTECH"
+              >
+
+              <div>
+                <h4>Computational Thinking II</h4>
+                <p>POSTECH · November 2026</p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=skku.edu&sz=128"
+                alt="SKKU"
+              >
+
+              <div>
+                <h4>Machine Learning for Recommender Systems</h4>
+                <p>Sungkyunkwan University · November 2026</p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=kaist.ac.kr&sz=128"
+                alt="KAIST"
+              >
+
+              <div>
+                <h4>Smart Innovation Manufacturing for Non-AI Majors</h4>
+                <p>KAIST · November 2026</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- TELECOMMUNICATIONS AND OTHER -->
+        <div class="credential-group">
+
+          <h3>Telecommunications & Other Technical Learning</h3>
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=futureskillsprime.in&sz=128"
+                alt="FutureSkills Prime"
+              >
+
+              <div>
+                <h4>What Are Large Telecom Models</h4>
+                <p>FutureSkills Prime · October 2026</p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="credential">
+            <div class="credential-brand">
+              <img
+                class="org-logo"
+                src="https://www.google.com/s2/favicons?domain=ibm.com&sz=128"
+                alt="IBM"
+              >
+
+              <div>
+                <h4>Surface Automation with IBM Robotic Process Automation</h4>
+                <p>IBM · October 2026</p>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -2189,109 +2270,128 @@
 
 
     <!-- ABOUT -->
-
     <section class="section" id="about">
       <div class="container">
 
         <div class="about-grid">
 
           <div>
-            <div class="eyebrow">07 / About</div>
+            <span class="eyebrow">07 / About</span>
 
             <h2>
               Understanding systems.<br>
-              Building across disciplines.
+              Building beyond boundaries.
             </h2>
           </div>
 
           <div class="about-text">
 
             <p>
-              My academic foundation is in Electronics and
-              Telecommunication Engineering. Alongside formal
-              studies, I pursue independent exploration across
-              software engineering, artificial intelligence,
-              embedded systems and computing architectures.
+              I am an Electronics and Telecommunication Engineering
+              undergraduate at Sandip Institute of Technology &
+              Research Centre, Nashik, affiliated with Savitribai
+              Phule Pune University.
             </p>
 
             <p>
-              I am particularly interested in how different
-              layers of technology interact — from electronic
-              components and instruction-level computation
-              to intelligent software and larger system
-              architectures.
+              My interests span electronics, embedded systems,
+              artificial intelligence, computing architectures,
+              signal processing and hardware–software integration.
+              I approach engineering through experimentation,
+              system-level thinking and continuous technical learning.
             </p>
 
             <p>
-              My approach is research-oriented and
-              implementation-driven: understand the underlying
-              problem, examine the architecture, experiment
-              with possible approaches and document the results.
+              Alongside my academic studies, I pursue independent
+              research and develop projects that explore practical
+              engineering problems and emerging computing approaches.
+            </p>
+
+            <p>
+              I am particularly interested in the technology and
+              research ecosystems of Japan and South Korea, including
+              their approaches to electronics, semiconductor
+              engineering, intelligent systems and industrial innovation.
             </p>
 
             <div class="about-values">
 
               <div class="about-value">
                 <strong>UNIFY</strong>
-                <span>Connecting disciplines</span>
+                <span>Connect disciplines and ideas.</span>
               </div>
 
               <div class="about-value">
                 <strong>ENGINEER</strong>
-                <span>Building through precision</span>
+                <span>Translate ideas into systems.</span>
               </div>
 
               <div class="about-value">
                 <strong>EXPLORE</strong>
-                <span>Investigating new possibilities</span>
+                <span>Investigate new possibilities.</span>
               </div>
 
               <div class="about-value">
                 <strong>RESEARCH</strong>
-                <span>Learning through experimentation</span>
+                <span>Understand before building.</span>
               </div>
 
             </div>
 
           </div>
-        </div>
 
+        </div>
       </div>
     </section>
 
 
     <!-- CONTACT -->
-
     <section class="section contact-section" id="contact">
       <div class="container">
 
-        <div class="eyebrow">08 / Contact & collaboration</div>
+        <span class="eyebrow">08 / Contact</span>
 
         <h2>
-          Interested in engineering,
-          research and meaningful technical exchange?
+          Open to meaningful technical conversations
+          and research-oriented exchanges.
         </h2>
 
         <p>
-          Open to connecting with researchers, engineering students
-          and professionals working across electronics, computing,
-          artificial intelligence and emerging technologies.
+          For discussions around electronics, embedded systems,
+          intelligent computing, independent research and
+          engineering collaboration, you can connect through
+          the platforms below.
         </p>
 
         <div class="contact-links">
 
-          <a href="https://www.linkedin.com/in/nachiket-narkhede/"
-             target="_blank" rel="noopener">
+          <a
+            href="mailto:nachiketnarkhede@gmail.com"
+          >
+            Email ↗
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/nachiket-narkhede/"
+            target="_blank"
+            rel="noopener"
+          >
             LinkedIn ↗
           </a>
 
-          <a href="https://github.com/nachiketnarkhede"
-             target="_blank" rel="noopener">
+          <a
+            href="https://github.com/nachiketnarkhede"
+            target="_blank"
+            rel="noopener"
+          >
             GitHub ↗
           </a>
 
-          <a href="https://nachiketnarkhede.github.io"
-             target="_blank" rel="noopener">
+          <a
+            href="https://nachiketnarkhede.github.io"
+            target="_blank"
+            rel="noopener"
+          >
             Portfolio ↗
           </a>
 
@@ -2304,29 +2404,31 @@
 
 
   <!-- FOOTER -->
-
   <footer>
     <div class="container footer-inner">
-      <span>© <span id="year"></span> Nachiket Narkhede</span>
-      <span>Independent Research · Electronics · Computing</span>
+
+      <span>
+        © 2026 Nachiket Hemant Narkhede
+      </span>
+
+      <span>
+        ENGINEERING · RESEARCH · SYSTEMS
+      </span>
+
     </div>
   </footer>
 
 
+  <!-- JAVASCRIPT -->
   <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-
-    menuToggle.addEventListener("click", () => {
+    function toggleMenu() {
+      const navLinks = document.getElementById("navLinks");
       navLinks.classList.toggle("open");
-    });
+    }
 
     document.querySelectorAll(".nav-links a").forEach(link => {
       link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
+        document.getElementById("navLinks").classList.remove("open");
       });
     });
   </script>
