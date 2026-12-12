@@ -923,53 +923,100 @@
     /* CONTACT */
 
     .contact-section {
-      background: var(--navy);
-      color: white;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(66, 111, 218, .25), transparent 34%),
+        radial-gradient(ellipse at 8% 100%, rgba(79, 126, 210, .16), transparent 38%),
+        linear-gradient(125deg, #14253d 0%, #172f50 54%, #102039 100%);
+      color: #fff;
       border: none;
     }
 
+    /* A slim cobalt transition ties the light editorial sections to the navy close. */
+    .contact-section::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, #dce5fb 0%, #4778df 42%, #9bb8ff 72%, #dce5fb 100%);
+    }
+
+    .contact-section::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 560px;
+      height: 560px;
+      right: -190px;
+      top: -245px;
+      border: 1px solid rgba(190, 208, 255, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(190, 208, 255, .035), 0 0 0 84px rgba(190, 208, 255, .025);
+      pointer-events: none;
+    }
+
+    .contact-section .container {
+      position: relative;
+      z-index: 1;
+    }
+
     .contact-section .eyebrow {
-      color: #9db5ef;
+      color: #a9c0ff;
     }
 
     .contact-section h2 {
       font-family: var(--serif);
-      font-size: clamp(37px, 5vw, 58px);
+      font-size: clamp(39px, 5.2vw, 64px);
       font-weight: 500;
-      line-height: 1.2;
-      max-width: 700px;
-      margin: 18px 0;
+      letter-spacing: -.035em;
+      line-height: 1.14;
+      max-width: 760px;
+      margin: 20px 0 22px;
+      text-wrap: balance;
     }
 
     .contact-section p {
-      color: #c2cbd8;
+      color: #c6d0df;
       font-size: 14px;
-      max-width: 540px;
+      line-height: 1.9;
+      max-width: 560px;
     }
 
     .contact-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 13px;
-      margin-top: 32px;
+      gap: 12px;
+      margin-top: 36px;
     }
 
     .contact-links a {
-      padding: 11px 16px;
-      border: 1px solid #52647d;
-      font-size: 12px;
-      transition: .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border: 1px solid rgba(190, 208, 255, .32);
+      background: rgba(255, 255, 255, .035);
+      color: #f5f7fc;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .06em;
+      transition: background .22s ease, border-color .22s ease, transform .22s ease;
+      backdrop-filter: blur(8px);
     }
 
     .contact-links a:hover {
-      background: white;
-      color: var(--navy);
-      border-color: white;
+      background: #eaf0ff;
+      color: #14253d;
+      border-color: #eaf0ff;
+      transform: translateY(-3px);
     }
 
     footer {
-      background: var(--navy);
-      border-top: 1px solid #33445c;
+      background: #101e32;
+      border-top: 1px solid rgba(190, 208, 255, .18);
       padding: 22px 0;
       color: #aab6c8;
     }
@@ -1122,10 +1169,346 @@
         flex-direction: column;
       }
     }
+
+
+    /* EDITORIAL ENGINEERING / MIDNIGHT INTERFACE */
+    :root {
+      --navy-deep: #0b1830;
+      --navy-mid: #122747;
+      --navy-line: rgba(220, 232, 255, .17);
+      --ice: #eaf0fa;
+      --blue-bright: #83a8ff;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      height: 3px;
+      z-index: 300;
+      background: transparent;
+      pointer-events: none;
+    }
+    .scroll-progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #2454c5, #82a8ff, #b6d5ff);
+      box-shadow: 0 0 12px rgba(76, 125, 230, .5);
+    }
+
+    header {
+      background: rgba(247, 246, 242, .88);
+      border-bottom-color: rgba(20, 37, 61, .12);
+      box-shadow: 0 8px 28px rgba(18, 34, 57, .035);
+    }
+    .nav { min-height: 76px; }
+    .brand { letter-spacing: -.045em; }
+    .nav-links { gap: clamp(12px, 1.65vw, 24px); }
+    .nav-links a {
+      position: relative;
+      padding: 10px 0;
+      font-size: 11px;
+      letter-spacing: .025em;
+    }
+    .nav-links a:not(.nav-contact)::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 100%; bottom: 3px;
+      height: 1px;
+      background: var(--blue);
+      transition: right .25s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { right: 0; }
+    .nav-links a.active { color: var(--blue); }
+    .nav-links .nav-contact {
+      border-color: rgba(20, 37, 61, .35);
+      padding: 9px 13px;
+      transition: .25s ease;
+    }
+    .nav-links .nav-contact:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 118px 0 112px;
+      color: #f5f7fc;
+      background:
+        radial-gradient(ellipse at 78% 18%, rgba(55, 102, 190, .32), transparent 35%),
+        radial-gradient(ellipse at 12% 100%, rgba(37, 84, 197, .19), transparent 40%),
+        linear-gradient(118deg, #0b1830 0%, #142b4d 58%, #10213c 100%);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(62vw, 760px);
+      aspect-ratio: 1;
+      right: -13%; top: -48%;
+      border: 1px solid rgba(190, 211, 255, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 48px rgba(190,211,255,.025), 0 0 0 96px rgba(190,211,255,.02), 0 0 0 144px rgba(190,211,255,.015);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: auto 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(140,177,255,.75), transparent);
+    }
+    .hero .eyebrow { color: #9dbbff; }
+    .hero h1 { color: #f7f8fc; }
+    .hero h1 span { color: #91b2ff; }
+    .hero-description { color: rgba(237, 242, 252, .76); }
+    .hero .mono, .hero .profile-caption { color: rgba(225, 234, 250, .63); }
+    .hero .button { border-color: rgba(225, 236, 255, .32); color: #f4f7ff; }
+    .hero .button-primary { background: #f3f6fc; border-color: #f3f6fc; color: #10213c; }
+    .hero .button-primary:hover { background: #9dbbff; border-color: #9dbbff; color: #0b1830; }
+    .hero .button:not(.button-primary):hover { border-color: #9dbbff; color: #a9c2ff; }
+    .profile-frame::before { border-color: #8eafff; opacity: .75; }
+    .profile-image { border: 1px solid rgba(255,255,255,.16); filter: saturate(.88); }
+
+    #research {
+      color: #f1f5fc;
+      background: linear-gradient(135deg, #10213c, #172f53 72%, #10213c);
+      border-top: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #research::after {
+      content: "R&D";
+      position: absolute;
+      right: max(3vw, calc((100vw - var(--width))/2));
+      bottom: 8px;
+      font: 700 clamp(90px, 18vw, 220px)/1 var(--sans);
+      letter-spacing: -.09em;
+      color: rgba(222, 234, 255, .025);
+      pointer-events: none;
+    }
+    #research .section-heading h2,
+    #research .section-heading p { color: #f1f5fc; }
+    #research .section-heading p { opacity: .7; }
+    #research .eyebrow { color: #9dbbff; }
+    #research .research-card {
+      background: rgba(255,255,255,.055);
+      border-color: rgba(220,232,255,.16);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    #research .research-card:hover {
+      background: rgba(255,255,255,.09);
+      border-color: rgba(151,184,255,.55);
+    }
+    #research .research-card h3 { color: #f5f7fc; }
+    #research .research-card p,
+    #research .research-card span { color: rgba(233,240,252,.7); }
+
+    #projects { background: #eef1f6; }
+    #projects .project { border-color: #d5dce8; }
+    #projects .project:hover { border-color: #8ca9e5; }
+    #publications {
+      background: #f2f4f8;
+      border-top-color: #dce2ec;
+    }
+    #publications .project,
+    #publications .publication { border-color: #d5dce8; }
+    #experience { background: #fbfaf7; }
+    #education { background: #eef1f6; }
+    #korea {
+      color: #f1f5fc;
+      background: linear-gradient(130deg, #122441, #1a355b);
+      border-top: 0;
+    }
+    #korea .section-heading h2,
+    #korea .section-heading p { color: #f1f5fc; }
+    #korea .section-heading p { opacity: .72; }
+    #korea .eyebrow { color: #a6c0ff; }
+    #korea .credential,
+    #korea .institution-card,
+    #korea .education-card {
+      background: rgba(255,255,255,.055);
+      border-color: rgba(220,232,255,.17);
+      color: #f1f5fc;
+    }
+    #korea h3, #korea h4, #korea strong { color: #fff; }
+    #korea p, #korea span, #korea li { color: rgba(235,241,252,.74); }
+    #credentials { background: #fbfaf7; }
+    #about { background: #eef1f6; }
+
+    .contact-section {
+      background:
+        radial-gradient(ellipse at 82% 12%, rgba(75, 119, 207, .24), transparent 34%),
+        linear-gradient(125deg, #0b1830, #142b4d 68%, #0c1b34);
+    }
+    .contact-section::before { border-color: rgba(190,211,255,.12); }
+    .contact-section::after { border-color: rgba(190,211,255,.09); }
+    .contact-links a {
+      border-color: rgba(228,237,255,.35);
+      background: rgba(255,255,255,.045);
+      backdrop-filter: blur(8px);
+    }
+    .contact-links a:hover {
+      background: #f3f6fc;
+      color: #10213c;
+      border-color: #f3f6fc;
+    }
+    footer {
+      background: #081326;
+      border-top: 1px solid rgba(190,211,255,.14);
+    }
+    .footer-inner { color: rgba(225,234,250,.58); }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+    }
+    .reveal-item.in-view { opacity: 1; transform: translateY(0); }
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      color: white;
+      background: #142b4d;
+      box-shadow: 0 8px 24px rgba(9,24,48,.2);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: .25s ease;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: #2454c5; transform: translateY(-3px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal-item { opacity: 1; transform: none; }
+    }
+    @media (max-width: 850px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 10px; }
+    }
+    @media (max-width: 650px) {
+      .nav { min-height: 66px; }
+      .menu-toggle { color: var(--ink); }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 0; right: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 24px 18px;
+        background: rgba(247,246,242,.98);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 18px 30px rgba(15,30,50,.09);
+      }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 11px 0; font-size: 13px; }
+      .nav-links a:not(.nav-contact)::after { display: none; }
+      .nav-links .nav-contact { text-align: center; margin-top: 8px; }
+      .hero { padding: 78px 0 76px; }
+      .hero::before { width: 100vw; right: -48%; top: -15%; }
+      #research::after { right: 12px; bottom: 0; }
+      .back-to-top { right: 16px; bottom: 16px; width: 40px; height: 40px; }
+    }
+
+
+
+    /* LAB COMPANION — lightweight, local portfolio guide */
+    .lab-companion {
+      position: fixed; right: 22px; bottom: 22px; z-index: 120;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+      pointer-events: none; font-family: var(--sans);
+    }
+    .lab-message {
+      width: min(310px, calc(100vw - 38px)); padding: 16px 17px 14px;
+      color: #eaf1ff; background: rgba(9, 24, 47, .96);
+      border: 1px solid rgba(151,184,255,.28); border-radius: 15px;
+      box-shadow: 0 18px 55px rgba(5,16,34,.28), inset 0 1px rgba(255,255,255,.06);
+      backdrop-filter: blur(18px); pointer-events: auto;
+      opacity: 0; visibility: hidden; transform: translateY(9px) scale(.98);
+      transform-origin: bottom right; transition: opacity .25s ease, transform .25s ease, visibility .25s;
+    }
+    .lab-companion.is-open .lab-message { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+    .lab-message-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+    .lab-agent-name { display:flex; align-items:center; gap:8px; font: 10px var(--mono); letter-spacing:.12em; text-transform:uppercase; color:#a9c2ff; }
+    .lab-live-dot { width:7px; height:7px; border-radius:50%; background:#7ee2c1; box-shadow:0 0 10px rgba(126,226,193,.7); }
+    .lab-close { border:0; background:transparent; color:#aebbd1; cursor:pointer; font-size:18px; line-height:1; padding:2px 4px; }
+    .lab-message p { font-size:13px; line-height:1.6; color:#edf3ff; }
+    .lab-message small { display:block; margin-top:9px; color:#91a4c4; font:9px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+    .lab-robot-button {
+      width:72px; height:78px; border:0; padding:0; background:transparent;
+      cursor:pointer; pointer-events:auto; position:relative; filter: drop-shadow(0 10px 18px rgba(8,23,48,.24));
+      transition: transform .2s ease;
+    }
+    .lab-robot-button:hover { transform: translateY(-4px); }
+    .lab-robot-button:focus-visible, .lab-close:focus-visible { outline:2px solid #82a8ff; outline-offset:4px; border-radius:12px; }
+    .lab-robot { position:absolute; inset:0; animation: labFloat 3.8s ease-in-out infinite; }
+    .lab-antenna { position:absolute; top:0; left:34px; width:3px; height:12px; border-radius:4px; background:#91b5ff; }
+    .lab-antenna::before { content:""; position:absolute; width:7px; height:7px; left:-2px; top:-4px; border-radius:50%; background:#8ee5d0; box-shadow:0 0 10px #8ee5d0; }
+    .lab-head { position:absolute; top:10px; left:8px; width:56px; height:43px; border:1px solid rgba(168,196,255,.8); border-radius:17px 17px 14px 14px; background:linear-gradient(145deg,#f5f8ff,#aebfda); box-shadow:inset 0 -5px 10px rgba(38,65,112,.18); }
+    .lab-face { position:absolute; inset:7px 7px 8px; border-radius:10px; background:linear-gradient(145deg,#102b50,#07172c); display:flex; align-items:center; justify-content:center; gap:11px; }
+    .lab-eye { width:6px; height:9px; border-radius:5px; background:#8edfff; box-shadow:0 0 9px rgba(107,218,255,.9); animation: labBlink 5s infinite; }
+    .lab-mouth { position:absolute; width:10px; height:2px; bottom:6px; left:50%; transform:translateX(-50%); border-radius:4px; background:#6e9edc; }
+    .lab-ear { position:absolute; top:25px; width:6px; height:15px; border-radius:4px; background:#6f8db9; }
+    .lab-ear.left { left:3px; } .lab-ear.right { right:3px; }
+    .lab-body { position:absolute; top:55px; left:22px; width:28px; height:19px; border:1px solid #a9c2e9; border-radius:8px 8px 10px 10px; background:linear-gradient(145deg,#dce8fa,#7895bf); }
+    .lab-core { position:absolute; width:7px; height:7px; left:10px; top:5px; border-radius:50%; background:#77e0d0; box-shadow:0 0 9px #77e0d0; }
+    .lab-status { position:absolute; right:0; bottom:2px; padding:3px 6px; border:1px solid rgba(255,255,255,.16); border-radius:5px; background:#0b1b34; color:#a9c2ff; font:8px var(--mono); letter-spacing:.08em; }
+    @keyframes labFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    @keyframes labBlink { 0%,46%,50%,100%{transform:scaleY(1)} 48%{transform:scaleY(.12)} }
+    @media (max-width:650px) {
+      .lab-companion { right:12px; bottom:13px; gap:8px; }
+      .lab-robot-button { transform:scale(.88); transform-origin:bottom right; }
+      .lab-robot-button:hover { transform:scale(.88) translateY(-3px); }
+      .lab-message { width:min(285px, calc(100vw - 28px)); }
+    }
+    @media (prefers-reduced-motion:reduce) { .lab-robot { animation:none; } .lab-eye { animation:none; } }
+
+
+    /* NEX RESEARCH CONSOLE — interactive, local-first portfolio intelligence */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .lab-message{width:min(370px,calc(100vw - 30px));max-height:min(76vh,690px);overflow:auto;padding:17px 17px 13px;border-radius:18px;background:linear-gradient(150deg,rgba(13,31,57,.98),rgba(5,17,34,.98));border-color:rgba(126,166,235,.35)}
+    .lab-console-subtitle{font-size:10px;color:#8499b9;margin-top:3px;letter-spacing:.02em}
+    .lab-welcome-line{display:flex;align-items:center;gap:10px;margin:14px 0 10px;padding:10px;border:1px solid rgba(135,169,226,.18);border-radius:11px;background:rgba(255,255,255,.045)}
+    .lab-terminal-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(145deg,#8bb8ff,#3d65bd);color:#07172e;font:700 18px var(--serif)}
+    .lab-welcome-line strong{display:block;color:#f2f6ff;font-size:13px}.lab-welcome-line small{display:block;margin-top:3px;color:#8ea5c8;font:8px var(--mono);letter-spacing:.08em}
+    .lab-message .lab-response{font-size:12px;line-height:1.65;color:#d9e5f8;min-height:42px}
+    .lab-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+    .lab-suggestions button,.lab-jump-link{border:1px solid rgba(133,169,232,.28);background:rgba(95,139,211,.12);color:#c8dcff;border-radius:7px;padding:7px 9px;font-size:10px;cursor:pointer}
+    .lab-suggestions button:hover,.lab-jump-link:hover{background:rgba(95,139,211,.24)}
+    .lab-query-form{display:flex;gap:7px;padding:5px;border:1px solid rgba(144,176,231,.3);border-radius:10px;background:rgba(0,0,0,.2)}
+    .lab-query-form input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#f3f6ff;padding:7px 8px;font:11px var(--sans)}.lab-query-form input::placeholder{color:#8295b2}
+    .lab-query-form button{width:34px;height:32px;border:0;border-radius:7px;background:#8eb5ff;color:#07172e;font-size:18px;cursor:pointer}
+    .lab-console-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px;color:#8298b9;font:8px var(--mono);letter-spacing:.07em}
+    .lab-console-footer>span{display:flex;align-items:center;gap:6px}.lab-console-footer button,.lab-map-head button{border:0;background:transparent;color:#a9c5f6;font:8px var(--mono);cursor:pointer}
+    .lab-source-link{display:inline-block;margin:10px 0 6px;color:#9fc3ff;font:9px var(--mono);letter-spacing:.05em}.lab-jump-link{display:block;margin:3px 0 4px}
+    .lab-map{margin-top:12px;padding-top:12px;border-top:1px solid rgba(144,176,231,.2)}.lab-map[hidden]{display:none}.lab-map-head{display:flex;justify-content:space-between;align-items:center;color:#9db9e7;font:9px var(--mono);letter-spacing:.09em;margin-bottom:8px}
+    .lab-domain-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.lab-domain-grid button{text-align:left;padding:9px;border:1px solid rgba(144,176,231,.2);border-radius:8px;background:rgba(255,255,255,.045);color:#e6efff;font-size:10px;cursor:pointer}.lab-domain-grid button span{display:block;margin-top:4px;color:#8ea5c8;font:8px var(--mono)}.lab-domain-grid button:hover{border-color:#8eb5ff;background:rgba(95,139,211,.13)}
+    .lab-companion.has-update .lab-robot-button::after{content:"";position:absolute;right:5px;top:7px;width:8px;height:8px;border-radius:50%;background:#7ee2c1;box-shadow:0 0 0 4px rgba(126,226,193,.13),0 0 12px #7ee2c1}
+    .lab-robot-button{width:78px;height:84px}.lab-status{font-size:7px}
+    @media(max-width:650px){.lab-message{max-height:70vh;padding:14px}.lab-domain-grid{grid-template-columns:1fr 1fr}.lab-console-footer{font-size:7px}}
+
   </style>
 </head>
 
 <body>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
 
   <!-- NAVIGATION -->
 
@@ -1140,7 +1523,8 @@
         ☰
       </button>
 
-      <nav class="nav-links" id="navLinks">
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" class="nav-home">Overview</a>
         <a href="#research">Research</a>
         <a href="#projects">Projects</a>
         <a href="#publications">Publications</a>
@@ -2785,6 +3169,46 @@
   </main>
 
 
+
+
+  <!-- NEX RESEARCH INTERFACE -->
+  <aside class="lab-companion" id="labCompanion" aria-label="NEX research interface">
+    <section class="lab-message" id="labMessage" aria-label="NEX console">
+      <div class="lab-message-top">
+        <div><span class="lab-agent-name"><i class="lab-live-dot"></i> NEX / RESEARCH INTERFACE</span><div class="lab-console-subtitle">Context-aware portfolio intelligence</div></div>
+        <button class="lab-close" id="labClose" type="button" aria-label="Minimise NEX">×</button>
+      </div>
+      <div class="lab-welcome-line"><span class="lab-terminal-mark">N</span><div><strong id="labGreeting">Hello. I'm NEX.</strong><small id="labMessageContext">PORTFOLIO GUIDE · LOCAL KNOWLEDGE MODE</small></div></div>
+      <p id="labMessageText" class="lab-response" aria-live="polite">I can help you navigate projects, research directions and publications. Ask a question or choose a command.</p>
+      <div class="lab-suggestions" id="labSuggestions">
+        <button type="button" data-query="Explain ZEQUI AI">Explain ZEQUI AI</button>
+        <button type="button" data-query="Show publications">Show publications</button>
+        <button type="button" data-query="Explore embedded systems">Embedded systems</button>
+      </div>
+      <form class="lab-query-form" id="labQueryForm">
+        <label class="sr-only" for="labQuery">Ask NEX about this portfolio</label>
+        <input id="labQuery" type="text" maxlength="180" placeholder="Ask about projects, research…" autocomplete="off">
+        <button type="submit" aria-label="Send query">↗</button>
+      </form>
+      <div class="lab-console-footer"><span><i class="lab-live-dot"></i> LOCAL KNOWLEDGE ENGINE</span><button type="button" id="labExploreMap">OPEN RESEARCH MAP</button></div>
+      <div class="lab-map" id="labMap" hidden>
+        <div class="lab-map-head"><strong>RESEARCH DOMAIN MAP</strong><button type="button" id="labMapClose" aria-label="Close research map">×</button></div>
+        <div class="lab-domain-grid">
+          <button type="button" data-domain="embedded">Embedded systems<span>ESP32 · sensing · edge</span></button>
+          <button type="button" data-domain="ai">AI architectures<span>ZEQUI · ORCHESTRA-X</span></button>
+          <button type="button" data-domain="telecom">Telecommunications<span>LTM · 5G operations</span></button>
+          <button type="button" data-domain="systems">Systems research<span>SystemPulse · architecture</span></button>
+        </div>
+      </div>
+    </section>
+    <button class="lab-robot-button" id="labRobotToggle" type="button" aria-label="Open NEX research interface" aria-expanded="false" aria-controls="labMessage">
+      <span class="lab-robot" aria-hidden="true"><i class="lab-antenna"></i><i class="lab-ear left"></i><i class="lab-ear right"></i><span class="lab-head"><span class="lab-face"><i class="lab-eye"></i><i class="lab-eye"></i><i class="lab-mouth"></i></span></span><span class="lab-body"><i class="lab-core"></i></span></span>
+      <span class="lab-status">NEX / READY</span>
+    </button>
+  </aside>
+
+  <a class="back-to-top" href="#home" aria-label="Back to top">↑</a>
+
   <!-- FOOTER -->
 
   <footer>
@@ -2796,21 +3220,134 @@
 
 
   <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
 
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
+    const progress = document.querySelector("#scrollProgress span");
+    const backToTop = document.querySelector(".back-to-top");
 
     menuToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
     document.querySelectorAll(".nav-links a").forEach(link => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
       });
     });
+
+    const updateScrollUI = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const amount = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progress.style.width = `${amount}%`;
+      backToTop.classList.toggle("visible", window.scrollY > 550);
+    };
+
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    const sections = document.querySelectorAll("main section[id]");
+    const navItems = document.querySelectorAll(".nav-links a[href^='#']");
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navItems.forEach(item => {
+          const active = item.getAttribute("href") === `#${entry.target.id}`;
+          item.classList.toggle("active", active);
+          if (active) item.setAttribute("aria-current", "location");
+          else item.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-25% 0px -60% 0px", threshold: 0 });
+    sections.forEach(section => sectionObserver.observe(section));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".section-heading, .research-card, .project, .experience-card, .credential, .publication").forEach(el => {
+      el.classList.add("reveal-item");
+      revealObserver.observe(el);
+    });
+
+
+    // NEX: deterministic, source-linked portfolio knowledge and navigation engine.
+    // It does not claim to be a generative AI model; answers are retrieved from curated local records.
+    const labCompanion = document.getElementById("labCompanion");
+    const labMessageText = document.getElementById("labMessageText");
+    const labMessageContext = document.getElementById("labMessageContext");
+    const labGreeting = document.getElementById("labGreeting");
+    const labRobotToggle = document.getElementById("labRobotToggle");
+    const labClose = document.getElementById("labClose");
+    const labQueryForm = document.getElementById("labQueryForm");
+    const labQuery = document.getElementById("labQuery");
+    const labSuggestions = document.getElementById("labSuggestions");
+    const labMap = document.getElementById("labMap");
+    const labKnowledge = [
+      {name:"ZEQUI AI", keys:["zequi","multi model","fallback","gemini","groq","hugging face"], section:"projects", domain:"ai", answer:"ZEQUI AI is a multi-model AI application built with React, TypeScript and Vite. Its serverless flow uses sequential provider fallback across Gemini, Groq and Hugging Face, with an 8-second race timeout. The project explores resilient model access and practical AI application architecture.", url:"https://github.com/nachiketnarkhede/ZEQUI-AI-"},
+      {name:"ORCHESTRA-X", keys:["orchestra","orchestration","llm routing","retrieval"], section:"publications", domain:"ai", answer:"ORCHESTRA-X documents a resilient multi-LLM orchestration and structural information-retrieval approach, including provider fallback, timeout handling, cooldown, request identification and usage accounting. Its publication record is hosted on Zenodo.", url:"https://zenodo.org/records/24627866"},
+      {name:"SystemPulse", keys:["systempulse","local first","system intelligence","behavioral analysis"], section:"projects", domain:"systems", answer:"SystemPulse explores local-first system intelligence and behavioural analysis. Its research material focuses on analysing system behaviour while keeping the approach oriented around local processing.", url:"https://github.com/nachiketnarkhede/SystemPulse"},
+      {name:"LTM-based 5G research", keys:["ltm","5g","telecom","telecommunications","network operations"], section:"publications", domain:"telecom", answer:"The LTM-based multi-agent 5G research proposes specialised agents for telemetry, fault analysis, planning and policy, coordinated through deterministic safeguards and human supervision. It is a conceptual research framework, not a deployed telecom system.", url:"https://zenodo.org/records/24685807"},
+      {name:"ESP32 SignalGuard", keys:["esp32","signalguard","hc-sr04","ultrasonic","sensor"], section:"projects", domain:"embedded", answer:"ESP32 SignalGuard is an embedded sensing project using an ESP32 DevKit V1 and an HC-SR04 ultrasonic sensor. It explores distance measurement and sensor-driven behaviour.", url:"https://github.com/nachiketnarkhede/ESP32-SignalGuard"},
+      {name:"EdgeMind", keys:["edgemind","risc-v","edge ai","edge intelligence","classification"], section:"projects", domain:"embedded", answer:"EdgeMind explores edge-oriented classification using temperature and vibration sensor data, with a decision-tree approach and a RISC-V-oriented deployment direction.", url:"https://github.com/nachiketnarkhede"}
+    ];
+    const labGuides = {
+      home:["This is the portfolio overview: an introduction to Nachiket's Electronics and Telecommunication Engineering background and independent technical work.","01 / OVERVIEW"],
+      research:["Research directions connect electronics, embedded intelligence, AI architectures, computing systems and telecommunications.","02 / RESEARCH DIRECTIONS"],
+      projects:["The projects area contains implementation-led explorations. Ask me about ZEQUI AI, SystemPulse, ESP32 SignalGuard or EdgeMind.","03 / PROJECTS"],
+      publications:["The publications area links to research records and technical repositories. I can retrieve the summary of ORCHESTRA-X or the LTM-based 5G framework.","04 / PUBLICATIONS"],
+      experience:["This section outlines independent R&D activity and project experience. Initiative descriptions are kept distinct from registered-company claims.","05 / EXPERIENCE"],
+      education:["This section presents the academic foundation in Electronics and Telecommunication Engineering.","06 / ACADEMIC BACKGROUND"],
+      korea:["This section groups learning associated with South Korean universities and preserves the institutional context.","07 / SOUTH KOREAN INSTITUTIONS"],
+      credentials:["Explore the credentials catalogue and follow the available direct certificate links.","08 / CERTIFICATIONS"],
+      about:["The profile brings together a research-oriented approach to electronics, computing, embedded systems and intelligent software.","09 / ABOUT"],
+      contact:["You are at the contact area. LinkedIn and GitHub are available for professional and technical connections.","10 / CONTACT"]
+    };
+    function labOpen(){ labCompanion.classList.add("is-open"); labRobotToggle.setAttribute("aria-expanded","true"); }
+    function labClosePanel(){ labCompanion.classList.remove("is-open"); labRobotToggle.setAttribute("aria-expanded","false"); }
+    function labRespond(title, message, context="NEX KNOWLEDGE ENGINE") {
+      document.getElementById("labSourceLink")?.remove(); document.getElementById("labJumpLink")?.remove();
+      labGreeting.textContent=title; labMessageText.textContent=message; labMessageContext.textContent=context;
+      labOpen();
+    }
+    function labNavigate(id){ const target=document.getElementById(id); if(target){ target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); labClosePanel(); } }
+    function labAnswer(raw){
+      const q=raw.trim().toLowerCase(); if(!q) return;
+      const navMap=[['overview','home'],['home','home'],['research','research'],['project','projects'],['publication','publications'],['paper','publications'],['experience','experience'],['education','education'],['academic','education'],['south korean','korea'],['korea','korea'],['certificate','credentials'],['credential','credentials'],['about','about'],['contact','contact']];
+      if(/^(open|go to|show|take me to)\s+/.test(q)){
+        const match=navMap.find(([word])=>q.includes(word)); if(match){labRespond("Navigation ready",`Opening the ${match[0]} section.`,"NAVIGATION ENGINE"); setTimeout(()=>labNavigate(match[1]),350); return;}
+      }
+      if(q.includes('research map')||q.includes('domains')||q.includes('research areas')){labMap.hidden=false; labRespond("Research map opened","Choose a domain to see the related work and navigate to its section.","KNOWLEDGE GRAPH · DOMAIN VIEW");return;}
+      if(q.includes('help')||q.includes('what can you do')){labRespond("Available commands","Ask about ZEQUI AI, ORCHESTRA-X, SystemPulse, EdgeMind, ESP32 SignalGuard or the LTM-based 5G research. You can also say ‘open projects’, ‘show publications’ or explore the research map.","NEX CAPABILITIES");return;}
+      const hit=labKnowledge.map(item=>({...item,score:item.keys.reduce((n,k)=>n+(q.includes(k)?(k.length>5?3:2):0),0)+(q.includes(item.name.toLowerCase())?5:0)})).sort((a,b)=>b.score-a.score)[0];
+      if(hit && hit.score>0){labGreeting.textContent=hit.name; labMessageText.textContent=hit.answer; labMessageContext.textContent=`RETRIEVED KNOWLEDGE · ${hit.domain.toUpperCase()} · SOURCE LINK AVAILABLE`;
+        let old=document.getElementById('labSourceLink'); if(old)old.remove(); const link=document.createElement('a'); link.id='labSourceLink'; link.href=hit.url; link.target='_blank'; link.rel='noopener'; link.className='lab-source-link'; link.textContent='OPEN PROJECT / RESEARCH SOURCE ↗'; labMessageText.insertAdjacentElement('afterend',link);
+        const jump=document.createElement('button'); jump.type='button'; jump.className='lab-jump-link'; jump.id='labJumpLink'; jump.textContent='View related portfolio section'; jump.addEventListener('click',()=>labNavigate(hit.section)); link.insertAdjacentElement('afterend',jump); labOpen(); return;
+      }
+      const domain=q.includes('embed')||q.includes('sensor')?'embedded':q.includes('telecom')||q.includes('5g')?'telecom':q.includes('system')?'systems':q.includes('ai')||q.includes('intelligen')?'ai':null;
+      if(domain){labMap.hidden=false; labRespond("Domain identified",`Your query appears related to ${domain}. Choose the matching research domain in the map to explore associated work.`,"INTENT ROUTING · DOMAIN MATCH");return;}
+      labRespond("No exact match found","I couldn't find a documented answer for that query in the current portfolio knowledge base. Try a project name, research topic or navigation command. I won't invent details that aren't documented here.","RETRIEVAL STATUS · NO MATCH");
+    }
+    labRobotToggle.addEventListener("click",()=>{ if(labCompanion.classList.contains("is-open"))labClosePanel(); else {labOpen(); labQuery.focus();} });
+    labClose.addEventListener("click",labClosePanel);
+    labQueryForm.addEventListener("submit",e=>{e.preventDefault();labAnswer(labQuery.value);labQuery.value="";});
+    labSuggestions.addEventListener("click",e=>{const b=e.target.closest('button[data-query]');if(b)labAnswer(b.dataset.query);});
+    document.getElementById('labExploreMap').addEventListener('click',()=>{labMap.hidden=!labMap.hidden;});
+    document.getElementById('labMapClose').addEventListener('click',()=>{labMap.hidden=true;});
+    labMap.addEventListener('click',e=>{const b=e.target.closest('button[data-domain]');if(!b)return;const d=b.dataset.domain;const labels={embedded:'Embedded systems',ai:'AI architectures',telecom:'Telecommunications',systems:'Systems research'};labRespond(labels[d],`Showing portfolio work connected to ${labels[d]}. Ask for a specific project or open the projects and publications sections.`,"RESEARCH MAP · DOMAIN SELECTED");if(d==='telecom')labNavigate('publications');else labNavigate('projects');});
+    let labLastSection="";
+    const labSectionObserver=new IntersectionObserver(entries=>{const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;const id=visible.target.id;if(id===labLastSection)return;labLastSection=id;const guide=labGuides[id];if(guide){labGreeting.textContent="Section detected";labMessageText.textContent=guide[0];labMessageContext.textContent=guide[1];if(!labCompanion.classList.contains('is-open')){labCompanion.classList.add('has-update');}}},{rootMargin:"-25% 0px -58% 0px",threshold:[0,.15,.35,.55]});
+    document.querySelectorAll("main section[id]").forEach(section=>labSectionObserver.observe(section));
+    labRobotToggle.addEventListener('click',()=>labCompanion.classList.remove('has-update'));
+
+
   </script>
 
 </body>
