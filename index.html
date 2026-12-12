@@ -1361,6 +1361,36 @@
     }
     #korea h3, #korea h4, #korea strong { color: #fff; }
     #korea p, #korea span, #korea li { color: rgba(235,241,252,.74); }
+
+    /* High-contrast institution links: warm gold hover, never white-on-white. */
+    #korea .certificate-course {
+      color: #f3f6fc;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+    }
+    #korea .certificate-course strong { color: #f7f9ff; }
+    #korea .certificate-course span { color: #c5d2e6; }
+    #korea .certificate-course::after { color: #f0c96a; }
+    #korea .certificate-course:hover,
+    #korea .certificate-course:focus-visible {
+      background: #f3d982;
+      border-color: #e7c35f;
+      color: #17253a;
+      outline: none;
+      transform: translateY(-1px);
+    }
+    #korea .certificate-course:hover strong,
+    #korea .certificate-course:focus-visible strong,
+    #korea .certificate-course:hover span,
+    #korea .certificate-course:focus-visible span,
+    #korea .certificate-course:hover::after,
+    #korea .certificate-course:focus-visible::after {
+      color: #17253a;
+    }
+    #korea .certificate-course:focus-visible {
+      box-shadow: 0 0 0 3px rgba(243,217,130,.28);
+    }
     #credentials { background: #fbfaf7; }
     #about { background: #eef1f6; }
 
@@ -1596,8 +1626,8 @@
               </a>
 
               <a href="https://github.com/nachiketnarkhede"
-                 target="_blank" rel="noopener"
-                 class="button">
+                 target="_blank" rel="noopener noreferrer"
+                 class="button" referrerpolicy="no-referrer">
                 GitHub ↗
               </a>
             </div>
@@ -1757,7 +1787,7 @@
 
             <a class="project-link"
                href="https://github.com/nachiketnarkhede/ZEQUI-AI-"
-               target="_blank" rel="noopener">
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
               Repository ↗
             </a>
           </article>
@@ -1784,7 +1814,7 @@
 
             <a class="project-link"
                href="https://github.com/nachiketnarkhede/SystemPulse"
-               target="_blank" rel="noopener">
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
               Repository ↗
             </a>
           </article>
@@ -1812,7 +1842,7 @@
 
             <a class="project-link"
                href="https://github.com/nachiketnarkhede"
-               target="_blank" rel="noopener">
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
               GitHub ↗
             </a>
           </article>
@@ -1838,7 +1868,7 @@
 
             <a class="project-link"
                href="https://github.com/nachiketnarkhede/ESP32-SignalGuard"
-               target="_blank" rel="noopener">
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
               Repository ↗
             </a>
           </article>
@@ -1887,7 +1917,7 @@
             </div>
             <a class="project-link"
                href="https://zenodo.org/records/24627866"
-               target="_blank" rel="noopener">
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
               Read on Zenodo ↗
             </a>
           </article>
@@ -1910,7 +1940,7 @@
             </div>
             <a class="project-link"
                href="https://zenodo.org/records/24685807"
-               target="_blank" rel="noopener">
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
               Read on Zenodo ↗
             </a>
           </article>
@@ -1932,7 +1962,7 @@
             </div>
             <a class="project-link"
                href="https://github.com/nachiketnarkhede/SystemPulse-Independent-Research-Paper-Local-First-System-Intelligence-Behavioral-Analysis"
-               target="_blank" rel="noopener">
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
               Read Research ↗
             </a>
           </article>
@@ -1954,7 +1984,7 @@
             </div>
             <a class="project-link"
                href="https://github.com/nachiketnarkhede/ZEQUI-AI-RESEARCH-PAPER"
-               target="_blank" rel="noopener">
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
               Read Research ↗
             </a>
           </article>
@@ -2096,12 +2126,12 @@
 
               <div class="experience-projects">
                 <a href="https://zenodo.org/records/24685807"
-                   target="_blank" rel="noopener">
+                   target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
                   LTM Research ↗
                 </a>
 
                 <a href="https://zenodo.org/records/24627866"
-                   target="_blank" rel="noopener">
+                   target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
                   ORCHESTRA-X ↗
                 </a>
               </div>
@@ -2277,17 +2307,17 @@
 
               <div class="experience-projects">
                 <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-"
-                   target="_blank" rel="noopener">
+                   target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
                   ZEQUI AI ↗
                 </a>
 
                 <a href="https://github.com/nachiketnarkhede/ZEQUI-AI-RESEARCH-PAPER"
-                   target="_blank" rel="noopener">
+                   target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
                   ZEQUI Research ↗
                 </a>
 
                 <a href="https://github.com/nachiketnarkhede/SystemPulse"
-                   target="_blank" rel="noopener">
+                   target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
                   SystemPulse ↗
                 </a>
               </div>
@@ -2678,14 +2708,14 @@
 
               <a class="institution-course certificate-course"
                  href="https://www.linkedin.com/in/nachiket-narkhede/overlay/Certifications/2124678083/treasury/?profileId=ACoAAG5g4XcBeyAC8nGRDXmWPLt2Jh-YoGPdGAU"
-                 target="_blank" rel="noopener">
+                 target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
                 <strong>Sensor Engineering I</strong>
                 <span>Sensor Principles and Design Fundamentals · 2026</span>
               </a>
 
               <a class="institution-course certificate-course"
                  href="https://www.linkedin.com/in/nachiket-narkhede/overlay/Certifications/1953249298/treasury/?profileId=ACoAAG5g4XcBeyAC8nGRDXmWPLt2Jh-YoGPdGAU"
-                 target="_blank" rel="noopener">
+                 target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
                 <strong>Smart Innovation Manufacturing</strong>
                 <span>For Non-AI Majors · 2026</span>
               </a>
@@ -2715,14 +2745,14 @@
 
               <a class="institution-course certificate-course"
                  href="https://pabi.smartlearn.io/certificates/7c552efa3a364688aa13b18f27c192cc"
-                 target="_blank" rel="noopener">
+                 target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
                 <strong>Computational Thinking I</strong>
                 <span>2026 · Completed</span>
               </a>
 
               <a class="institution-course certificate-course"
                  href="https://pabi.smartlearn.io/certificates/934a2692bae84d52bf71610a7262ba3e"
-                 target="_blank" rel="noopener">
+                 target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
                 <strong>Computational Thinking II</strong>
                 <span>2026 · Completed</span>
               </a>
@@ -2752,7 +2782,7 @@
 
               <a class="institution-course certificate-course"
                  href="https://www.linkedin.com/in/nachiket-narkhede/overlay/Certifications/727116610/treasury/?profileId=ACoAAG5g4XcBeyAC8nGRDXmWPLt2Jh-YoGPdGAU"
-                 target="_blank" rel="noopener">
+                 target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
                 <strong>Machine Learning for Recommender Systems</strong>
                 <span>2026 · English and Korean certificate versions</span>
               </a>
@@ -2802,7 +2832,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/overlay/Certifications/2124678083/treasury/?profileId=ACoAAG5g4XcBeyAC8nGRDXmWPLt2Jh-YoGPdGAU"
-               target="_blank" rel="noopener">View certificate ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">View certificate ↗</a>
           </div>
 
           <div class="credential">
@@ -2816,7 +2846,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/overlay/Certifications/1953249298/treasury/?profileId=ACoAAG5g4XcBeyAC8nGRDXmWPLt2Jh-YoGPdGAU"
-               target="_blank" rel="noopener">View certificate ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">View certificate ↗</a>
           </div>
 
           <div class="credential">
@@ -2830,7 +2860,7 @@
               </div>
             </div>
             <a href="https://pabi.smartlearn.io/certificates/7c552efa3a364688aa13b18f27c192cc"
-               target="_blank" rel="noopener">View certificate ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">View certificate ↗</a>
           </div>
 
           <div class="credential">
@@ -2844,7 +2874,7 @@
               </div>
             </div>
             <a href="https://pabi.smartlearn.io/certificates/934a2692bae84d52bf71610a7262ba3e"
-               target="_blank" rel="noopener">View certificate ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">View certificate ↗</a>
           </div>
 
           <div class="credential">
@@ -2858,7 +2888,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/overlay/Certifications/727116610/treasury/?profileId=ACoAAG5g4XcBeyAC8nGRDXmWPLt2Jh-YoGPdGAU"
-               target="_blank" rel="noopener">View certificate ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">View certificate ↗</a>
           </div>
 
         </div>
@@ -2879,7 +2909,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Credential ↗</a>
           </div>
 
           <div class="credential">
@@ -2893,7 +2923,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Credential ↗</a>
           </div>
 
           <div class="credential">
@@ -2907,7 +2937,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Credential ↗</a>
           </div>
 
           <div class="credential">
@@ -2921,7 +2951,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Credential ↗</a>
           </div>
 
           <div class="credential">
@@ -2935,7 +2965,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Credential ↗</a>
           </div>
 
         </div>
@@ -2956,7 +2986,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Credential ↗</a>
           </div>
 
           <div class="credential">
@@ -2970,7 +3000,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Credential ↗</a>
           </div>
 
           <div class="credential">
@@ -2984,7 +3014,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Credential ↗</a>
           </div>
 
         </div>
@@ -3005,7 +3035,7 @@
               </div>
             </div>
             <a href="https://elearn.maven-silicon.com/verify/MS48587"
-               target="_blank" rel="noopener">Verify ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Verify ↗</a>
           </div>
 
           <div class="credential">
@@ -3019,7 +3049,7 @@
               </div>
             </div>
             <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=ecb6eb76-ad0d-4030-b3e0-1f06b898dcb8"
-               target="_blank" rel="noopener">Verify ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Verify ↗</a>
           </div>
 
           <div class="credential">
@@ -3033,7 +3063,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Credential ↗</a>
           </div>
 
         </div>
@@ -3054,7 +3084,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Credential ↗</a>
           </div>
 
           <div class="credential">
@@ -3068,7 +3098,7 @@
               </div>
             </div>
             <a href="https://www.linkedin.com/in/nachiket-narkhede/details/certifications/"
-               target="_blank" rel="noopener">Credential ↗</a>
+               target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Credential ↗</a>
           </div>
 
         </div>
@@ -3170,17 +3200,17 @@
         <div class="contact-links">
 
           <a href="https://www.linkedin.com/in/nachiket-narkhede/"
-             target="_blank" rel="noopener">
+             target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
             LinkedIn ↗
           </a>
 
           <a href="https://github.com/nachiketnarkhede"
-             target="_blank" rel="noopener">
+             target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
             GitHub ↗
           </a>
 
           <a href="https://nachiketnarkhede.github.io"
-             target="_blank" rel="noopener">
+             target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
             Portfolio ↗
           </a>
 
@@ -3210,7 +3240,7 @@
       </div>
       <form class="lab-query-form" id="labQueryForm">
         <label class="sr-only" for="labQuery">Ask NEX about this portfolio</label>
-        <input id="labQuery" type="text" maxlength="180" placeholder="Ask about projects, research…" autocomplete="off">
+        <input id="labQuery" maxlength="120" autocomplete="off" type="text" maxlength="180" placeholder="Ask about projects, research…" autocomplete="off">
         <button type="submit" aria-label="Send query">↗</button>
       </form>
       <div class="lab-console-footer"><span><i class="lab-live-dot"></i> LOCAL KNOWLEDGE ENGINE</span><button type="button" id="labExploreMap">OPEN RESEARCH MAP</button></div>
@@ -3326,7 +3356,7 @@
       research:["Research directions connect electronics, embedded intelligence, AI architectures, computing systems and telecommunications.","02 / RESEARCH DIRECTIONS"],
       projects:["The projects area contains implementation-led explorations. Ask me about ZEQUI AI, SystemPulse, ESP32 SignalGuard or EdgeMind.","03 / PROJECTS"],
       publications:["The publications area links to research records and technical repositories. I can retrieve the summary of ORCHESTRA-X or the LTM-based 5G framework.","04 / PUBLICATIONS"],
-      experience:["This section outlines independent R&D activity and project experience. Initiative descriptions are kept distinct from registered-company claims.","05 / EXPERIENCE"],
+      experience:["This section introduces the independent R&D initiative and the technical work developed through it, including ongoing research, system design and project development.","05 / EXPERIENCE"],
       education:["This section presents the academic foundation in Electronics and Telecommunication Engineering.","06 / ACADEMIC BACKGROUND"],
       korea:["This section groups learning associated with South Korean universities and preserves the institutional context.","07 / SOUTH KOREAN INSTITUTIONS"],
       credentials:["Explore the credentials catalogue and follow the available direct certificate links.","08 / CERTIFICATIONS"],
@@ -3351,7 +3381,7 @@
       if(q.includes('help')||q.includes('what can you do')){labRespond("Available commands","Ask about ZEQUI AI, ORCHESTRA-X, SystemPulse, EdgeMind, ESP32 SignalGuard or the LTM-based 5G research. You can also say ‘open projects’, ‘show publications’ or explore the research map.","NEX CAPABILITIES");return;}
       const hit=labKnowledge.map(item=>({...item,score:item.keys.reduce((n,k)=>n+(q.includes(k)?(k.length>5?3:2):0),0)+(q.includes(item.name.toLowerCase())?5:0)})).sort((a,b)=>b.score-a.score)[0];
       if(hit && hit.score>0){labGreeting.textContent=hit.name; labMessageText.textContent=hit.answer; labMessageContext.textContent=`RETRIEVED KNOWLEDGE · ${hit.domain.toUpperCase()} · SOURCE LINK AVAILABLE`;
-        let old=document.getElementById('labSourceLink'); if(old)old.remove(); const link=document.createElement('a'); link.id='labSourceLink'; link.href=hit.url; link.target='_blank'; link.rel='noopener'; link.className='lab-source-link'; link.textContent='OPEN PROJECT / RESEARCH SOURCE ↗'; labMessageText.insertAdjacentElement('afterend',link);
+        let old=document.getElementById('labSourceLink'); if(old)old.remove(); const link=document.createElement('a'); link.id='labSourceLink'; link.href=hit.url; link.target='_blank'; link.rel='noopener noreferrer'; link.referrerPolicy='no-referrer'; link.className='lab-source-link'; link.textContent='OPEN PROJECT / RESEARCH SOURCE ↗'; labMessageText.insertAdjacentElement('afterend',link);
         const jump=document.createElement('button'); jump.type='button'; jump.className='lab-jump-link'; jump.id='labJumpLink'; jump.textContent='View related portfolio section'; jump.addEventListener('click',()=>labNavigate(hit.section)); link.insertAdjacentElement('afterend',jump); labOpen(); return;
       }
       const domain=q.includes('embed')||q.includes('sensor')?'embedded':q.includes('telecom')||q.includes('5g')?'telecom':q.includes('system')?'systems':q.includes('ai')||q.includes('intelligen')?'ai':null;
