@@ -52,6 +52,7 @@ This portfolio is an ongoing record of my learning, project development, technic
 - **Portfolio:** [nachiketnarkhede.github.io](https://nachiketnarkhede.github.io/)
 - **LinkedIn:** [linkedin.com/in/nachiket-narkhede](https://www.linkedin.com/in/nachiket-narkhede)
 - **GitHub:** [github.com/nachiketnarkhede](https://github.com/nachiketnarkhede)
+- **ORCID:** [0009-0008-5470-486X](https://orcid.org/0009-0008-5470-486X)
 
 ---
 
